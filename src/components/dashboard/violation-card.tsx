@@ -69,22 +69,14 @@ export function ViolationCard({ violation }: ViolationCardProps) {
     };
   }, [violation]);
   
-  const Icon = statusDetails.icon;
-
   return (
     <Card className="flex flex-col">
       <CardHeader>
-        <div className="flex justify-between items-start">
-          <CardTitle className="text-xl">{violation.type}</CardTitle>
-          <Badge variant={violation.status === 'completed' ? 'default' : 'secondary'} className={cn(
-             statusDetails.color,
-             'text-white'
-          )}>
-            <Icon className="mr-2 h-4 w-4" />
-            {t.dashboard.status[statusDetails.labelKey as keyof typeof t.dashboard.status]}
-          </Badge>
+        <div className="flex justify-between items-start gap-4">
+            <CardTitle className="text-xl">{violation.type}</CardTitle>
+            <Badge variant="outline">{violation.id}</Badge>
         </div>
-        <CardDescription>Violation Date: {violation.date}</CardDescription>
+        <CardDescription>{violation.description}</CardDescription>
       </CardHeader>
       <CardContent className="flex-grow">
         <div className="space-y-2">
@@ -105,8 +97,4 @@ export function ViolationCard({ violation }: ViolationCardProps) {
       </CardFooter>
     </Card>
   );
-}
-
-function cn(...inputs: (string | undefined | null | false)[]): string {
-    return inputs.filter(Boolean).join(' ');
 }

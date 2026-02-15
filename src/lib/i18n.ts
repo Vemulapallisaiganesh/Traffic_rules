@@ -104,7 +104,7 @@ export const translations: Translations = {
       title: 'నా ఉల్లంఘనలు',
       description:
         'ఇక్కడ మీకు కేటాయించిన ఉల్లంఘనలు ఉన్నాయి. నిబంధనలను పాటించడం ప్రారంభించడానికి ఒకదాన్ని ఎంచుకోండి.',
-      viewViolation: 'వర్తింపు మార్గాన్ని తెరవండి',
+      viewViolation: 'అనుకూల మార్గాన్ని తెరవండి',
       progress: 'పురోగతి',
       status: {
         pending: 'పెండింగ్‌లో ఉంది',
