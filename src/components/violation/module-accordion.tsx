@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle, Lock, PlayCircle } from 'lucide-react';
+import { CheckCircle, Lock } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
@@ -16,14 +16,15 @@ import { translations } from '@/lib/i18n';
 
 interface ModuleAccordionProps {
   modules: Module[];
+  onModuleUpdate: (modules: Module[]) => void;
 }
 
-export function ModuleAccordion({ modules: initialModules }: ModuleAccordionProps) {
+export function ModuleAccordion({ modules, onModuleUpdate }: ModuleAccordionProps) {
   const { language } = useLanguage();
   const t = translations[language].violation;
-  const [modules, setModules] = useState(initialModules);
+  
   const [videoCompleted, setVideoCompleted] = useState<Record<string, boolean>>(
-    initialModules.reduce((acc, module) => {
+    modules.reduce((acc, module) => {
       acc[module.id] = module.isCompleted;
       return acc;
     }, {} as Record<string, boolean>)
@@ -34,62 +35,63 @@ export function ModuleAccordion({ modules: initialModules }: ModuleAccordionProp
   };
 
   const handleQuizComplete = (moduleId: string) => {
-    setModules((prevModules) =>
-      prevModules.map((m) =>
-        m.id === moduleId ? { ...m, isCompleted: true } : m
-      )
+    const updatedModules = modules.map((m) =>
+      m.id === moduleId ? { ...m, isCompleted: true, quiz: { ...m.quiz, isCompleted: true} } : m
     );
+    onModuleUpdate(updatedModules);
   };
 
-  const getModuleStatusIcon = (module: Module) => {
-    if (module.isCompleted) {
-      return <CheckCircle className="h-5 w-5 text-green-500" />;
-    }
-    if (videoCompleted[module.id]) {
-      return <PlayCircle className="h-5 w-5 text-blue-500" />;
-    }
-    return <Lock className="h-5 w-5 text-muted-foreground" />;
-  };
+  const isModuleLocked = (module: Module, index: number) => {
+    if (index === 0) return false; // First module is never locked
+    return !modules[index - 1].isCompleted; // Locked if previous module is not complete
+  }
 
   return (
-    <Accordion type="single" collapsible className="w-full" defaultValue={modules[0]?.id}>
-      {modules.map((module) => (
-        <AccordionItem value={module.id} key={module.id}>
-          <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-            <div className="flex items-center gap-3">
-              {getModuleStatusIcon(module)}
-              <span>{module.title}</span>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent className="space-y-4 pt-2">
-            <p className="text-muted-foreground">{module.content}</p>
-            <VideoPlayer
-              videoUrl={module.videoUrl}
-              onVideoComplete={() => handleVideoComplete(module.id)}
-            />
-            <Button
-              onClick={() => handleQuizComplete(module.id)}
-              disabled={!videoCompleted[module.id] || module.isCompleted}
-              className="w-full sm:w-auto"
-            >
-              {module.isCompleted ? (
-                <>
-                  <CheckCircle className="mr-2 h-4 w-4" />
-                  {t.completed}
-                </>
-              ) : (
-                t.takeQuiz
-              )}
-            </Button>
-            {!videoCompleted[module.id] && (
-              <p className="text-sm text-muted-foreground flex items-center gap-2">
-                <Lock className="h-4 w-4" />
-                {t.quizLocked}
-              </p>
-            )}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
+    <Accordion type="single" collapsible className="w-full" defaultValue={modules.find(m => !m.isCompleted)?.id}>
+      {modules.map((module, index) => {
+        const locked = isModuleLocked(module, index);
+        return (
+            <AccordionItem value={module.id} key={module.id} disabled={locked}>
+            <AccordionTrigger className="text-lg font-semibold hover:no-underline disabled:cursor-not-allowed disabled:opacity-70">
+                <div className="flex items-center gap-3 text-left">
+                {locked ? (
+                    <Lock className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                ) : (
+                    <CheckCircle className={`h-5 w-5 flex-shrink-0 ${module.isCompleted ? 'text-green-500' : 'text-muted-foreground'}`} />
+                )}
+                <span>{module.title}</span>
+                </div>
+            </AccordionTrigger>
+            <AccordionContent className="space-y-4 pt-2">
+                <p className="text-muted-foreground">{module.content}</p>
+                <VideoPlayer
+                videoUrl={module.videoUrl}
+                onVideoComplete={() => handleVideoComplete(module.id)}
+                />
+                <Button
+                onClick={() => handleQuizComplete(module.id)}
+                disabled={!videoCompleted[module.id] || module.isCompleted}
+                className="w-full sm:w-auto"
+                >
+                {module.isCompleted ? (
+                    <>
+                    <CheckCircle className="mr-2 h-4 w-4" />
+                    {t.completed}
+                    </>
+                ) : (
+                    t.takeQuiz
+                )}
+                </Button>
+                {!videoCompleted[module.id] && !module.isCompleted && (
+                <p className="text-sm text-muted-foreground flex items-center gap-2">
+                    <Lock className="h-4 w-4" />
+                    {t.quizLocked}
+                </p>
+                )}
+            </AccordionContent>
+            </AccordionItem>
+        )
+      })}
     </Accordion>
   );
 }

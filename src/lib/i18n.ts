@@ -33,7 +33,7 @@ export const translations: Translations = {
       title: 'My Violations',
       description:
         'Here are the violations assigned to you. Select one to begin compliance.',
-      viewViolation: 'View Violation',
+      viewViolation: 'Open Compliance Path',
       progress: 'Progress',
       status: {
         pending: 'Pending',
@@ -53,6 +53,12 @@ export const translations: Translations = {
       retrieveVehicle: 'Retrieve Vehicle',
       locked: 'Locked',
       completed: 'Completed',
+      assessmentLocked: 'Assessment Locked',
+      takeAssessment: 'Take Final Assessment',
+      pledgeLocked: 'Pledge Locked',
+      pledgeText:
+        'I hereby pledge to adhere to all traffic laws and regulations. I understand the importance of safe driving practices and commit to being a responsible road user to prevent future violations, specifically regarding {violationType}.',
+      iAgree: 'I agree to the terms of the pledge.',
     },
     aiAssistant: {
       title: 'Traffic Help Assistant',
@@ -98,7 +104,7 @@ export const translations: Translations = {
       title: 'నా ఉల్లంఘనలు',
       description:
         'ఇక్కడ మీకు కేటాయించిన ఉల్లంఘనలు ఉన్నాయి. నిబంధనలను పాటించడం ప్రారంభించడానికి ఒకదాన్ని ఎంచుకోండి.',
-      viewViolation: 'ఉల్లంఘనను వీక్షించండి',
+      viewViolation: 'వర్తింపు మార్గాన్ని తెరవండి',
       progress: 'పురోగతి',
       status: {
         pending: 'పెండింగ్‌లో ఉంది',
@@ -118,6 +124,12 @@ export const translations: Translations = {
       retrieveVehicle: 'వాహనాన్ని తిరిగి పొందండి',
       locked: 'లాక్ చేయబడింది',
       completed: 'పూర్తయింది',
+      assessmentLocked: 'మదింపు లాక్ చేయబడింది',
+      takeAssessment: 'తుది మదింపు తీసుకోండి',
+      pledgeLocked: 'ప్రతిజ్ఞ లాక్ చేయబడింది',
+      pledgeText:
+        'నేను అన్ని ట్రాఫిక్ చట్టాలు మరియు నిబంధనలకు కట్టుబడి ఉంటానని దీని ద్వారా ప్రతిజ్ఞ చేస్తున్నాను. సురక్షితమైన డ్రైవింగ్ పద్ధతుల యొక్క ప్రాముఖ్యతను నేను అర్థం చేసుకున్నాను మరియు భవిష్యత్ ఉల్లంఘనలను నివారించడానికి, ప్రత్యేకంగా {violationType}కి సంబంధించి బాధ్యతాయుతమైన రహదారి వినియోగదారుడిగా ఉండటానికి కట్టుబడి ఉన్నాను.',
+      iAgree: 'నేను ప్రతిజ్ఞ యొక్క నిబంధనలకు అంగీకరిస్తున్నాను.',
     },
     aiAssistant: {
       title: 'ట్రాఫిక్ సహాయ అసిస్టెంట్',
@@ -163,7 +175,7 @@ export const translations: Translations = {
       title: 'मेरे उल्लंघन',
       description:
         'यहां आपको सौंपे गए उल्लंघन हैं। अनुपालन शुरू करने के लिए किसी एक का चयन करें।',
-      viewViolation: 'उल्लंघन देखें',
+      viewViolation: 'अनुपालन पथ खोलें',
       progress: 'प्रगति',
       status: {
         pending: 'लंबित',
@@ -183,6 +195,12 @@ export const translations: Translations = {
       retrieveVehicle: 'वाहन पुनः प्राप्त करें',
       locked: 'बंद',
       completed: 'पूर्ण',
+      assessmentLocked: 'मूल्यांकन बंद है',
+      takeAssessment: 'अंतिम मूल्यांकन करें',
+      pledgeLocked: 'प्रतिज्ञा बंद है',
+      pledgeText:
+        'मैं एतद्द्वारा सभी यातायात कानूनों और विनियमों का पालन करने का संकल्प लेता हूं। मैं सुरक्षित ड्राइविंग प्रथाओं के महत्व को समझता हूं और भविष्य के उल्लंघनों को रोकने के लिए, विशेष रूप से {violationType} के संबंध में, एक जिम्मेदार सड़क उपयोगकर्ता बनने के लिए प्रतिबद्ध हूं।',
+      iAgree: 'मैं प्रतिज्ञा की शर्तों से सहमत हूं।',
     },
     aiAssistant: {
       title: 'यातायात सहायता सहायक',

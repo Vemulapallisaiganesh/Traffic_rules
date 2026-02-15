@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, Lock, Pen, Car } from 'lucide-react';
+import { Check, Lock, Pen, Car, Award, BookOpen } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -22,7 +22,11 @@ export function ComplianceStatus({ violation }: ComplianceStatusProps) {
   const { language } = useLanguage();
   const t = translations[language].violation;
 
-  const isCompleted = violation.status === 'completed';
+  const areAllModulesCompleted = violation.modules.every(m => m.isCompleted);
+  const isAssessmentCompleted = violation.finalAssessment.isCompleted;
+  const isPledgeSigned = violation.pledge.isSigned;
+  const isFullyCompleted = areAllModulesCompleted && isAssessmentCompleted && isPledgeSigned;
+
 
   return (
     <Card>
@@ -35,34 +39,37 @@ export function ComplianceStatus({ violation }: ComplianceStatusProps) {
       <CardContent className="space-y-4">
         <ul className="space-y-3 text-sm">
           <li className="flex items-center gap-3">
-            <Check
+            <BookOpen
               className={`h-5 w-5 ${
-                isCompleted ? 'text-green-500' : 'text-muted-foreground'
+                areAllModulesCompleted ? 'text-green-500' : 'text-muted-foreground'
               }`}
             />
             <span>{t.learningModules}</span>
+             {areAllModulesCompleted && <Check className="h-5 w-5 ml-auto text-green-500" />}
           </li>
           <li className="flex items-center gap-3">
-            <Check
+            <Award
               className={`h-5 w-5 ${
-                isCompleted ? 'text-green-500' : 'text-muted-foreground'
+                isAssessmentCompleted ? 'text-green-500' : 'text-muted-foreground'
               }`}
             />
             <span>{t.finalAssessment}</span>
+            {isAssessmentCompleted && <Check className="h-5 w-5 ml-auto text-green-500" />}
           </li>
           <li className="flex items-center gap-3">
             <Pen
               className={`h-5 w-5 ${
-                isCompleted ? 'text-green-500' : 'text-muted-foreground'
+                isPledgeSigned ? 'text-green-500' : 'text-muted-foreground'
               }`}
             />
             <span>{t.digitalPledge}</span>
+            {isPledgeSigned && <Check className="h-5 w-5 ml-auto text-green-500" />}
           </li>
         </ul>
         <Separator />
         <div className="space-y-3">
-          <Button className="w-full" disabled={!isCompleted}>
-            {isCompleted ? (
+          <Button className="w-full" disabled={!isFullyCompleted}>
+            {isFullyCompleted ? (
               t.payFine
             ) : (
               <>
@@ -71,8 +78,8 @@ export function ComplianceStatus({ violation }: ComplianceStatusProps) {
               </>
             )}
           </Button>
-          <Button variant="secondary" className="w-full" disabled={!isCompleted}>
-            {isCompleted ? (
+          <Button variant="secondary" className="w-full" disabled={!isFullyCompleted}>
+            {isFullyCompleted ? (
               <>
                 <Car className="mr-2 h-4 w-4" />
                 {t.retrieveVehicle}

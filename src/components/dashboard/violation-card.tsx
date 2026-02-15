@@ -45,18 +45,27 @@ export function ViolationCard({ violation }: ViolationCardProps) {
   const t = translations[language];
 
   const { progress, statusDetails } = useMemo(() => {
-    const totalModules = violation.modules.length;
-    if (totalModules === 0) {
-      return { progress: violation.status === 'completed' ? 100 : 0, statusDetails: statusConfig[violation.status] };
-    }
     const completedModules = violation.modules.filter(
       (m) => m.isCompleted
     ).length;
-    const progressValue = (completedModules / totalModules) * 100;
     
+    let completedSteps = completedModules;
+    if (violation.finalAssessment.isCompleted) completedSteps++;
+    if (violation.pledge.isSigned) completedSteps++;
+
+    const totalSteps = violation.modules.length + 2; // modules + assessment + pledge
+    const progressValue = (completedSteps / totalSteps) * 100;
+    
+    let currentStatus: Violation['status'] = 'pending';
+    if (progressValue === 100) {
+      currentStatus = 'completed';
+    } else if (progressValue > 0) {
+      currentStatus = 'in-progress';
+    }
+
     return {
       progress: progressValue,
-      statusDetails: statusConfig[violation.status],
+      statusDetails: statusConfig[currentStatus],
     };
   }, [violation]);
   
@@ -68,7 +77,7 @@ export function ViolationCard({ violation }: ViolationCardProps) {
         <div className="flex justify-between items-start">
           <CardTitle className="text-xl">{violation.type}</CardTitle>
           <Badge variant={violation.status === 'completed' ? 'default' : 'secondary'} className={cn(
-             violation.status === 'completed' ? 'bg-green-600' : violation.status === 'in-progress' ? 'bg-blue-500' : 'bg-yellow-500',
+             statusDetails.color,
              'text-white'
           )}>
             <Icon className="mr-2 h-4 w-4" />

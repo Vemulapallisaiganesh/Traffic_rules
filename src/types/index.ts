@@ -49,6 +49,11 @@ export type Translation = {
     retrieveVehicle: string;
     locked: string;
     completed: string;
+    assessmentLocked: string;
+    takeAssessment: string;
+    pledgeLocked: string;
+    pledgeText: string;
+    iAgree: string;
   };
   aiAssistant: {
     title: string;
@@ -87,7 +92,14 @@ export interface Quiz {
 export interface Violation {
   id: string;
   type: string;
+  description: string;
   date: string;
   status: 'pending' | 'in-progress' | 'completed';
   modules: Module[];
+  finalAssessment: {
+    isCompleted: boolean;
+  };
+  pledge: {
+    isSigned: boolean;
+  };
 }
