@@ -1,6 +1,6 @@
 'use client';
 
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, BookOpen, Edit, Award } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState, useEffect } from 'react';
@@ -17,14 +17,9 @@ import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage } from '@/hooks/use-language';
 
-interface ViolationPageProps {
-  params: {
-    id: string;
-  };
-}
-
-export default function ViolationPage({ params }: ViolationPageProps) {
-  const { id } = params;
+export default function ViolationPage() {
+  const params = useParams();
+  const id = params.id as string;
   const [violation, setViolation] = useState<Violation | undefined>(undefined);
   const { language } = useLanguage();
   const t = translations[language].violation;
