@@ -13,12 +13,14 @@ import { Separator } from '@/components/ui/separator';
 import { useLanguage } from '@/hooks/use-language';
 import { translations } from '@/lib/i18n';
 import type { Violation } from '@/types';
+import { Progress } from '@/components/ui/progress';
 
 interface ComplianceStatusProps {
   violation: Violation;
+  compliancePercentage: number;
 }
 
-export function ComplianceStatus({ violation }: ComplianceStatusProps) {
+export function ComplianceStatus({ violation, compliancePercentage }: ComplianceStatusProps) {
   const { language } = useLanguage();
   const t = translations[language].violation;
 
@@ -37,6 +39,14 @@ export function ComplianceStatus({ violation }: ComplianceStatusProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
+        <div>
+          <div className="flex justify-between text-sm text-muted-foreground mb-2">
+            <span>Overall Progress</span>
+            <span>{Math.round(compliancePercentage)}%</span>
+          </div>
+          <Progress value={compliancePercentage} />
+        </div>
+        <Separator />
         <ul className="space-y-3 text-sm">
           <li className="flex items-center gap-3">
             <BookOpen

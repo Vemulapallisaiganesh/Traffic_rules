@@ -13,7 +13,6 @@ import type { Violation, Module } from '@/types';
 import { translations } from '@/lib/i18n';
 import { FinalAssessment } from '@/components/violation/final-assessment';
 import { DigitalPledge } from '@/components/violation/digital-pledge';
-import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage } from '@/hooks/use-language';
 
@@ -83,7 +82,7 @@ export default function ViolationPage() {
         <Button variant="outline" size="icon" asChild>
           <Link href="/dashboard">
             <ArrowLeft className="h-4 w-4" />
-            <span className="sr-only">Back to Dashboard</span>
+            <span className="sr-only">Back to All Violations</span>
           </Link>
         </Button>
         <div>
@@ -96,20 +95,6 @@ export default function ViolationPage() {
         </div>
       </div>
       
-      <Card>
-        <CardHeader>
-          <CardTitle>Compliance Progress</CardTitle>
-        </CardHeader>
-        <CardContent>
-           <div className="flex justify-between text-sm text-muted-foreground mb-2">
-            <span>Overall Progress</span>
-            <span>{Math.round(compliancePercentage)}%</span>
-          </div>
-          <Progress value={compliancePercentage} />
-        </CardContent>
-      </Card>
-
-
       <div className="grid gap-8 md:grid-cols-3">
         <div className="md:col-span-2 space-y-8">
           <Card>
@@ -150,7 +135,7 @@ export default function ViolationPage() {
         </div>
         <div className="md:col-span-1">
           <div className="sticky top-20">
-            <ComplianceStatus violation={violation} />
+            <ComplianceStatus violation={violation} compliancePercentage={compliancePercentage} />
           </div>
         </div>
       </div>
