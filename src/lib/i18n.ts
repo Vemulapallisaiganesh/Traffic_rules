@@ -2,34 +2,37 @@ import type { Translations } from '@/types';
 
 export const translations: Translations = {
   en: {
-    appName: 'Niyama Palana',
-    appDescription: 'Traffic Awareness & Compliance Enforcement Portal',
+    appName: 'RoadWise Compliance',
+    appDescription:
+      'Official Government Portal for mandatory traffic education and legal compliance. Complete your violation-specific modules to clear penalties and retrieve impounded vehicles.',
     nav: {
-      about: 'About Portal',
-      services: 'Portal Services',
-      feedback: 'Citizen Feedback',
-      contact: 'Contact Support',
+      home: 'Home',
+      about: 'About',
+      feedback: 'Feedback',
+      contact: 'Contact',
     },
     login: {
-      title: 'Violator Login',
-      description: 'Please enter your details to access the portal.',
+      title: 'Portal Access',
+      description: 'Secure login for registered traffic violators.',
       vehicleNumber: 'Vehicle Number Plate',
-      vehicleNumberPlaceholder: 'e.g., AP01AB1234',
+      vehicleNumberPlaceholder: 'e.g., TS09 AB 1234',
       mobileNumber: 'Registered Mobile Number',
-      mobileNumberPlaceholder: 'Enter your 10-digit mobile number',
+      mobileNumberPlaceholder: 'e.g., +91 98765 43210',
       password: 'Password',
       passwordPlaceholder: 'Enter your password',
       otp: 'One-Time Password (OTP)',
       otpPlaceholder: 'Enter 6-digit OTP',
-      submit: 'Login with OTP',
-      otpDescription: 'An OTP will be sent to your registered mobile number.',
+      submit: 'Send Verification Code',
+      otpDescription:
+        'Official Government services, educational modules, dashboards, and compliance actions are strictly protected and accessible only after secure verification.',
     },
     footer: {
-      copyright: 'Government of India. All rights reserved.',
+      copyright: 'Government Road Safety Department. All rights reserved.',
     },
     dashboard: {
       title: 'My Violations',
-      description: 'Here are the violations assigned to you. Select one to begin compliance.',
+      description:
+        'Here are the violations assigned to you. Select one to begin compliance.',
       viewViolation: 'View Violation',
       progress: 'Progress',
       status: {
@@ -54,7 +57,8 @@ export const translations: Translations = {
     aiAssistant: {
       title: 'Traffic Help Assistant',
       inputPlaceholder: 'Ask a question about compliance...',
-      initialMessage: "Hello! I am the Niyama Palana Traffic Help Assistant. How can I help you today? I can answer questions about compliance steps, module objectives, and portal usage.",
+      initialMessage:
+        'Hello! I am the RoadWise Compliance Traffic Help Assistant. How can I help you today? I can answer questions about compliance steps, module objectives, and portal usage.',
     },
     language: {
       english: 'English',
@@ -63,34 +67,37 @@ export const translations: Translations = {
     },
   },
   te: {
-    appName: 'నియమ పాలన',
-    appDescription: 'ట్రాఫిక్ అవగాహన & వర్తింపు అమలు పోర్టల్',
+    appName: 'రోడ్‌వైజ్ కంప్లైయన్స్',
+    appDescription:
+      'తప్పనిసరి ట్రాఫిక్ విద్య మరియు చట్టపరమైన అనుకూలత కోసం అధికారిక ప్రభుత్వ పోర్టల్. జరిమానాలను క్లియర్ చేయడానికి మరియు స్వాధీనం చేసుకున్న వాహనాలను తిరిగి పొందడానికి మీ ఉల్లంఘన-నిర్దిష్ట మాడ్యూళ్ళను పూర్తి చేయండి.',
     nav: {
-      about: 'పోర్టల్ గురించి',
-      services: 'పోర్టల్ సేవలు',
-      feedback: 'పౌరుల అభిప్రాయం',
-      contact: 'మమ్మల్ని సంప్రదించండి',
+      home: 'హోమ్',
+      about: 'గురించి',
+      feedback: 'అభిప్రాయం',
+      contact: 'సంప్రదించండి',
     },
     login: {
-      title: 'ఉల్లంఘనదారుల లాగిన్',
-      description: 'దయచేసి పోర్టల్‌ను యాక్సెస్ చేయడానికి మీ వివరాలను నమోదు చేయండి.',
+      title: 'పోర్టల్ యాక్సెస్',
+      description: 'నమోదిత ట్రాఫిక్ ఉల్లంఘనకారుల కోసం సురక్షిత లాగిన్.',
       vehicleNumber: 'వాహనం నంబర్ ప్లేట్',
-      vehicleNumberPlaceholder: 'ఉదా., AP01AB1234',
-      mobileNumber: 'నమోదైన మొబైల్ నంబర్',
-      mobileNumberPlaceholder: 'మీ 10-అంకెల మొబైల్ నంబర్‌ను నమోదు చేయండి',
+      vehicleNumberPlaceholder: 'ఉదా., TS09 AB 1234',
+      mobileNumber: 'నమోదిత మొబైల్ నంబర్',
+      mobileNumberPlaceholder: 'ఉదా., +91 98765 43210',
       password: 'పాస్‌వర్డ్',
       passwordPlaceholder: 'మీ పాస్‌వర్డ్‌ను నమోదు చేయండి',
       otp: 'వన్-టైమ్ పాస్‌వర్డ్ (OTP)',
       otpPlaceholder: '6-అంకెల OTPని నమోదు చేయండి',
-      submit: 'OTPతో లాగిన్ అవ్వండి',
-      otpDescription: 'మీ నమోదిత మొబైల్ నంబర్‌కు OTP పంపబడుతుంది.',
+      submit: 'ధృవీకరణ కోడ్ పంపండి',
+      otpDescription:
+        'అధికారిక ప్రభుత్వ సేవలు, విద్యా మాడ్యూళ్ళు, డాష్‌బోర్డ్‌లు మరియు అనుకూల చర్యలు సురక్షిత ధృవీకరణ తర్వాత మాత్రమే కఠినంగా రక్షించబడతాయి మరియు ప్రాప్యత చేయబడతాయి.',
     },
     footer: {
-      copyright: 'భారత ప్రభుత్వం. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.',
+      copyright: 'ప్రభుత్వ రహదారి భద్రతా విభాగం. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.',
     },
     dashboard: {
       title: 'నా ఉల్లంఘనలు',
-      description: 'ఇక్కడ మీకు కేటాయించిన ఉల్లంఘనలు ఉన్నాయి. నిబంధనలను పాటించడం ప్రారంభించడానికి ఒకదాన్ని ఎంచుకోండి.',
+      description:
+        'ఇక్కడ మీకు కేటాయించిన ఉల్లంఘనలు ఉన్నాయి. నిబంధనలను పాటించడం ప్రారంభించడానికి ఒకదాన్ని ఎంచుకోండి.',
       viewViolation: 'ఉల్లంఘనను వీక్షించండి',
       progress: 'పురోగతి',
       status: {
@@ -115,7 +122,8 @@ export const translations: Translations = {
     aiAssistant: {
       title: 'ట్రాఫిక్ సహాయ అసిస్టెంట్',
       inputPlaceholder: 'వర్తింపు గురించి ప్రశ్న అడగండి...',
-      initialMessage: "నమస్కారం! నేను నియమ పాలన ట్రాఫిక్ సహాయ అసిస్టెంట్. ఈ రోజు నేను మీకు ఎలా సహాయపడగలను? నేను వర్తింపు దశలు, మాడ్యూల్ లక్ష్యాలు, మరియు పోర్టల్ వాడకం గురించి ప్రశ్నలకు సమాధానం ఇవ్వగలను.",
+      initialMessage:
+        'నమస్కారం! నేను రోడ్‌వైజ్ కంప్లైయన్స్ ట్రాఫిక్ సహాయ అసిస్టెంట్. ఈ రోజు నేను మీకు ఎలా సహాయపడగలను? నేను వర్తింపు దశలు, మాడ్యూల్ లక్ష్యాలు, మరియు పోర్టల్ వాడకం గురించి ప్రశ్నలకు సమాధానం ఇవ్వగలను.',
     },
     language: {
       english: 'ఇంగ్లీష్',
@@ -124,34 +132,37 @@ export const translations: Translations = {
     },
   },
   hi: {
-    appName: 'नियम पालना',
-    appDescription: 'यातायात जागरूकता और अनुपालन प्रवर्तन पोर्टल',
+    appName: 'रोडवाइज कंप्लायंस',
+    appDescription:
+      'अनिवार्य यातायात शिक्षा और कानूनी अनुपालन के लिए आधिकारिक सरकारी पोर्टल। दंड खाली करने और जब्त वाहनों को पुनः प्राप्त करने के लिए अपने उल्लंघन-विशिष्ट मॉड्यूल को पूरा करें।',
     nav: {
-      about: 'पोर्टल के बारे में',
-      services: 'पोर्टल सेवाएं',
-      feedback: 'नागरिक प्रतिक्रिया',
-      contact: 'संपर्क सहायता',
+      home: 'होम',
+      about: 'बारे में',
+      feedback: 'प्रतिक्रिया',
+      contact: 'संपर्क करें',
     },
     login: {
-      title: 'उल्लंघनकर्ता लॉगिन',
-      description: 'पोर्टल तक पहुंचने के लिए कृपया अपना विवरण दर्ज करें।',
+      title: 'पोर्टल प्रवेश',
+      description: 'पंजीकृत यातायात उल्लंघनकर्ताओं के लिए सुरक्षित लॉगिन।',
       vehicleNumber: 'वाहन नंबर प्लेट',
-      vehicleNumberPlaceholder: 'उदा., AP01AB1234',
+      vehicleNumberPlaceholder: 'उदा., TS09 AB 1234',
       mobileNumber: 'पंजीकृत मोबाइल नंबर',
-      mobileNumberPlaceholder: 'अपना 10-अंकीय मोबाइल नंबर दर्ज करें',
+      mobileNumberPlaceholder: 'उदा., +91 98765 43210',
       password: 'पासवर्ड',
       passwordPlaceholder: 'अपना पासवर्ड दर्ज करें',
       otp: 'वन-टाइम पासवर्ड (OTP)',
       otpPlaceholder: '6-अंकीय OTP दर्ज करें',
-      submit: 'OTP से लॉगिन करें',
-      otpDescription: 'आपके पंजीकृत मोबाइल नंबर पर एक OTP भेजा जाएगा।',
+      submit: 'सत्यापन कोड भेजें',
+      otpDescription:
+        'आधिकारिक सरकारी सेवाएं, शैक्षिक मॉड्यूल, डैशबोर्ड और अनुपालन कार्रवाइयां केवल सुरक्षित सत्यापन के बाद ही सख्ती से सुरक्षित और सुलभ हैं।',
     },
     footer: {
-      copyright: 'भारत सरकार। सर्वाधिकार सुरक्षित।',
+      copyright: 'सरकारी सड़क सुरक्षा विभाग। सर्वाधिकार सुरक्षित।',
     },
     dashboard: {
       title: 'मेरे उल्लंघन',
-      description: 'यहां आपको सौंपे गए उल्लंघन हैं। अनुपालन शुरू करने के लिए किसी एक का चयन करें।',
+      description:
+        'यहां आपको सौंपे गए उल्लंघन हैं। अनुपालन शुरू करने के लिए किसी एक का चयन करें।',
       viewViolation: 'उल्लंघन देखें',
       progress: 'प्रगति',
       status: {
@@ -176,7 +187,8 @@ export const translations: Translations = {
     aiAssistant: {
       title: 'यातायात सहायता सहायक',
       inputPlaceholder: 'अनुपालन के बारे में एक प्रश्न पूछें...',
-      initialMessage: "नमस्ते! मैं नियम पालना यातायात सहायता सहायक हूँ। मैं आज आपकी कैसे मदद कर सकता हूँ? मैं अनुपालन चरणों, मॉड्यूल उद्देश्यों, और पोर्टल उपयोग के बारे में सवालों का जवाब दे सकता हूँ।",
+      initialMessage:
+        'नमस्ते! मैं रोडवाइज कंप्लायंस यातायात सहायता सहायक हूँ। मैं आज आपकी कैसे मदद कर सकता हूँ? मैं अनुपालन चरणों, मॉड्यूल उद्देश्यों, और पोर्टल उपयोग के बारे में सवालों का जवाब दे सकता हूँ।',
     },
     language: {
       english: 'अंग्रेजी',

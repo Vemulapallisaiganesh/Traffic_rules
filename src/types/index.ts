@@ -4,8 +4,8 @@ export type Translation = {
   appName: string;
   appDescription: string;
   nav: {
+    home: string;
     about: string;
-    services: string;
     feedback: string;
     contact: string;
   };

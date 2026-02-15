@@ -23,6 +23,12 @@
       "description": "A video module about no-parking zones",
       "imageUrl": "https://images.unsplash.com/photo-1627923939545-e69ba2104181?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bm8lMjBwYXJraW5nfGVufDB8fHx8MTc3MTE1MzE1MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "no parking"
+    },
+    {
+      "id": "slow-down-sign",
+      "description": "A yellow road sign that says SLOW DOWN with a bicycle icon on it.",
+      "imageUrl": "https://images.unsplash.com/photo-1762618838409-6c94753b6631?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzbG93JTIwZG93biUyMGJpY3ljbGV8ZW58MHx8fHwxNzcxMTUzOTg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "slow down bicycle"
     }
   ]
 }

@@ -5,7 +5,7 @@ import { LanguageProvider } from '@/contexts/language-context';
 import TrafficHelpAssistant from '@/components/ai/traffic-help-assistant';
 
 export const metadata: Metadata = {
-  title: 'Niyama Palana',
+  title: 'RoadWise Compliance',
   description: 'Traffic Awareness & Compliance Enforcement Portal',
 };
 

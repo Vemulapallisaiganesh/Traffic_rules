@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { KeyRound, Smartphone, Car } from 'lucide-react';
+import { Smartphone, Car, ArrowRight, Lock } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -30,8 +30,7 @@ import { translations } from '@/lib/i18n';
 
 const FormSchema = z.object({
   vehicleNumber: z.string().min(4, 'Vehicle number is required.'),
-  mobileNumber: z.string().length(10, 'Mobile number must be 10 digits.'),
-  password: z.string().min(1, 'Password is required.'),
+  mobileNumber: z.string().min(10, 'Mobile number must be 10 digits.'),
 });
 
 export function LoginForm() {
@@ -46,45 +45,50 @@ export function LoginForm() {
     defaultValues: {
       vehicleNumber: '',
       mobileNumber: '',
-      password: '',
     },
   });
 
   function onSubmit(data: z.infer<typeof FormSchema>) {
     setIsLoading(true);
-    // Mock authentication
     console.log('Login data:', data);
 
     setTimeout(() => {
-      // In a real app, you would verify credentials and OTP here.
-      // For this mock, we'll just simulate a successful login.
       toast({
-        title: 'Login Successful',
-        description: 'Redirecting to your dashboard...',
+        title: 'Verification Code Sent',
+        description: 'Redirecting to dashboard for this demo.',
       });
       router.push('/dashboard');
     }, 1500);
   }
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="shadow-xl rounded-xl">
+      <CardHeader className="text-center items-center pt-8">
+        <div className="p-3 bg-secondary rounded-full">
+          <Lock className="h-6 w-6 text-muted-foreground" />
+        </div>
         <CardTitle>{t.title}</CardTitle>
         <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
               control={form.control}
               name="vehicleNumber"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t.vehicleNumber}</FormLabel>
+                  <FormLabel className="text-muted-foreground text-xs uppercase font-semibold tracking-wide">
+                    {t.vehicleNumber}
+                  </FormLabel>
                   <FormControl>
                     <div className="relative">
                       <Car className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder={t.vehicleNumberPlaceholder} {...field} className="pl-10" />
+                      <Input
+                        placeholder={t.vehicleNumberPlaceholder}
+                        {...field}
+                        className="pl-10 h-12 bg-secondary border-none"
+                      />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -96,39 +100,35 @@ export function LoginForm() {
               name="mobileNumber"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t.mobileNumber}</FormLabel>
+                  <FormLabel className="text-muted-foreground text-xs uppercase font-semibold tracking-wide">
+                    {t.mobileNumber}
+                  </FormLabel>
                   <FormControl>
                     <div className="relative">
-                       <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder={t.mobileNumberPlaceholder} {...field} className="pl-10" />
+                      <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        placeholder={t.mobileNumberPlaceholder}
+                        {...field}
+                        className="pl-10 h-12 bg-secondary border-none"
+                      />
                     </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t.password}</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input type="password" placeholder={t.passwordPlaceholder} {...field} className="pl-10" />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <p className="text-xs text-muted-foreground pt-2">
+
+            <Button
+              type="submit"
+              className="w-full h-12 text-base"
+              disabled={isLoading}
+            >
+              {isLoading ? 'Sending...' : t.submit}
+              {!isLoading && <ArrowRight className="ml-auto h-5 w-5" />}
+            </Button>
+            <p className="text-xs text-muted-foreground pt-2 text-center">
               {t.otpDescription}
             </p>
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Verifying...' : t.submit}
-            </Button>
           </form>
         </Form>
       </CardContent>

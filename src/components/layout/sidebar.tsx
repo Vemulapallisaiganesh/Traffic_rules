@@ -6,12 +6,12 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Shield,
   User,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
 
-import { GovernmentSealIcon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -21,6 +21,8 @@ import {
 } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useLanguage } from '@/hooks/use-language';
+import { translations } from '@/lib/i18n';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -30,13 +32,15 @@ const navItems = [
 export function Sidebar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { language } = useLanguage();
+  const t = translations[language];
 
   const NavContent = () => (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b px-4 py-3 h-14">
         <Link href="/dashboard" className="flex items-center gap-2 font-bold">
-          <GovernmentSealIcon className="h-7 w-7 text-primary" />
-          <span className="text-lg">Niyama Palana</span>
+          <Shield className="h-7 w-7 text-primary" />
+          <span className="text-lg">{t.appName}</span>
         </Link>
       </div>
       <div className="flex-1 overflow-y-auto py-4">
