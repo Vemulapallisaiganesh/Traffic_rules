@@ -16,7 +16,9 @@ import { Button } from '@/components/ui/button';
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -99,6 +101,10 @@ export function Sidebar() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="flex flex-col p-0 w-64">
+           <SheetHeader className="sr-only">
+             <SheetTitle>Navigation Menu</SheetTitle>
+             <SheetDescription>A list of links to navigate the application.</SheetDescription>
+           </SheetHeader>
            <NavContent />
         </SheetContent>
       </Sheet>
