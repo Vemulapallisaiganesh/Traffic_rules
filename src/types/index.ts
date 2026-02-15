@@ -1,0 +1,93 @@
+export type Language = 'en' | 'te' | 'hi';
+
+export type Translation = {
+  appName: string;
+  appDescription: string;
+  nav: {
+    about: string;
+    services: string;
+    feedback: string;
+    contact: string;
+  };
+  login: {
+    title: string;
+    description: string;
+    vehicleNumber: string;
+    vehicleNumberPlaceholder: string;
+    mobileNumber: string;
+    mobileNumberPlaceholder: string;
+    password: string;
+    passwordPlaceholder: string;
+    otp: string;
+    otpPlaceholder: string;
+    submit: string;
+    otpDescription: string;
+  };
+  footer: {
+    copyright: string;
+  };
+  dashboard: {
+    title: string;
+    description: string;
+    viewViolation: string;
+    progress: string;
+    status: {
+      pending: string;
+      inProgress: string;
+      completed: string;
+    };
+  };
+  violation: {
+    learningModules: string;
+    takeQuiz: string;
+    quizLocked: string;
+    finalAssessment: string;
+    digitalPledge: string;
+    signPledge: string;
+    complianceStatus: string;
+    payFine: string;
+    retrieveVehicle: string;
+    locked: string;
+    completed: string;
+  };
+  aiAssistant: {
+    title: string;
+    inputPlaceholder: string;
+    initialMessage: string;
+  };
+  language: {
+    english: string;
+    telugu: string;
+    hindi: string;
+  };
+};
+
+export type Translations = {
+  [key in Language]: Translation;
+};
+
+export interface Module {
+  id: string;
+  title: string;
+  videoUrl: string;
+  content: string;
+  isCompleted: boolean;
+  quiz: Quiz;
+}
+
+export interface Quiz {
+  questions: {
+    question: string;
+    options: string[];
+    correctAnswer: string;
+  }[];
+  isCompleted: boolean;
+}
+
+export interface Violation {
+  id: string;
+  type: string;
+  date: string;
+  status: 'pending' | 'in-progress' | 'completed';
+  modules: Module[];
+}

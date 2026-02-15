@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "traffic-light-video",
+      "description": "A video module about traffic light signals",
+      "imageUrl": "https://images.unsplash.com/photo-1494129935429-873eafa78178?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dHJhZmZpYyUyMGxpZ2h0fGVufDB8fHx8MTc3MTE0MzEzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "traffic light"
+    },
+    {
+      "id": "speed-limit-video",
+      "description": "A video module about adhering to speed limits",
+      "imageUrl": "https://images.unsplash.com/photo-1605546290557-ff57ffe5abcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzcGVlZCUyMGxpbWl0fGVufDB8fHx8MTc3MTE1MzE1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "speed limit"
+    },
+    {
+      "id": "zebra-crossing-video",
+      "description": "A video module on yielding to pedestrians at zebra crossings",
+      "imageUrl": "https://images.unsplash.com/photo-1513682121497-80211f36a7d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx6ZWJyYSUyMGNyb3NzaW5nfGVufDB8fHx8MTc3MTE1MzE1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "zebra crossing"
+    },
+    {
+      "id": "no-parking-video",
+      "description": "A video module about no-parking zones",
+      "imageUrl": "https://images.unsplash.com/photo-1627923939545-e69ba2104181?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bm8lMjBwYXJraW5nfGVufDB8fHx8MTc3MTE1MzE1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "no parking"
+    }
+  ]
 }
