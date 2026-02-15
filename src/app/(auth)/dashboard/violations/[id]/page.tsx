@@ -24,17 +24,18 @@ interface ViolationPageProps {
 }
 
 export default function ViolationPage({ params }: ViolationPageProps) {
+  const { id } = params;
   const [violation, setViolation] = useState<Violation | undefined>(undefined);
   const { language } = useLanguage();
   const t = translations[language].violation;
 
   useEffect(() => {
-    const foundViolation = mockViolations.find((v) => v.id === params.id);
+    const foundViolation = mockViolations.find((v) => v.id === id);
     if (foundViolation) {
       // Create a deep copy to prevent modifying the mock data directly
       setViolation(JSON.parse(JSON.stringify(foundViolation)));
     }
-  }, [params.id]);
+  }, [id]);
 
   const {
     compliancePercentage,
