@@ -2,7 +2,6 @@
 
 import { useRef, useState } from 'react';
 import { CheckCircle, PlayCircle, PauseCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 
 interface VideoPlayerProps {
@@ -22,6 +21,7 @@ export function VideoPlayer({
   const [isCompleted, setIsCompleted] = useState(false);
 
   const handlePlayPause = () => {
+    if (isCompleted) return;
     if (!videoRef.current) return;
     if (isPlaying) {
       videoRef.current.pause();
@@ -49,16 +49,18 @@ export function VideoPlayer({
       <video
         ref={videoRef}
         src={videoUrl}
-        className="w-full h-full object-cover"
+        className="w-full h-full object-cover cursor-pointer"
         onTimeUpdate={handleTimeUpdate}
         onEnded={handleEnded}
         playsInline
         onClick={handlePlayPause}
-        controls
       />
       <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity opacity-0 group-hover:opacity-100 pointer-events-none">
         {!isCompleted && !isPlaying && (
             <PlayCircle className="h-16 w-16 text-white" />
+        )}
+        {!isCompleted && isPlaying && (
+            <PauseCircle className="h-16 w-16 text-white" />
         )}
         {isCompleted && (
           <div className="flex flex-col items-center gap-2 text-white bg-black/50 p-4 rounded-lg">
