@@ -5,22 +5,11 @@ import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   LogOut,
-  Menu,
   Shield,
   User,
-  X,
 } from 'lucide-react';
-import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useLanguage } from '@/hooks/use-language';
@@ -31,16 +20,15 @@ const navItems = [
   { href: '/dashboard/profile', icon: User, label: 'Profile' },
 ];
 
-export function Sidebar() {
+export const NavContent = ({ onLinkClick }: { onLinkClick?: () => void }) => {
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { language } = useLanguage();
   const t = translations[language];
 
-  const NavContent = () => (
+  return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b px-4 py-3 h-14">
-        <Link href="/dashboard" className="flex items-center gap-2 font-bold">
+        <Link href="/dashboard" className="flex items-center gap-2 font-bold" onClick={onLinkClick}>
           <Shield className="h-7 w-7 text-primary" />
           <span className="text-lg">{t.appName}</span>
         </Link>
@@ -51,7 +39,7 @@ export function Sidebar() {
             <Link
               key={item.label}
               href={item.href}
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={onLinkClick}
               className={cn(
                 'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
                 {
@@ -67,10 +55,10 @@ export function Sidebar() {
       </div>
       <div className="mt-auto border-t p-4">
         <div className="flex items-center gap-3">
-            <Avatar className="h-9 w-9">
-              <AvatarImage src="https://picsum.photos/seed/avatar/40/40" alt="Avatar" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
+          <Avatar className="h-9 w-9">
+            <AvatarImage src="https://picsum.photos/seed/avatar/40/40" alt="Avatar" />
+            <AvatarFallback>U</AvatarFallback>
+          </Avatar>
           <div>
             <p className="text-sm font-medium leading-none">Violator</p>
             <p className="text-xs leading-none text-muted-foreground">
@@ -84,30 +72,13 @@ export function Sidebar() {
       </div>
     </div>
   );
+};
 
+
+export function Sidebar() {
   return (
-    <>
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 flex-col border-r bg-muted/40 md:flex">
-        <NavContent />
-      </aside>
-      
-      {/* Mobile Sidebar Trigger */}
-      <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-        <SheetTrigger asChild>
-          <Button variant="outline" size="icon" className="shrink-0 md:hidden">
-            <Menu className="h-5 w-5" />
-            <span className="sr-only">Toggle navigation menu</span>
-          </Button>
-        </SheetTrigger>
-        <SheetContent side="left" className="flex flex-col p-0 w-64">
-           <SheetHeader>
-             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-             <SheetDescription className="sr-only">A list of links to navigate the application.</SheetDescription>
-           </SheetHeader>
-           <NavContent />
-        </SheetContent>
-      </Sheet>
-    </>
+    <div className="hidden border-r bg-muted/40 md:block">
+      <NavContent />
+    </div>
   );
 }
