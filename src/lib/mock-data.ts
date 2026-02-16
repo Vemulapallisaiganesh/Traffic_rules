@@ -12,7 +12,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-1',
         title: 'Legal Foundations of Traffic Signals',
-        videoUrl: 'https://picsum.photos/seed/101/1280/720',
+        videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4',
         content:
           'This module covers the legal statutes requiring adherence to traffic signals and the legal definition of a red light violation.',
         isCompleted: true,
@@ -28,7 +28,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-2',
         title: 'Safety & Prevention',
-        videoUrl: 'https://picsum.photos/seed/102/1280/720',
+        videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4',
         content: 'Learn defensive driving techniques to anticipate light changes and avoid dangerous situations at intersections.',
         isCompleted: false,
         quiz: { 
@@ -43,7 +43,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-3',
         title: 'Real-World Impact',
-        videoUrl: 'https://picsum.photos/seed/103/1280/720',
+        videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4',
         content: 'Analysis of real-world accident footage resulting from red light violations, with expert commentary.',
         isCompleted: false,
         quiz: { 
@@ -58,7 +58,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-4',
         title: 'Practical Application',
-        videoUrl: 'https://picsum.photos/seed/104/1280/720',
+        videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4',
         content: 'Interactive simulator for decision-making at intersections under various conditions (e.g., weather, traffic).',
         isCompleted: false,
         quiz: { 

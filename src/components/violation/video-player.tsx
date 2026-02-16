@@ -1,8 +1,7 @@
 'use client';
 
-import Image from 'next/image';
-import { useEffect, useState } from 'react';
-import { CheckCircle, PlayCircle } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { CheckCircle, PlayCircle, PauseCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 
@@ -17,69 +16,60 @@ export function VideoPlayer({
   moduleId,
   onVideoComplete,
 }: VideoPlayerProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [watchProgress, setWatchProgress] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [isCompleted, setIsCompleted] = useState(false);
 
-  // Effect to run the timer
-  useEffect(() => {
-    if (!isPlaying) {
-      return;
+  const handlePlayPause = () => {
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+    } else {
+      videoRef.current.play();
     }
+    setIsPlaying(!isPlaying);
+  };
 
-    const interval = setInterval(() => {
-      setWatchProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        return prev + 5;
-      });
-    }, 1000);
+  const handleTimeUpdate = () => {
+    if (!videoRef.current) return;
+    const currentProgress = (videoRef.current.currentTime / videoRef.current.duration) * 100;
+    setProgress(currentProgress);
+  };
 
-    return () => clearInterval(interval);
-  }, [isPlaying]);
-
-  // Effect to handle completion
-  useEffect(() => {
-    if (watchProgress >= 100) {
-      onVideoComplete(moduleId);
-      setIsPlaying(false);
-    }
-  }, [watchProgress, onVideoComplete, moduleId]);
-
-  const isCompleted = watchProgress >= 100;
+  const handleEnded = () => {
+    setIsCompleted(true);
+    setProgress(100);
+    onVideoComplete(moduleId);
+    setIsPlaying(false);
+  };
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-slate-900">
-      <Image
+    <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-slate-900 group">
+      <video
+        ref={videoRef}
         src={videoUrl}
-        alt="Video thumbnail"
-        layout="fill"
-        objectFit="cover"
-        className="transition-opacity duration-300"
-        data-ai-hint="video thumbnail"
+        className="w-full h-full object-cover"
+        onTimeUpdate={handleTimeUpdate}
+        onEnded={handleEnded}
+        playsInline
+        onClick={handlePlayPause}
+        controls
       />
-      <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-        {!isPlaying && !isCompleted && (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-20 w-20 text-white hover:bg-white/20 hover:text-white"
-            onClick={() => setIsPlaying(true)}
-          >
-            <PlayCircle className="h-16 w-16" />
-          </Button>
+      <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity opacity-0 group-hover:opacity-100 pointer-events-none">
+        {!isCompleted && !isPlaying && (
+            <PlayCircle className="h-16 w-16 text-white" />
         )}
         {isCompleted && (
-          <div className="flex flex-col items-center gap-2 text-white">
+          <div className="flex flex-col items-center gap-2 text-white bg-black/50 p-4 rounded-lg">
             <CheckCircle className="h-16 w-16 text-green-400" />
             <span className="font-semibold">Video Completed</span>
           </div>
         )}
       </div>
-      {(isPlaying || isCompleted) && (
-        <div className="absolute bottom-4 left-4 right-4">
-          <Progress value={watchProgress} className="w-full" />
+      {(isPlaying || progress > 0) && !isCompleted && (
+        <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/50 to-transparent">
+          <Progress value={progress} className="w-full h-2" />
         </div>
       )}
     </div>
