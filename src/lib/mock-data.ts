@@ -7,8 +7,7 @@ export const mockViolations: Violation[] = [
     description: 'Failure to stop at a designated red traffic signal.',
     date: '2024-05-10',
     status: 'in-progress',
-    imageUrl: 'https://img.freepik.com/free-vector/policeman-stops-scooter-driver-breaking-traffic-rules_80328-212.jpg',
-    imageHint: 'traffic police illustration',
+    imageId: 'traffic-signal-violation',
     modules: [
       {
         id: 'M001-1',
