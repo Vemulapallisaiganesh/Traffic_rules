@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { ViolationCard } from '@/components/dashboard/violation-card';
 import { useLanguage } from '@/hooks/use-language';
 import { translations } from '@/lib/i18n';
@@ -10,19 +11,21 @@ export default function DashboardPage() {
   const { language } = useLanguage();
   const t = translations[language].dashboard;
 
-  const violationsForDisplay = mockViolations.map(violation => {
-    if (violation.imageId && !violation.imageUrl) {
-      const image = placeholderImages.placeholderImages.find(p => p.id === violation.imageId);
-      if (image) {
-        return {
-            ...violation,
-            imageUrl: image.imageUrl,
-            imageHint: image.imageHint
-        };
+  const violationsForDisplay = useMemo(() => {
+    return mockViolations.map(violation => {
+      if (violation.imageId && !violation.imageUrl) {
+        const image = placeholderImages.placeholderImages.find(p => p.id === violation.imageId);
+        if (image) {
+          return {
+              ...violation,
+              imageUrl: image.imageUrl,
+              imageHint: image.imageHint
+          };
+        }
       }
-    }
-    return violation;
-  });
+      return violation;
+    });
+  }, []);
 
   return (
     <div className="space-y-4">
