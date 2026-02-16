@@ -8,33 +8,46 @@ import { Progress } from '@/components/ui/progress';
 
 interface VideoPlayerProps {
   videoUrl: string;
-  onVideoComplete: () => void;
+  moduleId: string;
+  onVideoComplete: (moduleId: string) => void;
 }
 
-export function VideoPlayer({ videoUrl, onVideoComplete }: VideoPlayerProps) {
+export function VideoPlayer({
+  videoUrl,
+  moduleId,
+  onVideoComplete,
+}: VideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [watchProgress, setWatchProgress] = useState(0);
 
+  // Effect to run the timer
   useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (isPlaying && watchProgress < 100) {
-      interval = setInterval(() => {
-        setWatchProgress((prev) => {
-          const newProgress = prev + 5; // Simulate 20s video
-          if (newProgress >= 100) {
-            clearInterval(interval);
-            setIsPlaying(false);
-            onVideoComplete();
-            return 100;
-          }
-          return newProgress;
-        });
-      }, 1000);
+    if (!isPlaying) {
+      return;
     }
-    return () => clearInterval(interval);
-  }, [isPlaying, onVideoComplete, watchProgress]);
 
-  const isCompleted = watchProgress === 100;
+    const interval = setInterval(() => {
+      setWatchProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          return 100;
+        }
+        return prev + 5;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  // Effect to handle completion
+  useEffect(() => {
+    if (watchProgress >= 100) {
+      onVideoComplete(moduleId);
+      setIsPlaying(false);
+    }
+  }, [watchProgress, onVideoComplete, moduleId]);
+
+  const isCompleted = watchProgress >= 100;
 
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-slate-900">

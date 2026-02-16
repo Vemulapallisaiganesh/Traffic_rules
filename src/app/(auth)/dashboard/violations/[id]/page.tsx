@@ -3,7 +3,7 @@
 import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, BookOpen, Edit, Award } from 'lucide-react';
 import Link from 'next/link';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, useCallback } from 'react';
 
 import { mockViolations } from '@/lib/mock-data';
 import { ModuleAccordion } from '@/components/violation/module-accordion';
@@ -63,17 +63,17 @@ export default function ViolationPage() {
     notFound();
   }
 
-  const handleModuleUpdate = (updatedModules: Module[]) => {
+  const handleModuleUpdate = useCallback((updatedModules: Module[]) => {
     setViolation(prev => prev ? { ...prev, modules: updatedModules } : undefined);
-  };
+  }, []);
   
-  const handleAssessmentComplete = () => {
+  const handleAssessmentComplete = useCallback(() => {
     setViolation(prev => prev ? { ...prev, finalAssessment: { isCompleted: true } } : undefined);
-  };
+  }, []);
 
-  const handlePledgeSign = () => {
+  const handlePledgeSign = useCallback(() => {
     setViolation(prev => prev ? { ...prev, pledge: { isSigned: true }, status: 'completed' } : undefined);
-  };
+  }, []);
 
 
   return (

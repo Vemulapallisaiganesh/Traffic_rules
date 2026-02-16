@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { CheckCircle, Lock } from 'lucide-react';
 import {
   Accordion,
@@ -30,9 +30,9 @@ export function ModuleAccordion({ modules, onModuleUpdate }: ModuleAccordionProp
     }, {} as Record<string, boolean>)
   );
 
-  const handleVideoComplete = (moduleId: string) => {
+  const handleVideoComplete = useCallback((moduleId: string) => {
     setVideoCompleted((prev) => ({ ...prev, [moduleId]: true }));
-  };
+  }, []);
 
   const handleQuizComplete = (moduleId: string) => {
     const updatedModules = modules.map((m) =>
@@ -65,8 +65,9 @@ export function ModuleAccordion({ modules, onModuleUpdate }: ModuleAccordionProp
             <AccordionContent className="space-y-4 pt-2">
                 <p className="text-muted-foreground">{module.content}</p>
                 <VideoPlayer
-                videoUrl={module.videoUrl}
-                onVideoComplete={() => handleVideoComplete(module.id)}
+                  videoUrl={module.videoUrl}
+                  moduleId={module.id}
+                  onVideoComplete={handleVideoComplete}
                 />
                 <Button
                 onClick={() => handleQuizComplete(module.id)}
