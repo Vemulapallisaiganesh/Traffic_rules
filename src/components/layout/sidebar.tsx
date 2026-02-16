@@ -28,7 +28,7 @@ import { translations } from '@/lib/i18n';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/profile', icon: User, label: 'Profile' },
+  { href: '/dashboard/profile', icon: User, label: 'Profile' },
 ];
 
 export function Sidebar() {
@@ -101,9 +101,9 @@ export function Sidebar() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="flex flex-col p-0 w-64">
-           <SheetHeader className="sr-only">
-             <SheetTitle>Navigation Menu</SheetTitle>
-             <SheetDescription>A list of links to navigate the application.</SheetDescription>
+           <SheetHeader>
+             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+             <SheetDescription className="sr-only">A list of links to navigate the application.</SheetDescription>
            </SheetHeader>
            <NavContent />
         </SheetContent>
