@@ -79,7 +79,7 @@ export function ViolationCard({ violation }: ViolationCardProps) {
             alt={violation.type}
             fill
             className="object-cover"
-            data-ai-hint="traffic police stop"
+            data-ai-hint={violation.imageHint || ''}
           />
         </div>
       )}
