@@ -19,7 +19,7 @@ import { useLanguage } from '@/hooks/use-language';
 export default function ViolationPage() {
   const params = useParams();
   const id = params.id as string;
-  const [violation, setViolation] = useState<Violation | undefined>(undefined);
+  const [violation, setViolation] = useState<Violation | null | undefined>(undefined);
   const { language } = useLanguage();
   const t = translations[language].violation;
 
@@ -28,8 +28,22 @@ export default function ViolationPage() {
     if (foundViolation) {
       // Create a deep copy to prevent modifying the mock data directly
       setViolation(JSON.parse(JSON.stringify(foundViolation)));
+    } else {
+      setViolation(null); // Set to null if not found
     }
   }, [id]);
+  
+  const handleModuleUpdate = useCallback((updatedModules: Module[]) => {
+    setViolation(prev => (prev ? { ...prev, modules: updatedModules } : null));
+  }, []);
+  
+  const handleAssessmentComplete = useCallback(() => {
+    setViolation(prev => (prev ? { ...prev, finalAssessment: { isCompleted: true } } : null));
+  }, []);
+
+  const handlePledgeSign = useCallback(() => {
+    setViolation(prev => (prev ? { ...prev, pledge: { isSigned: true }, status: 'completed' } : null));
+  }, []);
 
   const {
     compliancePercentage,
@@ -42,7 +56,6 @@ export default function ViolationPage() {
     if (violation.finalAssessment.isCompleted) completedSteps++;
     if (violation.pledge.isSigned) completedSteps++;
     
-    // Total steps: 4 modules + 1 final assessment + 1 digital pledge
     const totalSteps = violation.modules.length + 2; 
     const percentage = (completedSteps / totalSteps) * 100;
     
@@ -53,28 +66,14 @@ export default function ViolationPage() {
   }, [violation]);
 
   if (violation === undefined) {
-    // Still loading or not found yet. Can show a loader here.
-    // For now, returning null for simplicity, but a skeleton loader would be better.
-    // if not found after timeout, then call notFound()
+    // Still loading, can show a skeleton loader here.
     return null;
   }
 
-  if (!violation) {
+  if (violation === null) {
+    // Violation not found
     notFound();
   }
-
-  const handleModuleUpdate = useCallback((updatedModules: Module[]) => {
-    setViolation(prev => prev ? { ...prev, modules: updatedModules } : undefined);
-  }, []);
-  
-  const handleAssessmentComplete = useCallback(() => {
-    setViolation(prev => prev ? { ...prev, finalAssessment: { isCompleted: true } } : undefined);
-  }, []);
-
-  const handlePledgeSign = useCallback(() => {
-    setViolation(prev => prev ? { ...prev, pledge: { isSigned: true }, status: 'completed' } : undefined);
-  }, []);
-
 
   return (
     <div className="space-y-6">
