@@ -7,8 +7,8 @@ export const mockViolations: Violation[] = [
     description: 'Failure to stop at a designated red traffic signal.',
     date: '2024-05-10',
     status: 'in-progress',
-    imageUrl: 'https://picsum.photos/seed/dandelion-hand/800/600',
-    imageHint: 'dandelion hand',
+    imageUrl: 'https://images.unsplash.com/photo-1570129790516-34d2b2323d46?q=80&w=1974&auto=format&fit=crop',
+    imageHint: 'traffic light',
     modules: [
       {
         id: 'M001-1',
