@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, CheckCircle, Clock, Hourglass } from 'lucide-react';
 import { useMemo } from 'react';
 import {
@@ -70,7 +71,18 @@ export function ViolationCard({ violation }: ViolationCardProps) {
   }, [violation]);
   
   return (
-    <Card className="flex flex-col">
+    <Card className="flex flex-col overflow-hidden">
+      {violation.imageUrl && (
+        <div className="relative h-40 w-full">
+          <Image
+            src={violation.imageUrl}
+            alt={violation.type}
+            fill
+            className="object-cover"
+            data-ai-hint="traffic police stop"
+          />
+        </div>
+      )}
       <CardHeader>
         <div className="flex justify-between items-start gap-4">
             <CardTitle className="text-xl">{violation.type}</CardTitle>

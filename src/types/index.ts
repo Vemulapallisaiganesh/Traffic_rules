@@ -95,6 +95,7 @@ export interface Violation {
   description: string;
   date: string;
   status: 'pending' | 'in-progress' | 'completed';
+  imageUrl?: string;
   modules: Module[];
   finalAssessment: {
     isCompleted: boolean;
