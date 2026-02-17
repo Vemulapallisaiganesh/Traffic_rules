@@ -81,22 +81,22 @@ export const mockViolations: Violation[] = [
     date: '2024-05-15',
     status: 'pending',
     modules: [
-      { id: 'M002-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/201/1280/720', content: 'Understand Blood Alcohol Content (BAC) limits and the severe legal penalties for DUI/DWI offenses.', isCompleted: false, quiz: { questions: [{
+      { id: 'M002-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/20251128124020.mp4', content: 'Understand Blood Alcohol Content (BAC) limits and the severe legal penalties for DUI/DWI offenses.', isCompleted: false, quiz: { questions: [{
         question: "What does 'BAC' stand for in the context of drunk driving?",
         options: ["Blood Alcohol Concentration", "Breath Alcohol Capacity", "Body Alcohol Check", "Basic Alcohol Control"],
         correctAnswer: "Blood Alcohol Concentration"
       }], isCompleted: false } },
-      { id: 'M002-2', title: 'Safety & Prevention', videoUrl: 'https://picsum.photos/seed/202/1280/720', content: 'Learn about the physiological effects of alcohol on driving ability and judgment.', isCompleted: false, quiz: { questions: [{
+      { id: 'M002-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/20251128124020.mp4', content: 'Learn about the physiological effects of alcohol on driving ability and judgment.', isCompleted: false, quiz: { questions: [{
         question: "How does alcohol affect a driver's abilities?",
         options: ["It enhances focus", "It improves reaction time", "It impairs judgment and coordination", "It increases alertness"],
         correctAnswer: "It impairs judgment and coordination"
       }], isCompleted: false } },
-      { id: 'M002-3', title: 'Real-World Impact', videoUrl: 'https://picsum.photos/seed/203/1280/720', content: 'Victim testimonials and analysis of accidents caused by drunk driving.', isCompleted: false, quiz: { questions: [{
+      { id: 'M002-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/20251128124020.mp4', content: 'Victim testimonials and analysis of accidents caused by drunk driving.', isCompleted: false, quiz: { questions: [{
         question: "Drunk driving accidents are considered...",
         options: ["Unavoidable", "Completely preventable", "A minor issue", "Rare"],
         correctAnswer: "Completely preventable"
       }], isCompleted: false } },
-      { id: 'M002-4', title: 'Practical Application', videoUrl: 'https://picsum.photos/seed/204/1280/720', content: 'Strategies for planning ahead, using designated drivers, and refusing to drive under the influence.', isCompleted: false, quiz: { questions: [{
+      { id: 'M002-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/20251128124020.mp4', content: 'Strategies for planning ahead, using designated drivers, and refusing to drive under the influence.', isCompleted: false, quiz: { questions: [{
         question: "What is the only safe way to get home after consuming alcohol?",
         options: ["Drink coffee before driving", "Wait one hour before driving", "Use a designated driver or ride-sharing service", "Drive very slowly"],
         correctAnswer: "Use a designated driver or ride-sharing service"
