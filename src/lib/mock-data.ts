@@ -112,6 +112,7 @@ export const mockViolations: Violation[] = [
     description: 'Exceeding the posted speed limit by a significant margin.',
     date: '2024-04-22',
     status: 'completed',
+    imageId: 'over-speeding-violation',
     modules: [
       { id: 'M003-1', title: 'Legal Foundations of Speed Limits', videoUrl: 'https://picsum.photos/seed/301/1280/720', content: 'Learn how speed limits are determined and the legal consequences of excessive speeding.', isCompleted: true, quiz: { questions: [{
         question: "Speed limits are set for what type of conditions?",
