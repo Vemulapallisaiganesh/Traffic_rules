@@ -13,6 +13,12 @@
       "imageHint": "police stopping car"
     },
     {
+      "id": "drunk-driving-violation",
+      "description": "An illustration related to drunk driving.",
+      "imageUrl": "https://image2url.com/r2/default/images/1771319938368-14939e45-0878-43b6-a5a9-887d77f3f4cb.png",
+      "imageHint": "drunk driving car"
+    },
+    {
       "id": "speed-limit-video",
       "description": "A video module about adhering to speed limits",
       "imageUrl": "https://images.unsplash.com/photo-1605546290557-ff57ffe5abcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzcGVlZCUyMGxpbWl0fGVufDB8fHx8MTc3MTE1MzE1MXww&ixlib=rb-4.1.0&q=80&w=1080",

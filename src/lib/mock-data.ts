@@ -80,6 +80,7 @@ export const mockViolations: Violation[] = [
     description: 'Operating a vehicle under the influence of alcohol.',
     date: '2024-05-15',
     status: 'pending',
+    imageId: 'drunk-driving-violation',
     modules: [
       { id: 'M002-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/20251128124020.mp4', content: 'Understand Blood Alcohol Content (BAC) limits and the severe legal penalties for DUI/DWI offenses.', isCompleted: false, quiz: { questions: [{
         question: "What does 'BAC' stand for in the context of drunk driving?",
