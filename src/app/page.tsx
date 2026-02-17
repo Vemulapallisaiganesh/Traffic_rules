@@ -10,12 +10,21 @@ import {
   Info,
   MessageSquare,
   Phone,
+  LogIn,
+  UserPlus,
 } from 'lucide-react';
-import { LoginForm } from '@/components/auth/login-form';
+import { Button } from '@/components/ui/button';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useLanguage } from '@/hooks/use-language';
 import { translations } from '@/lib/i18n';
 import placeholderImages from '@/lib/placeholder-images.json';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 const navLinks = [
   { href: '#', label: 'home', icon: HomeIcon },
@@ -110,7 +119,20 @@ export default function Home() {
               </div>
             </div>
             <div className="mt-12 lg:mt-0">
-              <LoginForm />
+               <Card className="shadow-xl rounded-xl text-center">
+                <CardHeader>
+                    <CardTitle className="text-3xl">Access the Portal</CardTitle>
+                    <CardDescription>Login or create an account to manage your compliance.</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                    <Button asChild size="lg">
+                        <Link href="/login"><LogIn className="mr-2"/> Login</Link>
+                    </Button>
+                    <Button asChild variant="secondary" size="lg">
+                        <Link href="/signup"><UserPlus className="mr-2"/> Sign Up</Link>
+                    </Button>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>

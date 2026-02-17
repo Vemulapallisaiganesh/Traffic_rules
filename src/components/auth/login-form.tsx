@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -37,7 +38,7 @@ export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const { language } = useLanguage();
-  const t = translations[language].login;
+  const t = translations[language];
   const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm<z.infer<typeof FormSchema>>({
@@ -67,8 +68,8 @@ export function LoginForm() {
         <div className="p-3 bg-secondary rounded-full">
           <Lock className="h-6 w-6 text-muted-foreground" />
         </div>
-        <CardTitle>{t.title}</CardTitle>
-        <CardDescription>{t.description}</CardDescription>
+        <CardTitle>{t.login.title}</CardTitle>
+        <CardDescription>{t.login.description}</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -79,13 +80,13 @@ export function LoginForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-muted-foreground text-xs uppercase font-semibold tracking-wide">
-                    {t.vehicleNumber}
+                    {t.login.vehicleNumber}
                   </FormLabel>
                   <FormControl>
                     <div className="relative">
                       <Car className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
-                        placeholder={t.vehicleNumberPlaceholder}
+                        placeholder={t.login.vehicleNumberPlaceholder}
                         {...field}
                         className="pl-10 h-12 bg-secondary border-none"
                       />
@@ -101,13 +102,13 @@ export function LoginForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-muted-foreground text-xs uppercase font-semibold tracking-wide">
-                    {t.mobileNumber}
+                    {t.login.mobileNumber}
                   </FormLabel>
                   <FormControl>
                     <div className="relative">
                       <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
-                        placeholder={t.mobileNumberPlaceholder}
+                        placeholder={t.login.mobileNumberPlaceholder}
                         {...field}
                         className="pl-10 h-12 bg-secondary border-none"
                       />
@@ -123,11 +124,17 @@ export function LoginForm() {
               className="w-full h-12 text-base"
               disabled={isLoading}
             >
-              {isLoading ? 'Sending...' : t.submit}
+              {isLoading ? 'Sending...' : t.login.submit}
               {!isLoading && <ArrowRight className="ml-auto h-5 w-5" />}
             </Button>
             <p className="text-xs text-muted-foreground pt-2 text-center">
-              {t.otpDescription}
+              {t.login.otpDescription}
+            </p>
+             <p className="text-center text-sm text-muted-foreground pt-2">
+              {t.login.noAccount}{' '}
+              <Link href="/signup" className="underline font-semibold text-primary">
+                {t.login.signUp}
+              </Link>
             </p>
           </form>
         </Form>

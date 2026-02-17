@@ -25,6 +25,17 @@ export const translations: Translations = {
       submit: 'Send Verification Code',
       otpDescription:
         'Official Government services, educational modules, dashboards, and compliance actions are strictly protected and accessible only after secure verification.',
+      noAccount: "Don't have an account?",
+      signUp: 'Sign Up',
+    },
+    signup: {
+      title: 'Create Account',
+      description: 'Enter your details below to create your account.',
+      fullName: 'Full Name',
+      fullNamePlaceholder: 'e.g., John Doe',
+      submit: 'Create Account',
+      existingAccount: 'Already have an account?',
+      login: 'Log In',
     },
     footer: {
       copyright: 'Government Road Safety Department. All rights reserved.',
@@ -96,6 +107,17 @@ export const translations: Translations = {
       submit: 'ధృవీకరణ కోడ్ పంపండి',
       otpDescription:
         'అధికారిక ప్రభుత్వ సేవలు, విద్యా మాడ్యూళ్ళు, డాష్‌బోర్డ్‌లు మరియు అనుకూల చర్యలు సురక్షిత ధృవీకరణ తర్వాత మాత్రమే కఠినంగా రక్షించబడతాయి మరియు ప్రాప్యత చేయబడతాయి.',
+      noAccount: 'ఖాతా లేదా?',
+      signUp: 'సైన్ అప్ చేయండి',
+    },
+    signup: {
+      title: 'ఖాతాను సృష్టించండి',
+      description: 'మీ ఖాతాను సృష్టించడానికి మీ వివరాలను కింద నమోదు చేయండి.',
+      fullName: 'పూర్తి పేరు',
+      fullNamePlaceholder: 'ఉదా., జాన్ డో',
+      submit: 'ఖాతాను సృష్టించండి',
+      existingAccount: 'ఇప్పటికే ఖాతా ఉందా?',
+      login: 'లాగిన్ అవ్వండి',
     },
     footer: {
       copyright: 'ప్రభుత్వ రహదారి భద్రతా విభాగం. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.',
@@ -167,6 +189,17 @@ export const translations: Translations = {
       submit: 'सत्यापन कोड भेजें',
       otpDescription:
         'आधिकारिक सरकारी सेवाएं, शैक्षिक मॉड्यूल, डैशबोर्ड और अनुपालन कार्रवाइयां केवल सुरक्षित सत्यापन के बाद ही सख्ती से सुरक्षित और सुलभ हैं।',
+      noAccount: 'खाता नहीं है?',
+      signUp: 'साइन अप करें',
+    },
+    signup: {
+      title: 'खाता बनाएं',
+      description: 'अपना खाता बनाने के लिए नीचे अपना विवरण दर्ज करें।',
+      fullName: 'पूरा नाम',
+      fullNamePlaceholder: 'उदा., जॉन डो',
+      submit: 'खाता बनाएं',
+      existingAccount: 'क्या आपके पास पहले से एक खाता मौजूद है?',
+      login: 'लॉग इन करें',
     },
     footer: {
       copyright: 'सरकारी सड़क सुरक्षा विभाग। सर्वाधिकार सुरक्षित।',

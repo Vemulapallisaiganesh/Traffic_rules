@@ -22,6 +22,17 @@ export type Translation = {
     otpPlaceholder: string;
     submit: string;
     otpDescription: string;
+    noAccount: string;
+    signUp: string;
+  };
+  signup: {
+    title: string;
+    description: string;
+    fullName: string;
+    fullNamePlaceholder: string;
+    submit: string;
+    existingAccount: string;
+    login: string;
   };
   footer: {
     copyright: string;
