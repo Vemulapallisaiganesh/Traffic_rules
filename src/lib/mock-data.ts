@@ -144,6 +144,7 @@ export const mockViolations: Violation[] = [
     description: 'Failure to wear a seat belt while operating a vehicle.',
     date: '2024-05-20',
     status: 'pending',
+    imageId: 'seat-belt-compliance',
     modules: [
       { id: 'M004-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/401/1280/720', content: 'Review of laws mandating seat belt use for all passengers.', isCompleted: false, quiz: { questions: [{
         question: "Who is required by law to wear a seat belt in a moving vehicle?",
