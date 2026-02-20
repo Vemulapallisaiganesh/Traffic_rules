@@ -240,6 +240,7 @@ export const mockViolations: Violation[] = [
     description: 'An individual below the legal driving age operating a vehicle.',
     date: '2024-05-23',
     status: 'pending',
+    imageId: 'underage-driving-violation',
     modules: [
       { id: 'M007-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/701/1280/720', content: 'Legal age restrictions, learner\'s permits, and penalties for underage driving.', isCompleted: false, quiz: { questions: [{
         question: "What is a 'learner's permit'?",
