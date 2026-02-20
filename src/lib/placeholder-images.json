@@ -61,6 +61,12 @@
       "imageHint": "overloaded vehicle"
     },
     {
+      "id": "road-signs-violation",
+      "description": "An illustration of a warning road sign with an exclamation mark.",
+      "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/Warning%20sign%20with%20exclamation%20mark.png",
+      "imageHint": "warning sign"
+    },
+    {
       "id": "speed-limit-video",
       "description": "A video module about adhering to speed limits",
       "imageUrl": "https://images.unsplash.com/photo-1605546290557-ff57ffe5abcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzcGVlZCUyMGxpbWl0fGVufDB8fHx8MTc3MTE1MzE1MXww&ixlib=rb-4.1.0&q=80&w=1080",

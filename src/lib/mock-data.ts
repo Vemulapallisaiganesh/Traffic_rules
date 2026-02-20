@@ -336,6 +336,7 @@ export const mockViolations: Violation[] = [
     description: 'Failure to understand and obey mandatory road signs.',
     date: '2024-05-26',
     status: 'pending',
+    imageId: 'road-signs-violation',
     modules: [
       { id: 'M010-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/1001/1280/720', content: 'The legal importance of regulatory, warning, and informational signs.', isCompleted: false, quiz: { questions: [{
         question: "What is the main difference between a regulatory sign and a warning sign?",
