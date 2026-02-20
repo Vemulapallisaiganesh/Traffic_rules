@@ -368,6 +368,7 @@ export const mockViolations: Violation[] = [
     description: 'Failure to yield the right-of-way to pedestrians at a crosswalk.',
     date: '2024-05-27',
     status: 'pending',
+    imageId: 'pedestrian-safety-violation',
     modules: [
       { id: 'M011-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/1101/1280/720', content: 'Laws defining pedestrian right-of-way in marked and unmarked crosswalks.', isCompleted: false, quiz: { questions: [{
         question: "Who has the right-of-way at a crosswalk?",
