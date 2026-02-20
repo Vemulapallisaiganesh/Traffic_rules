@@ -431,6 +431,7 @@ export const mockViolations: Violation[] = [
     description: 'Mandatory training on providing aid after an accident.',
     date: '2024-05-29',
     status: 'pending',
+    imageId: 'first-aid-basics-violation',
     modules: [
       { id: 'M013-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/1301/1280/720', content: 'Understanding Good Samaritan laws and your legal obligations at a crash scene.', isCompleted: false, quiz: { questions: [{
         question: "What do 'Good Samaritan' laws generally do?",
