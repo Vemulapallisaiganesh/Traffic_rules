@@ -225,7 +225,7 @@ export const mockViolations: Violation[] = [
         options: ["A small delay", "A near miss", "Life-altering accidents", "Better traffic flow"],
         correctAnswer: "Life-altering accidents"
       }], isCompleted: false } },
-      { id: 'M006-4', title: 'Practical Application', videoUrl: 'https://picsum.photos/seed/604/1280/720', content: 'Tools and habits to avoid phone use while driving, such as "Do Not Disturb" modes.', isCompleted: false, quiz: { questions: [{
+      { id: 'M006-4', title: 'Practical Application', videoUrl: 'https://picsum.photos/seed/604/1280/720', content: 'Tools and habits to avoid phone use while driving, such as \"Do Not Disturb\" modes.', isCompleted: false, quiz: { questions: [{
         question: "What is a good habit to develop to avoid using your phone while driving?",
         options: ["Put your phone on silent and out of reach", "Hold your phone in your lap", "Text only at red lights", "Use social media while driving"],
         correctAnswer: "Put your phone on silent and out of reach"
@@ -348,7 +348,7 @@ export const mockViolations: Violation[] = [
         options: ["Yield", "Stop", "School Zone", "Speed Limit"],
         correctAnswer: "Stop"
       }], isCompleted: false } },
-      { id: 'M010-3', title: 'Real-World Impact', videoUrl: 'https://picsum.photos/seed/1003/1280/720', content: 'Accidents caused by misinterpreting or ignoring signs like "Stop" or "Do Not Enter".', isCompleted: false, quiz: { questions: [{
+      { id: 'M010-3', title: 'Real-World Impact', videoUrl: 'https://picsum.photos/seed/1003/1280/720', content: 'Accidents caused by misinterpreting or ignoring signs like \"Stop\" or \"Do Not Enter\".', isCompleted: false, quiz: { questions: [{
         question: "Ignoring a 'Do Not Enter' sign can lead to...",
         options: ["A shortcut", "A head-on collision", "A scenic route", "Finding a parking spot"],
         correctAnswer: "A head-on collision"
@@ -400,13 +400,14 @@ export const mockViolations: Violation[] = [
     description: 'Failure to maintain a safe following distance (tailgating).',
     date: '2024-05-28',
     status: 'pending',
+    imageId: 'defensive-driving-violation',
     modules: [
-      { id: 'M012-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/1201/1280/720', content: 'The legal definition of "reasonable and prudent" following distance.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/1201/1280/720', content: 'The legal definition of \"reasonable and prudent\" following distance.', isCompleted: false, quiz: { questions: [{
         question: "What is tailgating?",
         options: ["Driving too slowly", "Following another vehicle too closely", "Changing lanes frequently", "Using your car's tailgate for a party"],
         correctAnswer: "Following another vehicle too closely"
       }], isCompleted: false } },
-      { id: 'M012-2', title: 'Safety & Prevention', videoUrl: 'https://picsum.photos/seed/1202/1280/720', content: 'The "3-second rule" and how to adjust it for different conditions.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-2', title: 'Safety & Prevention', videoUrl: 'https://picsum.photos/seed/1202/1280/720', content: 'The \"3-second rule\" and how to adjust it for different conditions.', isCompleted: false, quiz: { questions: [{
         question: "What is the '3-second rule'?",
         options: ["You must stop for 3 seconds at a stop sign", "A method to ensure a safe following distance", "The time it takes to change a tire", "The time you have to cross a yellow light"],
         correctAnswer: "A method to ensure a safe following distance"
