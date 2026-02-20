@@ -73,12 +73,12 @@ export function ViolationCard({ violation }: ViolationCardProps) {
   return (
     <Card className="flex flex-col overflow-hidden">
       {violation.imageUrl && (
-        <div className="relative h-40 w-full">
+        <div className="relative aspect-video w-full bg-muted/30 border-b">
           <Image
             src={violation.imageUrl}
             alt={violation.type}
             fill
-            className="object-cover"
+            className="object-contain p-2"
             data-ai-hint={violation.imageHint || ''}
           />
         </div>

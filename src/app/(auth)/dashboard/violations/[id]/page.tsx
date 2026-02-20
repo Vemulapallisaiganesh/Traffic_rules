@@ -3,6 +3,7 @@
 import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, BookOpen, Edit, Award } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
 import { mockViolations } from '@/lib/mock-data';
@@ -15,6 +16,7 @@ import { FinalAssessment } from '@/components/violation/final-assessment';
 import { DigitalPledge } from '@/components/violation/digital-pledge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage } from '@/hooks/use-language';
+import placeholderImages from '@/lib/placeholder-images.json';
 
 export default function ViolationPage() {
   const params = useParams();
@@ -26,10 +28,16 @@ export default function ViolationPage() {
   useEffect(() => {
     const foundViolation = mockViolations.find((v) => v.id === id);
     if (foundViolation) {
-      // Create a deep copy to prevent modifying the mock data directly
-      setViolation(JSON.parse(JSON.stringify(foundViolation)));
+      // Enhance with placeholder image if needed
+      const imageRef = placeholderImages.placeholderImages.find(p => p.id === foundViolation.imageId);
+      const enhancedViolation = {
+          ...foundViolation,
+          imageUrl: imageRef?.imageUrl || foundViolation.imageUrl,
+          imageHint: imageRef?.imageHint || foundViolation.imageHint
+      };
+      setViolation(JSON.parse(JSON.stringify(enhancedViolation)));
     } else {
-      setViolation(null); // Set to null if not found
+      setViolation(null);
     }
   }, [id]);
   
@@ -66,24 +74,34 @@ export default function ViolationPage() {
   }, [violation]);
 
   if (violation === undefined) {
-    // Still loading, can show a skeleton loader here.
     return null;
   }
 
   if (violation === null) {
-    // Violation not found
     notFound();
   }
 
   return (
     <div className="space-y-6">
-       <div className="flex items-center gap-4">
-        <Button variant="outline" size="icon" asChild>
-          <Link href="/dashboard">
-            <ArrowLeft className="h-4 w-4" />
-            <span className="sr-only">Back to All Violations</span>
-          </Link>
-        </Button>
+       <div className="flex flex-col md:flex-row md:items-center gap-6">
+        <div className="flex items-center gap-4">
+            <Button variant="outline" size="icon" asChild>
+              <Link href="/dashboard">
+                <ArrowLeft className="h-4 w-4" />
+                <span className="sr-only">Back to All Violations</span>
+              </Link>
+            </Button>
+            {violation.imageUrl && (
+                <div className="relative h-20 w-20 rounded-lg overflow-hidden border bg-muted/30 shrink-0">
+                    <Image 
+                        src={violation.imageUrl} 
+                        alt={violation.type} 
+                        fill 
+                        className="object-contain p-1"
+                    />
+                </div>
+            )}
+        </div>
         <div>
           <h1 className="text-2xl md:text-3xl font-bold font-headline tracking-tight">
             {violation.type}
@@ -98,7 +116,7 @@ export default function ViolationPage() {
         <div className="md:col-span-2 space-y-8">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><BookOpen/>{t.learningModules}</CardTitle>
+              <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5"/>{t.learningModules}</CardTitle>
             </CardHeader>
             <CardContent>
               <ModuleAccordion modules={violation.modules} onModuleUpdate={handleModuleUpdate} />
@@ -107,7 +125,7 @@ export default function ViolationPage() {
           
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Award/>{t.finalAssessment}</CardTitle>
+              <CardTitle className="flex items-center gap-2"><Award className="h-5 w-5"/>{t.finalAssessment}</CardTitle>
             </CardHeader>
             <CardContent>
               <FinalAssessment
@@ -120,7 +138,7 @@ export default function ViolationPage() {
 
           <Card>
             <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Edit/>{t.digitalPledge}</CardTitle>
+                <CardTitle className="flex items-center gap-2"><Edit className="h-5 w-5"/>{t.digitalPledge}</CardTitle>
             </CardHeader>
             <CardContent>
               <DigitalPledge
