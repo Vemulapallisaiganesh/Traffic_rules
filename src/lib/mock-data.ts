@@ -208,6 +208,7 @@ export const mockViolations: Violation[] = [
     description: 'Using a mobile phone without a hands-free device while driving.',
     date: '2024-05-22',
     status: 'pending',
+    imageId: 'mobile-usage-violation',
     modules: [
       { id: 'M006-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/601/1280/720', content: 'Laws regarding distracted driving and the use of electronic devices.', isCompleted: false, quiz: { questions: [{
         question: "Using a handheld mobile phone while driving is...",
