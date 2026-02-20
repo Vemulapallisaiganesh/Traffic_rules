@@ -1,3 +1,4 @@
+
 import type { Violation } from '@/types';
 
 export const mockViolations: Violation[] = [
@@ -464,6 +465,7 @@ export const mockViolations: Violation[] = [
     description: 'Operating a vehicle with critical safety defects (e.g., bald tires).',
     date: '2024-05-30',
     status: 'pending',
+    imageId: 'vehicle-maintenance-violation',
     modules: [
       { id: 'M014-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/1401/1280/720', content: 'Laws requiring vehicles to be in safe, road-worthy condition.', isCompleted: false, quiz: { questions: [{
         question: "Who is responsible for ensuring a vehicle is in safe, road-worthy condition?",
