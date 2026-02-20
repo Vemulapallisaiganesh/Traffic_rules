@@ -1,13 +1,11 @@
+'use client';
+
 import { LoginForm } from '@/components/auth/login-form';
 import { LanguageSwitcher } from '@/components/language-switcher';
-import { translations } from '@/lib/i18n';
-import { useLanguage } from '@/hooks/use-language';
 import Link from 'next/link';
 import { Shield } from 'lucide-react';
 
-
 export default function LoginPage() {
-  
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <header className="fixed top-0 left-0 right-0 p-4">

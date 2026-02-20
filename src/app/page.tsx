@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 import {
   Shield,
   ShieldCheck,
@@ -36,6 +37,11 @@ const navLinks = [
 export default function Home() {
   const { language } = useLanguage();
   const t = translations[language];
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   const slowDownImage = placeholderImages.placeholderImages.find(
     (p) => p.id === 'slow-down-sign'
@@ -160,7 +166,7 @@ export default function Home() {
             </Link>
           </nav>
           <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
-            &copy; {new Date().getFullYear()} {t.footer.copyright}
+            &copy; {currentYear ?? '...'} {t.footer.copyright}
           </p>
         </div>
       </footer>

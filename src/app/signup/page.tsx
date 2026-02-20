@@ -1,3 +1,5 @@
+'use client';
+
 import { SignupForm } from '@/components/auth/signup-form';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import Link from 'next/link';
