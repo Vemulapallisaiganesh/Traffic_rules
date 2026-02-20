@@ -183,7 +183,7 @@ export const mockViolations: Violation[] = [
         options: ["The helmet is stylish", "The helmet meets minimum safety standards", "The helmet is expensive", "The helmet is lightweight"],
         correctAnswer: "The helmet meets minimum safety standards"
       }], isCompleted: false } },
-      { id: 'M005-2', title: 'Safety & Prevention', videoUrl: 'https://picsum.photos/seed/502/1280/720', content: 'How helmets protect against traumatic brain injuries.', isCompleted: false, quiz: { questions: [{
+      { id: 'M005-2', title: 'Safety & Prevention', videoUrl: 'How helmets protect against traumatic brain injuries.', content: 'How helmets protect against traumatic brain injuries.', isCompleted: false, quiz: { questions: [{
         question: "A helmet is most effective at preventing which type of injury?",
         options: ["Broken bones", "Traumatic brain injury", "Scrapes and bruises", "Neck injuries"],
         correctAnswer: "Traumatic brain injury"
@@ -304,6 +304,7 @@ export const mockViolations: Violation[] = [
     description: 'Carrying more passengers or goods than the vehicle is designed for.',
     date: '2024-05-25',
     status: 'pending',
+    imageId: 'overloading-violation',
     modules: [
       { id: 'M009-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/901/1280/720', content: 'Vehicle weight limits, passenger capacity, and commercial vehicle regulations.', isCompleted: false, quiz: { questions: [{
         question: "What does 'GVWR' (Gross Vehicle Weight Rating) mean?",
