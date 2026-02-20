@@ -497,6 +497,7 @@ export const mockViolations: Violation[] = [
     description: 'Understanding and reducing the environmental effects of driving.',
     date: '2024-05-31',
     status: 'pending',
+    imageId: 'environmental-impact-violation',
     modules: [
       { id: 'M015-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/1501/1280/720', content: 'Emissions standards and anti-idling laws.', isCompleted: false, quiz: { questions: [{
         question: "What is the purpose of vehicle emissions standards?",
