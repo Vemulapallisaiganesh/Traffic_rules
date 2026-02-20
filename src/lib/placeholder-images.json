@@ -49,6 +49,12 @@
       "imageHint": "underage driving"
     },
     {
+      "id": "wrong-side-driving-violation",
+      "description": "An illustration for wrong-side driving violation.",
+      "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/wrong%20side%20.png?updatedAt=1771574780263",
+      "imageHint": "wrong side"
+    },
+    {
       "id": "speed-limit-video",
       "description": "A video module about adhering to speed limits",
       "imageUrl": "https://images.unsplash.com/photo-1605546290557-ff57ffe5abcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzcGVlZCUyMGxpbWl0fGVufDB8fHx8MTc3MTE1MzE1MXww&ixlib=rb-4.1.0&q=80&w=1080",

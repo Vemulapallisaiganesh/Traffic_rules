@@ -272,6 +272,7 @@ export const mockViolations: Violation[] = [
     description: 'Driving against the flow of traffic on a one-way street or divided highway.',
     date: '2024-05-24',
     status: 'pending',
+    imageId: 'wrong-side-driving-violation',
     modules: [
       { id: 'M008-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/801/1280/720', content: 'Understanding one-way signs, road markings, and severe penalties.', isCompleted: false, quiz: { questions: [{
         question: "What does a 'Do Not Enter' sign indicate?",
