@@ -176,6 +176,7 @@ export const mockViolations: Violation[] = [
     description: 'Riding a two-wheeler without a certified helmet.',
     date: '2024-05-21',
     status: 'pending',
+    imageId: 'helmet-usage-violation',
     modules: [
       { id: 'M005-1', title: 'Legal Foundations', videoUrl: 'https://picsum.photos/seed/501/1280/720', content: 'Understanding helmet laws and certification standards (e.g., DOT, ECE).', isCompleted: false, quiz: { questions: [{
         question: "What do helmet certifications like DOT or ECE ensure?",
