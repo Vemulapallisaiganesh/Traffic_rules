@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -14,22 +14,55 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import type { Module } from '@/types';
-import { CheckCircle, XCircle, RotateCw } from 'lucide-react';
+import { CheckCircle, XCircle, RotateCw, Loader2 } from 'lucide-react';
 import { Progress } from '../ui/progress';
+import { generateQuiz } from '@/ai/flows/quiz-generator-flow';
+import { useLanguage } from '@/hooks/use-language';
 
 interface QuizModalProps {
   module: Module;
+  violationType: string;
   onClose: () => void;
   onQuizPass: () => void;
 }
 
-export function QuizModal({ module, onClose, onQuizPass }: QuizModalProps) {
+export function QuizModal({ module, violationType, onClose, onQuizPass }: QuizModalProps) {
+  const { language } = useLanguage();
+  const [questions, setQuestions] = useState<any[]>([]);
+  const [isGenerating, setIsGenerating] = useState(true);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [showResults, setShowResults] = useState(false);
   const [isPassed, setIsPassed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const questions = module.quiz.questions;
+  useEffect(() => {
+    async function loadQuiz() {
+      setIsGenerating(true);
+      setError(null);
+      try {
+        const langMap = { en: 'English', te: 'Telugu', hi: 'Hindi' } as const;
+        const result = await generateQuiz({
+          violationType,
+          moduleTitle: module.title,
+          language: langMap[language as keyof typeof langMap] || 'English',
+        });
+        setQuestions(result.questions);
+      } catch (err) {
+        console.error('Failed to generate quiz:', err);
+        setError('Failed to generate AI quiz questions. Please try again.');
+        // Fallback to mock questions if available
+        if (module.quiz?.questions?.length > 0) {
+          setQuestions(module.quiz.questions);
+          setError(null);
+        }
+      } finally {
+        setIsGenerating(false);
+      }
+    }
+    loadQuiz();
+  }, [module.title, violationType, language, module.quiz?.questions]);
+
   const currentQuestion = questions[currentQuestionIndex];
 
   const handleAnswerSelect = (value: string) => {
@@ -43,7 +76,6 @@ export function QuizModal({ module, onClose, onQuizPass }: QuizModalProps) {
     if (currentQuestionIndex < questions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
-      // At the last question, so handle submission
       handleSubmit();
     }
   };
@@ -61,7 +93,7 @@ export function QuizModal({ module, onClose, onQuizPass }: QuizModalProps) {
             correctCount++;
         }
     });
-    // For this implementation, we require 100% to pass.
+    // Requirement: 100% to pass
     const passed = correctCount === questions.length;
     setIsPassed(passed);
     setShowResults(true);
@@ -74,33 +106,46 @@ export function QuizModal({ module, onClose, onQuizPass }: QuizModalProps) {
       setIsPassed(false);
   }
 
-  const progressPercentage = ((currentQuestionIndex + 1) / questions.length) * 100;
+  const progressPercentage = questions.length > 0 ? ((currentQuestionIndex + 1) / questions.length) * 100 : 0;
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Quiz: {module.title}</DialogTitle>
-           {!showResults && <DialogDescription>
-            Complete all questions to pass the module.
-          </DialogDescription>}
+           {!showResults && !isGenerating && (
+            <DialogDescription>
+              Complete all questions to pass the module.
+            </DialogDescription>
+           )}
         </DialogHeader>
 
-        {!showResults ? (
+        {isGenerating ? (
+          <div className="flex flex-col items-center justify-center py-12 space-y-4">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            <p className="text-sm text-muted-foreground animate-pulse">Generating personalized AI quiz questions...</p>
+          </div>
+        ) : error ? (
+          <div className="py-8 text-center space-y-4">
+            <XCircle className="h-12 w-12 text-destructive mx-auto" />
+            <p className="text-destructive font-medium">{error}</p>
+            <Button onClick={() => window.location.reload()}>Retry</Button>
+          </div>
+        ) : !showResults ? (
             <div className="space-y-4 py-4">
                 <div className='space-y-2'>
                     <Progress value={progressPercentage} />
                     <p className="text-sm text-muted-foreground">{`Question ${currentQuestionIndex + 1} of ${questions.length}`}</p>
                 </div>
-                <p className="font-semibold">{currentQuestion.question}</p>
+                <p className="font-semibold">{currentQuestion?.question}</p>
                 <RadioGroup
                     value={selectedAnswers[currentQuestionIndex]}
                     onValueChange={handleAnswerSelect}
                 >
-                    {currentQuestion.options.map((option) => (
-                    <div key={option} className="flex items-center space-x-2">
+                    {currentQuestion?.options.map((option: string) => (
+                    <div key={option} className="flex items-center space-x-2 rounded-lg border p-3 hover:bg-secondary/50 transition-colors cursor-pointer">
                         <RadioGroupItem value={option} id={`${module.id}-${option}`} />
-                        <Label htmlFor={`${module.id}-${option}`}>{option}</Label>
+                        <Label htmlFor={`${module.id}-${option}`} className="flex-1 cursor-pointer">{option}</Label>
                     </div>
                     ))}
                 </RadioGroup>
@@ -112,7 +157,7 @@ export function QuizModal({ module, onClose, onQuizPass }: QuizModalProps) {
                     <CheckCircle className="h-4 w-4 !text-green-500" />
                     <AlertTitle>Quiz Passed!</AlertTitle>
                     <AlertDescription>
-                        You have successfully completed the quiz for this module.
+                        You have successfully completed the AI-generated quiz for this module.
                     </AlertDescription>
                 </Alert>
                ) : (
@@ -128,20 +173,21 @@ export function QuizModal({ module, onClose, onQuizPass }: QuizModalProps) {
         )}
 
         <DialogFooter>
-          {!showResults ? (
-             <div className="flex w-full justify-between">
-                <Button variant="outline" onClick={handleBack} disabled={currentQuestionIndex === 0}>
+          {!isGenerating && !error && !showResults ? (
+             <div className="flex w-full justify-between gap-4">
+                <Button variant="outline" onClick={handleBack} disabled={currentQuestionIndex === 0} className="flex-1">
                     Back
                 </Button>
                 <Button 
                   onClick={handleNext}
                   disabled={!selectedAnswers[currentQuestionIndex]}
+                  className="flex-1"
                 >
                   {currentQuestionIndex < questions.length - 1 ? "Next" : "Submit Quiz"}
                 </Button>
             </div>
-          ) : (
-            <>
+          ) : !isGenerating && !error && showResults ? (
+            <div className="w-full space-y-2">
                 {isPassed ? (
                     <Button onClick={onQuizPass} className="w-full">
                         Mark Module as Complete
@@ -152,8 +198,8 @@ export function QuizModal({ module, onClose, onQuizPass }: QuizModalProps) {
                         Retry Quiz
                     </Button>
                 )}
-            </>
-          )}
+            </div>
+          ) : null}
         </DialogFooter>
       </DialogContent>
     </Dialog>

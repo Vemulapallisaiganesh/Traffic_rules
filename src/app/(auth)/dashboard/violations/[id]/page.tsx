@@ -28,7 +28,6 @@ export default function ViolationPage() {
   useEffect(() => {
     const foundViolation = mockViolations.find((v) => v.id === id);
     if (foundViolation) {
-      // Enhance with placeholder image if needed
       const imageRef = placeholderImages.placeholderImages.find(p => p.id === foundViolation.imageId);
       const enhancedViolation = {
           ...foundViolation,
@@ -119,7 +118,11 @@ export default function ViolationPage() {
               <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5"/>{t.learningModules}</CardTitle>
             </CardHeader>
             <CardContent>
-              <ModuleAccordion modules={violation.modules} onModuleUpdate={handleModuleUpdate} />
+              <ModuleAccordion 
+                modules={violation.modules} 
+                violationType={violation.type}
+                onModuleUpdate={handleModuleUpdate} 
+              />
             </CardContent>
           </Card>
           

@@ -17,10 +17,11 @@ import { QuizModal } from './quiz-modal';
 
 interface ModuleAccordionProps {
   modules: Module[];
+  violationType: string;
   onModuleUpdate: (modules: Module[]) => void;
 }
 
-export function ModuleAccordion({ modules, onModuleUpdate }: ModuleAccordionProps) {
+export function ModuleAccordion({ modules, violationType, onModuleUpdate }: ModuleAccordionProps) {
   const { language } = useLanguage();
   const t = translations[language].violation;
   
@@ -44,12 +45,12 @@ export function ModuleAccordion({ modules, onModuleUpdate }: ModuleAccordionProp
       m.id === activeQuizModule.id ? { ...m, isCompleted: true, quiz: { ...m.quiz, isCompleted: true} } : m
     );
     onModuleUpdate(updatedModules);
-    setActiveQuizModule(null); // Close modal on pass
+    setActiveQuizModule(null);
   }, [activeQuizModule, modules, onModuleUpdate]);
 
   const isModuleLocked = (module: Module, index: number) => {
-    if (index === 0) return false; // First module is never locked
-    return !modules[index - 1].isCompleted; // Locked if previous module is not complete
+    if (index === 0) return false;
+    return !modules[index - 1].isCompleted;
   }
 
   return (
@@ -105,6 +106,7 @@ export function ModuleAccordion({ modules, onModuleUpdate }: ModuleAccordionProp
       {activeQuizModule && (
         <QuizModal
           module={activeQuizModule}
+          violationType={violationType}
           onClose={() => setActiveQuizModule(null)}
           onQuizPass={handleQuizPass}
         />
