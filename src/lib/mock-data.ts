@@ -143,22 +143,22 @@ export const mockViolations: Violation[] = [
     status: 'completed',
     imageId: 'over-speeding-violation',
     modules: [
-      { id: 'M003-1', title: 'Legal Foundations of Speed Limits', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Learn how speed limits are determined and the legal consequences of excessive speeding.', isCompleted: true, quiz: { questions: [{
+      { id: 'M003-1', title: 'Legal Foundations of Speed Limits', videoUrl: 'https://youtu.be/cX099OHF9AQ?si=kxPhPrhdEUOSJZEX', content: 'Learn how speed limits are determined and the legal consequences of excessive speeding.', isCompleted: true, quiz: { questions: [{
         question: "Speed limits are set for what type of conditions?",
         options: ["Ideal driving conditions", "Emergency situations", "Wet roads", "Night driving"],
         correctAnswer: "Ideal driving conditions"
       }], isCompleted: true } },
-      { id: 'M003-2', title: 'Safety & Prevention: The Physics of Speed', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Understand how speed affects reaction time, braking distance, and the force of impact.', isCompleted: true, quiz: { questions: [{
+      { id: 'M003-2', title: 'Safety & Prevention: The Physics of Speed', videoUrl: 'https://youtu.be/cX099OHF9AQ?si=kxPhPrhdEUOSJZEX', content: 'Understand how speed affects reaction time, braking distance, and the force of impact.', isCompleted: true, quiz: { questions: [{
         question: "If you double your speed, your braking distance will be...",
         options: ["Four times as long", "Twice as long", "Three times as long", "The same"],
         correctAnswer: "Four times as long"
       }], isCompleted: true } },
-      { id: 'M003-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Interviews with first responders on their experiences with high-speed crashes.', isCompleted: true, quiz: { questions: [{
+      { id: 'M003-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/cX099OHF9AQ?si=kxPhPrhdEUOSJZEX', content: 'Interviews with first responders on their experiences with high-speed crashes.', isCompleted: true, quiz: { questions: [{
         question: "Higher speeds lead to...",
         options: ["More severe crashes", "Better fuel economy", "Less traffic", "Shorter trips with no risk"],
         correctAnswer: "More severe crashes"
       }], isCompleted: true } },
-      { id: 'M003-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Techniques for managing speed, using cruise control, and recognizing speed zones.', isCompleted: true, quiz: { questions: [{
+      { id: 'M003-4', title: 'Practical Application', videoUrl: 'https://youtu.be/cX099OHF9AQ?si=kxPhPrhdEUOSJZEX', content: 'Techniques for managing speed, using cruise control, and recognizing speed zones.', isCompleted: true, quiz: { questions: [{
         question: "What is a practical way to manage your speed on a highway?",
         options: ["Use cruise control where appropriate", "Tailgate the car in front", "Constantly change lanes", "Focus on your phone"],
         correctAnswer: "Use cruise control where appropriate"
