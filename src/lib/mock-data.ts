@@ -83,26 +83,54 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'drunk-driving-violation',
     modules: [
-      { id: 'M002-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/20251128124020.mp4', content: 'Understand Blood Alcohol Content (BAC) limits and the severe legal penalties for DUI/DWI offenses.', isCompleted: false, quiz: { questions: [{
-        question: "What does 'BAC' stand for in the context of drunk driving?",
-        options: ["Blood Alcohol Concentration", "Breath Alcohol Capacity", "Body Alcohol Check", "Basic Alcohol Control"],
-        correctAnswer: "Blood Alcohol Concentration"
-      }], isCompleted: false } },
-      { id: 'M002-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/20251128124020.mp4', content: 'Learn about the physiological effects of alcohol on driving ability and judgment.', isCompleted: false, quiz: { questions: [{
-        question: "How does alcohol affect a driver's abilities?",
-        options: ["It impairs judgment and coordination", "It enhances focus", "It improves reaction time", "It increases alertness"],
-        correctAnswer: "It impairs judgment and coordination"
-      }], isCompleted: false } },
-      { id: 'M002-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/20251128124020.mp4', content: 'Victim testimonials and analysis of accidents caused by drunk driving.', isCompleted: false, quiz: { questions: [{
-        question: "Drunk driving accidents are considered...",
-        options: ["Completely preventable", "Unavoidable", "A minor issue", "Rare"],
-        correctAnswer: "Completely preventable"
-      }], isCompleted: false } },
-      { id: 'M002-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/20251128124020.mp4', content: 'Strategies for planning ahead, using designated drivers, and refusing to drive under the influence.', isCompleted: false, quiz: { questions: [{
-        question: "What is the only safe way to get home after consuming alcohol?",
-        options: ["Use a designated driver or ride-sharing service", "Drink coffee before driving", "Wait one hour before driving", "Drive very slowly"],
-        correctAnswer: "Use a designated driver or ride-sharing service"
-      }], isCompleted: false } },
+      { 
+        id: 'M002-1', 
+        title: 'Legal Foundations', 
+        videoUrl: 'https://youtu.be/8Fqs0rhPE4E?si=D9nG0wyRjCWhC7xf', 
+        content: 'Understand Blood Alcohol Content (BAC) limits and the severe legal penalties for DUI/DWI offenses.', 
+        isCompleted: false, 
+        quiz: { questions: [{
+          question: "What does 'BAC' stand for in the context of drunk driving?",
+          options: ["Blood Alcohol Concentration", "Breath Alcohol Capacity", "Body Alcohol Check", "Basic Alcohol Control"],
+          correctAnswer: "Blood Alcohol Concentration"
+        }], isCompleted: false } 
+      },
+      { 
+        id: 'M002-2', 
+        title: 'Safety & Prevention', 
+        videoUrl: 'https://youtu.be/8Fqs0rhPE4E?si=D9nG0wyRjCWhC7xf', 
+        content: 'Learn about the physiological effects of alcohol on driving ability and judgment.', 
+        isCompleted: false, 
+        quiz: { questions: [{
+          question: "How does alcohol affect a driver's abilities?",
+          options: ["It impairs judgment and coordination", "It enhances focus", "It improves reaction time", "It increases alertness"],
+          correctAnswer: "It impairs judgment and coordination"
+        }], isCompleted: false } 
+      },
+      { 
+        id: 'M002-3', 
+        title: 'Real-World Impact', 
+        videoUrl: 'https://youtu.be/8Fqs0rhPE4E?si=D9nG0wyRjCWhC7xf', 
+        content: 'Victim testimonials and analysis of accidents caused by drunk driving.', 
+        isCompleted: false, 
+        quiz: { questions: [{
+          question: "Drunk driving accidents are considered...",
+          options: ["Completely preventable", "Unavoidable", "A minor issue", "Rare"],
+          correctAnswer: "Completely preventable"
+        }], isCompleted: false } 
+      },
+      { 
+        id: 'M002-4', 
+        title: 'Practical Application', 
+        videoUrl: 'https://youtu.be/8Fqs0rhPE4E?si=D9nG0wyRjCWhC7xf', 
+        content: 'Strategies for planning ahead, using designated drivers, and refusing to drive under the influence.', 
+        isCompleted: false, 
+        quiz: { questions: [{
+          question: "What is the only safe way to get home after consuming alcohol?",
+          options: ["Use a designated driver or ride-sharing service", "Drink coffee before driving", "Wait one hour before driving", "Drive very slowly"],
+          correctAnswer: "Use a designated driver or ride-sharing service"
+        }], isCompleted: false } 
+      },
     ],
     finalAssessment: { isCompleted: false },
     pledge: { isSigned: false },
