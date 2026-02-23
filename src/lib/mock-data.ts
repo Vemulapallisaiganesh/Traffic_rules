@@ -495,22 +495,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'vehicle-maintenance-violation',
     modules: [
-      { id: 'M014-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Road-worthy conditions.', isCompleted: false, quiz: { questions: [{
+      { id: 'M014-1', title: 'Road-worthy conditions', videoUrl: 'https://youtube.com/shorts/tAlrXpn5MOc?si=Dw18LgJvYSjzBjrK', content: 'Legal statutes regarding the maintenance of a vehicle.', isCompleted: false, quiz: { questions: [{
         question: "Who is responsible for ensuring a vehicle is in safe, road-worthy condition?",
         options: ["The vehicle owner", "The government", "The mechanic", "The police"],
         correctAnswer: "The vehicle owner"
       }], isCompleted: false } },
-      { id: 'M014-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'How defects lead to failure.', isCompleted: false, quiz: { questions: [{
+      { id: 'M014-2', title: 'How defects lead to failure', videoUrl: 'https://youtube.com/shorts/tAlrXpn5MOc?si=Dw18LgJvYSjzBjrK', content: 'Understanding the impact of neglected maintenance on road safety.', isCompleted: false, quiz: { questions: [{
         question: "Bald tires are especially dangerous in what condition?",
         options: ["In wet or rainy conditions", "On dry roads", "In hot weather", "When parked"],
         correctAnswer: "In wet or rainy conditions"
       }], isCompleted: false } },
-      { id: 'M014-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Accident investigation case studies.', isCompleted: false, quiz: { questions: [{
+      { id: 'M014-3', title: 'Accident investigation case studies', videoUrl: 'https://youtube.com/shorts/tAlrXpn5MOc?si=Dw18LgJvYSjzBjrK', content: 'Real-world analysis of accidents caused by technical failures.', isCompleted: false, quiz: { questions: [{
         question: "A crash caused by brake failure is often linked to...",
         options: ["Neglected vehicle maintenance", "Bad luck", "Poor road design", "The other driver"],
         correctAnswer: "Neglected vehicle maintenance"
       }], isCompleted: false } },
-      { id: 'M014-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Safety check techniques.', isCompleted: false, quiz: { questions: [{
+      { id: 'M014-4', title: 'Safety check techniques', videoUrl: 'https://youtube.com/shorts/tAlrXpn5MOc?si=Dw18LgJvYSjzBjrK', content: 'Practical tips for regular vehicle safety inspections.', isCompleted: false, quiz: { questions: [{
         question: "What is a simple way to check tire tread depth?",
         options: ["Use a penny or a quarter", "Use a pressure gauge", "Look at the tire's color", "Kick the tire"],
         correctAnswer: "Use a penny or a quarter"

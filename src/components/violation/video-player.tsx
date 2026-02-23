@@ -22,7 +22,8 @@ export function VideoPlayer({
   const [isCompleted, setIsCompleted] = useState(false);
 
   const youtubeInfo = useMemo(() => {
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+    // Enhanced regex to support standard URLs, shorts, and mobile/embed variants
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
     const match = videoUrl.match(regExp);
     if (match && match[2].length === 11) {
       return {
