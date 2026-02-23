@@ -399,22 +399,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'pedestrian-safety-violation',
     modules: [
-      { id: 'M011-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Pedestrian right-of-way laws.', isCompleted: false, quiz: { questions: [{
+      { id: 'M011-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/asboUCMVobY?si=KU1AZF_-E-oWLyPa', content: 'Pedestrian right-of-way laws.', isCompleted: false, quiz: { questions: [{
         question: "Who has the right-of-way at a crosswalk?",
         options: ["Pedestrians", "Vehicles", "The faster person or vehicle", "Cyclists"],
         correctAnswer: "Pedestrians"
       }], isCompleted: false } },
-      { id: 'M011-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Scanning for pedestrians.', isCompleted: false, quiz: { questions: [{
+      { id: 'M011-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/asboUCMVobY?si=KU1AZF_-E-oWLyPa', content: 'Scanning for pedestrians.', isCompleted: false, quiz: { questions: [{
         question: "When should you be especially cautious of pedestrians?",
         options: ["Near schools, parks, and residential areas", "Only on highways", "Only during the day", "When you are in a hurry"],
         correctAnswer: "Near schools, parks, and residential areas"
       }], isCompleted: false } },
-      { id: 'M011-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Vulnerable road users.', isCompleted: false, quiz: { questions: [{
+      { id: 'M011-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/asboUCMVobY?si=KU1AZF_-E-oWLyPa', content: 'Vulnerable road users.', isCompleted: false, quiz: { questions: [{
         question: "Why are pedestrians so vulnerable in accidents?",
         options: ["They have no protection", "They are slow", "They don't pay attention", "They are smaller"],
         correctAnswer: "They have no protection"
       }], isCompleted: false } },
-      { id: 'M011-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Anticipating behavior.', isCompleted: false, quiz: { questions: [{
+      { id: 'M011-4', title: 'Practical Application', videoUrl: 'https://youtu.be/asboUCMVobY?si=KU1AZF_-E-oWLyPa', content: 'Anticipating behavior.', isCompleted: false, quiz: { questions: [{
         question: "What should you do if a car in the next lane has stopped at a crosswalk?",
         options: ["Stop, as a pedestrian may be crossing", "Pass the stopped car quickly", "Honk at the car to move", "Change lanes and go around"],
         correctAnswer: "Stop, as a pedestrian may be crossing"
