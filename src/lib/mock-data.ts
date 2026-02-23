@@ -207,22 +207,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'helmet-usage-violation',
     modules: [
-      { id: 'M005-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Understanding helmet laws and certification standards (e.g., DOT, ECE).', isCompleted: false, quiz: { questions: [{
+      { id: 'M005-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/1VPVIak2MkQ?si=8FKj3rfMZTFVhBx8', content: 'Understanding helmet laws and certification standards (e.g., DOT, ECE).', isCompleted: false, quiz: { questions: [{
         question: "What do helmet certifications like DOT or ECE ensure?",
         options: ["The helmet meets minimum safety standards", "The helmet is stylish", "The helmet is expensive", "The helmet is lightweight"],
         correctAnswer: "The helmet meets minimum safety standards"
       }], isCompleted: false } },
-      { id: 'M005-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'How helmets protect against traumatic brain injuries.', isCompleted: false, quiz: { questions: [{
+      { id: 'M005-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/1VPVIak2MkQ?si=8FKj3rfMZTFVhBx8', content: 'How helmets protect against traumatic brain injuries.', isCompleted: false, quiz: { questions: [{
         question: "A helmet is most effective at preventing which type of injury?",
         options: ["Traumatic brain injury", "Broken bones", "Scrapes and bruises", "Neck injuries"],
         correctAnswer: "Traumatic brain injury"
       }], isCompleted: false } },
-      { id: 'M005-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Case studies of accidents where helmets were a life-saving factor.', isCompleted: false, quiz: { questions: [{
+      { id: 'M005-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/1VPVIak2MkQ?si=8FKj3rfMZTFVhBx8', content: 'Case studies of accidents where helmets were a life-saving factor.', isCompleted: false, quiz: { questions: [{
         question: "According to case studies, wearing a helmet...",
         options: ["Can be the difference between life and death", "Has no effect on outcome", "Is only for professional racers", "Is uncomfortable"],
         correctAnswer: "Can be the difference between life and death"
       }], isCompleted: false } },
-      { id: 'M005-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Choosing the right helmet, proper fitting, and maintenance.', isCompleted: false, quiz: { questions: [{
+      { id: 'M005-4', title: 'Practical Application', videoUrl: 'https://youtu.be/1VPVIak2MkQ?si=8FKj3rfMZTFVhBx8', content: 'Choosing the right helmet, proper fitting, and maintenance.', isCompleted: false, quiz: { questions: [{
         question: "How should a motorcycle helmet fit?",
         options: ["Snugly, without being too tight", "As loose as possible", "Tilted to the back", "Covering only the top of the head"],
         correctAnswer: "Snugly, without being too tight"
