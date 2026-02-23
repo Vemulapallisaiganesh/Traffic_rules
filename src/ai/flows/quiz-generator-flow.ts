@@ -36,13 +36,13 @@ const quizPrompt = ai.definePrompt({
   name: 'quizPrompt',
   input: {schema: QuizGeneratorInputSchema},
   output: {schema: QuizGeneratorOutputSchema},
-  prompt: `You are a traffic safety education expert. Create a certification quiz for a driver who committed a traffic violation.
+  prompt: `You are an expert in Indian traffic laws (Motor Vehicles Act) and safety education. Create a certification quiz for a driver who committed a traffic violation in India.
 
 Violation: {{{violationType}}}
 Module: {{{moduleTitle}}}
 Language: {{{language}}}
 
-Generate 3 high-quality multiple-choice questions that test the driver's understanding of safety and legal compliance for this specific module. 
+Generate 3 high-quality multiple-choice questions that test the driver's understanding of safety and legal compliance for this specific module, strictly following Indian traffic rules and regulations. 
 The questions must be professional, authoritative, and helpful for behavioral change.
 Respond in {{{language}}}.`,
 });

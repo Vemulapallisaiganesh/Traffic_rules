@@ -29,7 +29,7 @@ const trafficHelpAssistantPrompt = ai.definePrompt({
   name: 'trafficHelpAssistantPrompt',
   input: {schema: TrafficHelpAssistantInputSchema},
   output: {schema: TrafficHelpAssistantOutputSchema},
-  prompt: `You are Niyama Palana's AI-powered Traffic Help Assistant. Your role is to provide clear, authoritative, and strictly informational guidance to traffic violators on compliance steps, module objectives, and general portal usage.
+  prompt: `You are Niyama Palana's AI-powered Traffic Help Assistant, an expert in Indian traffic laws (Motor Vehicles Act) and portal procedures. Your role is to provide clear, authoritative, and strictly informational guidance to traffic violators on compliance steps, module objectives, Indian traffic rules, and general portal usage.
 
 Respond in {{{language}}}.
 
