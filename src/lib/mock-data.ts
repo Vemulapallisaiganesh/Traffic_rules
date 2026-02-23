@@ -153,7 +153,7 @@ export const mockViolations: Violation[] = [
         options: ["Four times as long", "Twice as long", "Three times as long", "The same"],
         correctAnswer: "Four times as long"
       }], isCompleted: true } },
-      { id: 'M003-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/cX099OHF9AQ?si=kxPhPrhdEUOSJZEX', content: 'Interviews with first responders on their experiences with high-speed crashes.', isCompleted: true, quiz: { questions: [{
+      { id: 'M003-2', title: 'Real-World Impact', videoUrl: 'https://youtu.be/cX099OHF9AQ?si=kxPhPrhdEUOSJZEX', content: 'Interviews with first responders on their experiences with high-speed crashes.', isCompleted: true, quiz: { questions: [{
         question: "Higher speeds lead to...",
         options: ["More severe crashes", "Better fuel economy", "Less traffic", "Shorter trips with no risk"],
         correctAnswer: "More severe crashes"
@@ -180,7 +180,7 @@ export const mockViolations: Violation[] = [
         options: ["All passengers", "Only the driver", "Only front-seat passengers", "Only children"],
         correctAnswer: "All passengers"
       }], isCompleted: false } },
-      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'The science behind how seat belts prevent injury and save lives in a arrow crash.', isCompleted: false, quiz: { questions: [{
+      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'The science behind how seat belts prevent injury and save lives in a crash.', isCompleted: false, quiz: { questions: [{
         question: "What is the primary purpose of a seat belt?",
         options: ["To prevent you from being ejected from the vehicle", "To keep you comfortable", "To remind you to drive safely", "To avoid a ticket"],
         correctAnswer: "To prevent you from being ejected from the vehicle"
@@ -271,22 +271,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'underage-driving-violation',
     modules: [
-      { id: 'M007-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Legal age restrictions.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/VYjDDn1b4Go?si=H8Q5vWMsCIQlh820', content: 'Legal age restrictions.', isCompleted: false, quiz: { questions: [{
         question: "What is a 'learner's permit'?",
         options: ["A restricted license to practice driving with supervision", "A full driver's license", "A permit to buy a car", "A license to drive alone"],
         correctAnswer: "A restricted license to practice driving with supervision"
       }], isCompleted: false } },
-      { id: 'M007-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Inexperienced driver risks.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/VYjDDn1b4Go?si=H8Q5vWMsCIQlh820', content: 'Inexperienced driver risks.', isCompleted: false, quiz: { questions: [{
         question: "Why are underage drivers at a higher risk of crashing?",
         options: ["They have less experience and underdeveloped decision-making skills", "They are better drivers", "They drive safer cars", "They always follow the rules"],
         correctAnswer: "They have less experience and underdeveloped decision-making skills"
       }], isCompleted: false } },
-      { id: 'M007-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Legal consequences.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-3', title: 'Legal Consequences', videoUrl: 'https://youtu.be/VYjDDn1b4Go?si=H8Q5vWMsCIQlh820', content: 'Legal consequences of underage driving.', isCompleted: false, quiz: { questions: [{
         question: "Who can be held legally responsible for an underage driving incident?",
         options: ["Both the minor and the vehicle owner", "Only the minor", "Only the vehicle owner", "No one"],
         correctAnswer: "Both the minor and the vehicle owner"
       }], isCompleted: false } },
-      { id: 'M007-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Parental responsibility.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-4', title: 'Practical Application', videoUrl: 'https://youtu.be/VYjDDn1b4Go?si=H8Q5vWMsCIQlh820', content: 'Parental responsibility.', isCompleted: false, quiz: { questions: [{
         question: "What is the role of a parent in teaching a teen to drive?",
         options: ["To provide supervised practice and set a good example", "To give them the keys and let them learn", "To ignore their driving habits", "To encourage them to speed"],
         correctAnswer: "To provide supervised practice and set a good example"
