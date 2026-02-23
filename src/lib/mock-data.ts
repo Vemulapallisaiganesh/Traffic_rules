@@ -335,22 +335,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'overloading-violation',
     modules: [
-      { id: 'M009-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Vehicle weight limits.', isCompleted: false, quiz: { questions: [{
+      { id: 'M009-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/S55oDxnwhpY?si=1YAHFNYwyy-_9AgV', content: 'Vehicle weight limits.', isCompleted: false, quiz: { questions: [{
         question: "What does 'GVWR' (Gross Vehicle Weight Rating) mean?",
         options: ["The maximum allowed weight of the vehicle, including passengers and cargo", "The vehicle's current weight", "The weight of the cargo only", "The number of passengers allowed"],
         correctAnswer: "The maximum allowed weight of the vehicle, including passengers and cargo"
       }], isCompleted: false } },
-      { id: 'M009-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'How overloading affects braking.', isCompleted: false, quiz: { questions: [{
+      { id: 'M009-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/S55oDxnwhpY?si=1YAHFNYwyy-_9AgV', content: 'How overloading affects braking.', isCompleted: false, quiz: { questions: [{
         question: "How does overloading affect a vehicle's performance?",
         options: ["It can cause tire blowouts and brake failure", "It improves braking", "It increases stability", "It makes the vehicle faster"],
         correctAnswer: "It can cause tire blowouts and brake failure"
       }], isCompleted: false } },
-      { id: 'M009-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Rollover analysis.', isCompleted: false, quiz: { questions: [{
+      { id: 'M009-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/S55oDxnwhpY?si=1YAHFNYwyy-_9AgV', content: 'Rollover analysis.', isCompleted: false, quiz: { questions: [{
         question: "Overloaded vehicles are more prone to what type of accident?",
         options: ["Rollovers", "Minor scratches", "Getting good gas mileage", "Speeding tickets"],
         correctAnswer: "Rollovers"
       }], isCompleted: false } },
-      { id: 'M009-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Proper loading techniques.', isCompleted: false, quiz: { questions: [{
+      { id: 'M009-4', title: 'Practical Application', videoUrl: 'https://youtu.be/S55oDxnwhpY?si=1YAHFNYwyy-_9AgV', content: 'Proper loading techniques.', isCompleted: false, quiz: { questions: [{
         question: "When loading a vehicle, where should the heaviest items be placed?",
         options: ["As low and as close to the center of the vehicle as possible", "On the roof", "As high as possible", "All on one side"],
         correctAnswer: "As low and as close to the center of the vehicle as possible"
