@@ -463,22 +463,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'first-aid-basics-violation',
     modules: [
-      { id: 'M013-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Good Samaritan laws.', isCompleted: false, quiz: { questions: [{
+      { id: 'M013-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/5OKFljZ2GQE?si=2ylSXNpZpLUbgoRH', content: 'Good Samaritan laws.', isCompleted: false, quiz: { questions: [{
         question: "What do 'Good Samaritan' laws generally do?",
         options: ["Protect you from liability when you voluntarily offer aid", "Require you to provide first aid", "Pay you for helping at an accident", "Allow you to leave an accident scene"],
         correctAnswer: "Protect you from liability when you voluntarily offer aid"
       }], isCompleted: false } },
-      { id: 'M013-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Securing an accident scene.', isCompleted: false, quiz: { questions: [{
+      { id: 'M013-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/5OKFljZ2GQE?si=2ylSXNpZpLUbgoRH', content: 'Securing an accident scene.', isCompleted: false, quiz: { questions: [{
         question: "What is the first thing you should do at an accident scene?",
         options: ["Ensure the scene is safe for you and others", "Start first aid immediately", "Move the injured person", "Take photos for insurance"],
         correctAnswer: "Ensure the scene is safe for you and others"
       }], isCompleted: false } },
-      { id: 'M013-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Immediate care benefits.', isCompleted: false, quiz: { questions: [{
+      { id: 'M013-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/5OKFljZ2GQE?si=2ylSXNpZpLUbgoRH', content: 'Immediate care benefits.', isCompleted: false, quiz: { questions: [{
         question: "Immediate bystander care can...",
         options: ["Significantly improve a victim's chance of survival", "Make things worse", "Replace the need for paramedics", "Be very expensive"],
         correctAnswer: "Significantly improve a victim's chance of survival"
       }], isCompleted: false } },
-      { id: 'M013-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Basic life support steps.', isCompleted: false, quiz: { questions: [{
+      { id: 'M013-4', title: 'Practical Application', videoUrl: 'https://youtu.be/5OKFljZ2GQE?si=2ylSXNpZpLUbgoRH', content: 'Basic life support steps.', isCompleted: false, quiz: { questions: [{
         question: "To control severe bleeding, you should...",
         options: ["Apply direct pressure with a clean cloth", "Apply a tourniquet immediately", "Pour water on the wound", "Elevate the legs"],
         correctAnswer: "Apply direct pressure with a clean cloth"
