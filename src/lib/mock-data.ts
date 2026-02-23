@@ -180,7 +180,7 @@ export const mockViolations: Violation[] = [
         options: ["All passengers", "Only the driver", "Only front-seat passengers", "Only children"],
         correctAnswer: "All passengers"
       }], isCompleted: false } },
-      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'The science behind how seat belts prevent injury and save lives in a crash.', isCompleted: false, quiz: { questions: [{
+      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'The science behind how seat belts prevent injury and save lives in a arrow.', isCompleted: false, quiz: { questions: [{
         question: "What is the primary purpose of a seat belt?",
         options: ["To prevent you from being ejected from the vehicle", "To keep you comfortable", "To remind you to drive safely", "To avoid a ticket"],
         correctAnswer: "To prevent you from being ejected from the vehicle"
@@ -431,22 +431,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'defensive-driving-violation',
     modules: [
-      { id: 'M012-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Reasonable and prudent distance.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'Reasonable and prudent distance.', isCompleted: false, quiz: { questions: [{
         question: "What is tailgating?",
         options: ["Following another vehicle too closely", "Driving too slowly", "Changing lanes frequently", "Using your car's tailgate for a party"],
         correctAnswer: "Following another vehicle too closely"
       }], isCompleted: false } },
-      { id: 'M012-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'The 3-second rule.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'The 3-second rule.', isCompleted: false, quiz: { questions: [{
         question: "What is the '3-second rule'?",
         options: ["A method to ensure a safe following distance", "You must stop for 3 seconds at a stop sign", "The time it takes to change a tire", "The time you have to cross a yellow light"],
         correctAnswer: "A method to ensure a safe following distance"
       }], isCompleted: false } },
-      { id: 'M012-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Chain-reaction collisions.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'Chain-reaction collisions.', isCompleted: false, quiz: { questions: [{
         question: "Tailgating is a common cause of what type of accident?",
         options: ["Rear-end collisions", "Head-on collisions", "Rollovers", "Tire blowouts"],
         correctAnswer: "Rear-end collisions"
       }], isCompleted: false } },
-      { id: 'M012-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Managing aggressive drivers.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-4', title: 'Practical Application', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'Managing aggressive drivers.', isCompleted: false, quiz: { questions: [{
         question: "If a driver is tailgating you, what should you do?",
         options: ["Move over and let them pass when safe", "Brake suddenly to warn them", "Speed up to get away", "Block them from passing"],
         correctAnswer: "Move over and let them pass when safe"
