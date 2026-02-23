@@ -152,7 +152,7 @@ export const mockViolations: Violation[] = [
         options: ["Only the driver", "Only front-seat passengers", "All passengers", "Only children"],
         correctAnswer: "All passengers"
       }], isCompleted: false } },
-      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'The science behind how seat belts prevent injury and save lives in a crash.', isCompleted: false, quiz: { questions: [{
+      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'The science behind how seat belts prevent injury and save lives in a arrow crash.', isCompleted: false, quiz: { questions: [{
         question: "What is the primary purpose of a seat belt?",
         options: ["To keep you comfortable", "To prevent you from being ejected from the vehicle", "To remind you to drive safely", "To avoid a ticket"],
         correctAnswer: "To prevent you from being ejected from the vehicle"
@@ -339,22 +339,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'road-signs-violation',
     modules: [
-      { id: 'M010-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'The legal importance of regulatory, warning, and informational signs.', isCompleted: false, quiz: { questions: [{
+      { id: 'M010-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/JU0PXiLPw3U?si=3nwaH3L8vqsUbEf7', content: 'The legal importance of regulatory, warning, and informational signs.', isCompleted: false, quiz: { questions: [{
         question: "What is the main difference between a regulatory sign and a warning sign?",
         options: ["Regulatory signs are optional, warning signs are mandatory", "Regulatory signs (e.g., Stop sign) state the law; warning signs (e.g., Slippery Road) indicate potential hazards", "There is no difference", "Warning signs are always yellow"],
         correctAnswer: "Regulatory signs (e.g., Stop sign) state the law; warning signs (e.g., Slippery Road) indicate potential hazards"
       }], isCompleted: false } },
-      { id: 'M010-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'How signs provide critical information for safe navigation.', isCompleted: false, quiz: { questions: [{
+      { id: 'M010-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/JU0PXiLPw3U?si=3nwaH3L8vqsUbEf7', content: 'How signs provide critical information for safe navigation.', isCompleted: false, quiz: { questions: [{
         question: "An octagon-shaped sign always means...",
         options: ["Yield", "Stop", "School Zone", "Speed Limit"],
         correctAnswer: "Stop"
       }], isCompleted: false } },
-      { id: 'M010-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Accidents caused by misinterpreting or ignoring signs like "Stop" or "Do Not Enter".', isCompleted: false, quiz: { questions: [{
+      { id: 'M010-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/JU0PXiLPw3U?si=3nwaH3L8vqsUbEf7', content: 'Accidents caused by misinterpreting or ignoring signs like "Stop" or "Do Not Enter".', isCompleted: false, quiz: { questions: [{
         question: "Ignoring a 'Do Not Enter' sign can lead to...",
         options: ["A shortcut", "A head-on collision", "A scenic route", "Finding a parking spot"],
         correctAnswer: "A head-on collision"
       }], isCompleted: false } },
-      { id: 'M010-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'A comprehensive visual quiz on identifying all major road signs and symbols.', isCompleted: false, quiz: { questions: [{
+      { id: 'M010-4', title: 'Practical Application', videoUrl: 'https://youtu.be/JU0PXiLPw3U?si=3nwaH3L8vqsUbEf7', content: 'A comprehensive visual quiz on identifying all major road signs and symbols.', isCompleted: false, quiz: { questions: [{
         question: "What does a triangular sign with a red border typically indicate?",
         options: ["Stop", "Information", "Yield or Warning", "No Entry"],
         correctAnswer: "Yield or Warning"
