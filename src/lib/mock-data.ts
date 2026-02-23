@@ -303,22 +303,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'wrong-side-driving-violation',
     modules: [
-      { id: 'M008-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'One-way signs.', isCompleted: false, quiz: { questions: [{
+      { id: 'M008-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/OGOOImWnZzQ?si=VUeUL50M2mwBiGN6', content: 'One-way signs.', isCompleted: false, quiz: { questions: [{
         question: "What does a 'Do Not Enter' sign indicate?",
         options: ["You are entering a one-way street the wrong way", "A suggested route", "The road ahead is closed to all traffic", "A parking area"],
         correctAnswer: "You are entering a one-way street the wrong way"
       }], isCompleted: false } },
-      { id: 'M008-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Head-on collision danger.', isCompleted: false, quiz: { questions: [{
+      { id: 'M008-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/OGOOImWnZzQ?si=VUeUL50M2mwBiGN6', content: 'Head-on collision danger.', isCompleted: false, quiz: { questions: [{
         question: "Wrong-way driving significantly increases the risk of what type of collision?",
         options: ["Head-on collisions", "Rear-end collisions", "Parking lot bumps", "Minor fender-benders"],
         correctAnswer: "Head-on collisions"
       }], isCompleted: false } },
-      { id: 'M008-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Dashcam analysis.', isCompleted: false, quiz: { questions: [{
+      { id: 'M008-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/OGOOImWnZzQ?si=VUeUL50M2mwBiGN6', content: 'Dashcam analysis.', isCompleted: false, quiz: { questions: [{
         question: "What is a common cause of wrong-way driving incidents?",
         options: ["Driver confusion or impairment", "Following a GPS perfectly", "Good weather conditions", "Heavy traffic"],
         correctAnswer: "Driver confusion or impairment"
       }], isCompleted: false } },
-      { id: 'M008-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/bhargav20/Nxt%20Wave%20Activity-1%20.mp4', content: 'Accidental entry recovery.', isCompleted: false, quiz: { questions: [{
+      { id: 'M008-4', title: 'Practical Application', videoUrl: 'https://youtu.be/OGOOImWnZzQ?si=VUeUL50M2mwBiGN6', content: 'Accidental entry recovery.', isCompleted: false, quiz: { questions: [{
         question: "If you realize you are driving the wrong way, you should...",
         options: ["Pull over to the side and stop safely, then turn around when clear", "Continue to the next exit", "Speed up to get off the road faster", "Reverse all the way back"],
         correctAnswer: "Pull over to the side and stop safely, then turn around when clear"
