@@ -66,9 +66,11 @@ export function VideoPlayer({
     if (videoRef.current.paused) {
       videoRef.current.play().catch((err) => {
           // Browsers often require interaction for unmuted playback
-          videoRef.current!.muted = true;
-          setIsMuted(true);
-          videoRef.current!.play().catch(() => {});
+          if (videoRef.current) {
+            videoRef.current.muted = true;
+            setIsMuted(true);
+            videoRef.current.play().catch(() => {});
+          }
       });
     } else {
       videoRef.current.pause();
@@ -117,6 +119,10 @@ export function VideoPlayer({
     }
   };
 
+  const handleManualComplete = () => {
+    handleEnded();
+  };
+
   if (youtubeInfo.isYoutube) {
     return (
       <div className="space-y-4">
@@ -145,7 +151,7 @@ export function VideoPlayer({
                   <p className="text-xs text-muted-foreground">Automatic viewing required for compliance.</p>
                 </div>
                 <Button 
-                  onClick={handleEnded}
+                  onClick={handleManualComplete}
                   variant="default"
                   size="sm"
                 >
@@ -172,7 +178,7 @@ export function VideoPlayer({
                 Retry Loading
               </Button>
               {errorCount >= 1 && (
-                 <Button variant="default" size="sm" onClick={handleEnded}>
+                 <Button variant="default" size="sm" onClick={handleManualComplete}>
                    Mark as Viewed (Manual Fallback)
                  </Button>
               )}
