@@ -271,22 +271,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'underage-driving-violation',
     modules: [
-      { id: 'M007-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7).mp4', content: 'Legal age restrictions.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7)%20(1)%20(1).mp4', content: 'Legal age restrictions.', isCompleted: false, quiz: { questions: [{
         question: "What is a 'learner's permit'?",
         options: ["A restricted license to practice driving with supervision", "A full driver's license", "A permit to buy a car", "A license to drive alone"],
         correctAnswer: "A restricted license to practice driving with supervision"
       }], isCompleted: false } },
-      { id: 'M007-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(8).mp4', content: 'Inexperienced driver risks.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7)%20(1)%20(1).mp4', content: 'Inexperienced driver risks.', isCompleted: false, quiz: { questions: [{
         question: "Why are underage drivers at a higher risk of crashing?",
         options: ["They have less experience and underdeveloped decision-making skills", "They are better drivers", "They drive safer cars", "They always follow the rules"],
         correctAnswer: "They have less experience and underdeveloped decision-making skills"
       }], isCompleted: false } },
-      { id: 'M007-3', title: 'Legal Consequences', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7).mp4', content: 'Legal consequences of underage driving.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-3', title: 'Legal Consequences', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7)%20(1)%20(1).mp4', content: 'Legal consequences of underage driving.', isCompleted: false, quiz: { questions: [{
         question: "Who can be held legally responsible for an underage driving incident?",
         options: ["Both the minor and the vehicle owner", "Only the minor", "Only the vehicle owner", "No one"],
         correctAnswer: "Both the minor and the vehicle owner"
       }], isCompleted: false } },
-      { id: 'M007-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7).mp4', content: 'Parental responsibility.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7)%20(1)%20(1).mp4', content: 'Parental responsibility.', isCompleted: false, quiz: { questions: [{
         question: "What is the role of a parent in teaching a teen to drive?",
         options: ["To provide supervised practice and set a good example", "To give them the keys and let them learn", "To ignore their driving habits", "To encourage them to speed"],
         correctAnswer: "To provide supervised practice and set a good example"
