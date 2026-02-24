@@ -276,7 +276,7 @@ export const mockViolations: Violation[] = [
         options: ["A restricted license to practice driving with supervision", "A full driver's license", "A permit to buy a car", "A license to drive alone"],
         correctAnswer: "A restricted license to practice driving with supervision"
       }], isCompleted: false } },
-      { id: 'M007-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7).mp4', content: 'Inexperienced driver risks.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(8).mp4', content: 'Inexperienced driver risks.', isCompleted: false, quiz: { questions: [{
         question: "Why are underage drivers at a higher risk of crashing?",
         options: ["They have less experience and underdeveloped decision-making skills", "They are better drivers", "They drive safer cars", "They always follow the rules"],
         correctAnswer: "They have less experience and underdeveloped decision-making skills"
