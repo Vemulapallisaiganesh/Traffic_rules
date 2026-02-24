@@ -42,6 +42,7 @@ export function VideoPlayer({
   }, [videoUrl]);
 
   useEffect(() => {
+    // Reset state when module changes
     setIsCompleted(false);
     setProgress(0);
     lastTimeRef.current = 0;
@@ -49,7 +50,12 @@ export function VideoPlayer({
     setIsPlaying(false);
     setIsMuted(true);
     setIsStalled(false);
-  }, [videoUrl, moduleId]);
+
+    // Force load for non-youtube videos
+    if (!youtubeInfo.isYoutube && videoRef.current) {
+      videoRef.current.load();
+    }
+  }, [videoUrl, moduleId, youtubeInfo.isYoutube]);
 
   const togglePlay = useCallback(() => {
     if (isCompleted || youtubeInfo.isYoutube || loadError) return;
@@ -72,6 +78,7 @@ export function VideoPlayer({
     if (!videoRef.current) return;
     
     // STRICT: Prevent skipping forward
+    // If the difference is more than 1.5 seconds, someone tried to seek
     if (videoRef.current.currentTime > lastTimeRef.current + 1.5) {
       videoRef.current.currentTime = lastTimeRef.current;
     } else {
@@ -166,7 +173,7 @@ export function VideoPlayer({
         </Alert>
       ) : (
         <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-black group shadow-lg">
-          {/* Using a key forces the video element to re-mount when the URL changes, which is more reliable than .load() */}
+          {/* Using a key forces the video element to re-mount when the URL changes */}
           <video
             ref={videoRef}
             key={videoUrl}
@@ -180,6 +187,7 @@ export function VideoPlayer({
             onCanPlay={() => setIsStalled(false)}
             onError={handleVideoError}
             onContextMenu={(e) => e.preventDefault()}
+            crossOrigin="anonymous"
             playsInline
             autoPlay
             muted={isMuted}
