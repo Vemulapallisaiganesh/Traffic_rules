@@ -76,6 +76,12 @@ export type Translation = {
     telugu: string;
     hindi: string;
   };
+  violationsData: {
+    [key: string]: {
+      type: string;
+      description: string;
+    };
+  };
 };
 
 export type Translations = {

@@ -23,14 +23,22 @@ export default function ViolationPage() {
   const id = params.id as string;
   const [violation, setViolation] = useState<Violation | null | undefined>(undefined);
   const { language } = useLanguage();
-  const t = translations[language].violation;
+  const t = translations[language];
 
   useEffect(() => {
     const foundViolation = mockViolations.find((v) => v.id === id);
     if (foundViolation) {
+      // Localize violation text
+      const localizedData = t.violationsData?.[foundViolation.id] || { 
+        type: foundViolation.type, 
+        description: foundViolation.description 
+      };
+
       const imageRef = placeholderImages.placeholderImages.find(p => p.id === foundViolation.imageId);
       const enhancedViolation = {
           ...foundViolation,
+          type: localizedData.type,
+          description: localizedData.description,
           imageUrl: imageRef?.imageUrl || foundViolation.imageUrl,
           imageHint: imageRef?.imageHint || foundViolation.imageHint
       };
@@ -38,7 +46,7 @@ export default function ViolationPage() {
     } else {
       setViolation(null);
     }
-  }, [id]);
+  }, [id, language, t.violationsData]);
   
   const handleModuleUpdate = useCallback((updatedModules: Module[]) => {
     setViolation(prev => (prev ? { ...prev, modules: updatedModules } : null));
@@ -107,7 +115,7 @@ export default function ViolationPage() {
           </h1>
           <p className="text-muted-foreground">
             {violation.description}
-          </p>
+          </h1>
         </div>
       </div>
       
@@ -115,7 +123,7 @@ export default function ViolationPage() {
         <div className="md:col-span-2 space-y-8">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5"/>{t.learningModules}</CardTitle>
+              <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5"/>{t.violation.learningModules}</CardTitle>
             </CardHeader>
             <CardContent>
               <ModuleAccordion 
@@ -128,7 +136,7 @@ export default function ViolationPage() {
           
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Award className="h-5 w-5"/>{t.finalAssessment}</CardTitle>
+              <CardTitle className="flex items-center gap-2"><Award className="h-5 w-5"/>{t.violation.finalAssessment}</CardTitle>
             </CardHeader>
             <CardContent>
               <FinalAssessment
@@ -141,7 +149,7 @@ export default function ViolationPage() {
 
           <Card>
             <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Edit className="h-5 w-5"/>{t.digitalPledge}</CardTitle>
+                <CardTitle className="flex items-center gap-2"><Edit className="h-5 w-5"/>{t.violation.digitalPledge}</CardTitle>
             </CardHeader>
             <CardContent>
               <DigitalPledge
