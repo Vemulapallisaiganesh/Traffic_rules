@@ -86,7 +86,7 @@ export const mockViolations: Violation[] = [
       { 
         id: 'M002-1', 
         title: 'Legal Foundations', 
-        videoUrl: 'https://youtu.be/8Fqs0rhPE4E?si=D9nG0wyRjCWhC7xf', 
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/drunk%20and%20drive.mp4?updatedAt=1771912903280', 
         content: 'Understand Blood Alcohol Content (BAC) limits and the severe legal penalties for DUI/DWI offenses.', 
         isCompleted: false, 
         quiz: { questions: [{
@@ -98,7 +98,7 @@ export const mockViolations: Violation[] = [
       { 
         id: 'M002-2', 
         title: 'Safety & Prevention', 
-        videoUrl: 'https://youtu.be/8Fqs0rhPE4E?si=D9nG0wyRjCWhC7xf', 
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/drunk%20and%20drive.mp4?updatedAt=1771912903280', 
         content: 'Learn about the physiological effects of alcohol on driving ability and judgment.', 
         isCompleted: false, 
         quiz: { questions: [{
@@ -110,7 +110,7 @@ export const mockViolations: Violation[] = [
       { 
         id: 'M002-3', 
         title: 'Real-World Impact', 
-        videoUrl: 'https://youtu.be/8Fqs0rhPE4E?si=D9nG0wyRjCWhC7xf', 
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/drunk%20and%20drive.mp4?updatedAt=1771912903280', 
         content: 'Victim testimonials and analysis of accidents caused by drunk driving.', 
         isCompleted: false, 
         quiz: { questions: [{
@@ -122,7 +122,7 @@ export const mockViolations: Violation[] = [
       { 
         id: 'M002-4', 
         title: 'Practical Application', 
-        videoUrl: 'https://youtu.be/8Fqs0rhPE4E?si=D9nG0wyRjCWhC7xf', 
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/drunk%20and%20drive.mp4?updatedAt=1771912903280', 
         content: 'Strategies for planning ahead, using designated drivers, and refusing to drive under the influence.', 
         isCompleted: false, 
         quiz: { questions: [{
