@@ -25,6 +25,7 @@ export function VideoPlayer({
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [isStalled, setIsStalled] = useState(false);
+  const [errorCount, setErrorCount] = useState(0);
   const lastTimeRef = useRef(0);
 
   const youtubeInfo = useMemo(() => {
@@ -50,6 +51,7 @@ export function VideoPlayer({
     setIsPlaying(false);
     setIsMuted(true);
     setIsStalled(false);
+    setErrorCount(0);
 
     // Force load for non-youtube videos
     if (!youtubeInfo.isYoutube && videoRef.current) {
@@ -63,7 +65,6 @@ export function VideoPlayer({
     
     if (videoRef.current.paused) {
       videoRef.current.play().catch((err) => {
-          console.error("Playback failed:", err);
           // Browsers often require interaction for unmuted playback
           videoRef.current!.muted = true;
           setIsMuted(true);
@@ -78,7 +79,6 @@ export function VideoPlayer({
     if (!videoRef.current) return;
     
     // STRICT: Prevent skipping forward
-    // If the difference is more than 1.5 seconds, someone tried to seek
     if (videoRef.current.currentTime > lastTimeRef.current + 1.5) {
       videoRef.current.currentTime = lastTimeRef.current;
     } else {
@@ -97,7 +97,7 @@ export function VideoPlayer({
   };
 
   const handleVideoError = (e: any) => {
-    console.error("Video element error:", e);
+    setErrorCount(prev => prev + 1);
     setLoadError("The video could not be loaded. Please ensure you have a stable connection. If the issue persists, the source might be temporarily unavailable.");
   };
 
@@ -107,6 +107,13 @@ export function VideoPlayer({
       const newMuted = !videoRef.current.muted;
       videoRef.current.muted = newMuted;
       setIsMuted(newMuted);
+    }
+  };
+
+  const handleRetry = () => {
+    setLoadError(null);
+    if (videoRef.current) {
+      videoRef.current.load();
     }
   };
 
@@ -138,11 +145,7 @@ export function VideoPlayer({
                   <p className="text-xs text-muted-foreground">Automatic viewing required for compliance.</p>
                 </div>
                 <Button 
-                  onClick={() => {
-                    setIsCompleted(true);
-                    setProgress(100);
-                    onVideoComplete(moduleId);
-                  }}
+                  onClick={handleEnded}
                   variant="default"
                   size="sm"
                 >
@@ -160,20 +163,25 @@ export function VideoPlayer({
       {loadError ? (
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>Video Load Error</AlertTitle>
-          <AlertDescription className="space-y-3">
+          <AlertTitle>Video Loading Error</AlertTitle>
+          <AlertDescription className="space-y-4">
             <p>{loadError}</p>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={() => window.location.reload()} className="flex items-center gap-2">
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" size="sm" onClick={handleRetry} className="flex items-center gap-2">
                 <RefreshCw className="h-3 w-3" />
-                Refresh Page
+                Retry Loading
               </Button>
+              {errorCount >= 1 && (
+                 <Button variant="default" size="sm" onClick={handleEnded}>
+                   Mark as Viewed (Manual Fallback)
+                 </Button>
+              )}
             </div>
+            <p className="text-[10px] opacity-70 italic">If the video fails to load, you may use the manual fallback to continue your training.</p>
           </AlertDescription>
         </Alert>
       ) : (
         <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-black group shadow-lg">
-          {/* Using a key forces the video element to re-mount when the URL changes */}
           <video
             ref={videoRef}
             key={videoUrl}
