@@ -29,7 +29,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-2',
         title: 'Safety & Prevention',
-        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4?updatedAt=177191284354',
+        videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(3).mp4',
         content: 'Learn defensive driving techniques to anticipate light changes and avoid dangerous situations at intersections.',
         isCompleted: false,
         quiz: { 
