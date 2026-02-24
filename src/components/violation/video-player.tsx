@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useMemo, useEffect, useCallback } from 'react';
-import { CheckCircle, Play, Pause, Lock, RefreshCw, Volume2, VolumeX } from 'lucide-react';
+import { CheckCircle, Play, Pause, Lock, RefreshCw, Volume2, VolumeX, AlertCircle } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ export function VideoPlayer({
   const [isCompleted, setIsCompleted] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isMuted, setIsMuted] = useState(true);
+  const [isStalled, setIsStalled] = useState(false);
   const lastTimeRef = useRef(0);
 
   const youtubeInfo = useMemo(() => {
@@ -47,23 +48,20 @@ export function VideoPlayer({
     setLoadError(null);
     setIsPlaying(false);
     setIsMuted(true);
-
-    if (!youtubeInfo.isYoutube && videoRef.current) {
-        videoRef.current.load();
-    }
-  }, [videoUrl, moduleId, youtubeInfo.isYoutube]);
+    setIsStalled(false);
+  }, [videoUrl, moduleId]);
 
   const togglePlay = useCallback(() => {
     if (isCompleted || youtubeInfo.isYoutube || loadError) return;
     if (!videoRef.current) return;
     
     if (videoRef.current.paused) {
-      videoRef.current.play().catch(() => {
-          if (videoRef.current) {
-            videoRef.current.muted = true;
-            setIsMuted(true);
-            videoRef.current.play().catch(() => {});
-          }
+      videoRef.current.play().catch((err) => {
+          console.error("Playback failed:", err);
+          // Browsers often require interaction for unmuted playback
+          videoRef.current!.muted = true;
+          setIsMuted(true);
+          videoRef.current!.play().catch(() => {});
       });
     } else {
       videoRef.current.pause();
@@ -73,7 +71,8 @@ export function VideoPlayer({
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     
-    if (videoRef.current.currentTime > lastTimeRef.current + 1.2) {
+    // STRICT: Prevent skipping forward
+    if (videoRef.current.currentTime > lastTimeRef.current + 1.5) {
       videoRef.current.currentTime = lastTimeRef.current;
     } else {
       lastTimeRef.current = videoRef.current.currentTime;
@@ -90,8 +89,9 @@ export function VideoPlayer({
     setIsPlaying(false);
   };
 
-  const handleVideoError = () => {
-    setLoadError("The video could not be loaded. Please ensure you have a stable connection and the source is accessible.");
+  const handleVideoError = (e: any) => {
+    console.error("Video element error:", e);
+    setLoadError("The video could not be loaded. Please ensure you have a stable connection. If the issue persists, the source might be temporarily unavailable.");
   };
 
   const toggleMute = (e: React.MouseEvent) => {
@@ -152,25 +152,32 @@ export function VideoPlayer({
     <div className="space-y-4">
       {loadError ? (
         <Alert variant="destructive">
+          <AlertCircle className="h-4 w-4" />
           <AlertTitle>Video Load Error</AlertTitle>
           <AlertDescription className="space-y-3">
             <p>{loadError}</p>
-            <Button variant="outline" size="sm" onClick={() => window.location.reload()} className="flex items-center gap-2">
-              <RefreshCw className="h-3 w-3" />
-              Retry Connection
-            </Button>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={() => window.location.reload()} className="flex items-center gap-2">
+                <RefreshCw className="h-3 w-3" />
+                Refresh Page
+              </Button>
+            </div>
           </AlertDescription>
         </Alert>
       ) : (
         <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-black group shadow-lg">
+          {/* Using a key forces the video element to re-mount when the URL changes, which is more reliable than .load() */}
           <video
             ref={videoRef}
             key={videoUrl}
             className="h-full w-full object-contain cursor-pointer"
             onTimeUpdate={handleTimeUpdate}
             onEnded={handleEnded}
-            onPlay={() => setIsPlaying(true)}
+            onPlay={() => { setIsPlaying(true); setIsStalled(false); }}
             onPause={() => setIsPlaying(false)}
+            onStalled={() => setIsStalled(true)}
+            onWaiting={() => setIsStalled(true)}
+            onCanPlay={() => setIsStalled(false)}
             onError={handleVideoError}
             onContextMenu={(e) => e.preventDefault()}
             playsInline
@@ -191,7 +198,9 @@ export function VideoPlayer({
               )}
               onClick={togglePlay}
             >
-              {isPlaying ? (
+              {isStalled ? (
+                <RefreshCw className="h-14 w-14 text-white animate-spin opacity-70" />
+              ) : isPlaying ? (
                   <Pause className="h-14 w-14 text-white drop-shadow-md" />
               ) : (
                   <Play className="h-14 w-14 text-white drop-shadow-md" />
@@ -221,13 +230,24 @@ export function VideoPlayer({
 
           {!isCompleted && (
             <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
-              <div className="flex items-center gap-2 px-2">
-                <Lock className="h-3 w-3 text-white/70" />
-                <Progress value={progress} className="flex-1 h-1.5" />
+              <div className="flex flex-col gap-1 px-2">
+                <div className="flex items-center justify-between text-[10px] text-white/70">
+                   <div className="flex items-center gap-1">
+                      <Lock className="h-2 w-2" />
+                      <span>SECURE TRAINING MODE</span>
+                   </div>
+                   <span>{Math.round(progress)}%</span>
+                </div>
+                <Progress value={progress} className="h-1.5" />
               </div>
             </div>
           )}
         </div>
+      )}
+      {!isCompleted && !loadError && (
+        <p className="text-xs text-muted-foreground text-center">
+          Playback controls are restricted to ensure full compliance with mandatory safety training.
+        </p>
       )}
     </div>
   );
