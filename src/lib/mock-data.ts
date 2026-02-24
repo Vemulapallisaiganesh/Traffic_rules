@@ -239,22 +239,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'mobile-usage-violation',
     modules: [
-      { id: 'M006-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/uMa-rFmYmbA?si=79wmYlZJsieALUn6', content: 'Distracted driving laws.', isCompleted: false, quiz: { questions: [{
+      { id: 'M006-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4', content: 'Distracted driving laws.', isCompleted: false, quiz: { questions: [{
         question: "Using a handheld mobile phone while driving is...",
         options: ["A form of distracted driving and often illegal", "Safe if you are a good driver", "Legal in most places", "Recommended for navigation"],
         correctAnswer: "A form of distracted driving and often illegal"
       }], isCompleted: false } },
-      { id: 'M006-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/uMa-rFmYmbA?si=79wmYlZJsieALUn6', content: 'Cognitive distraction risks.', isCompleted: false, quiz: { questions: [{
+      { id: 'M006-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4', content: 'Cognitive distraction risks.', isCompleted: false, quiz: { questions: [{
         question: "What is 'cognitive distraction'?",
         options: ["Taking your mind off driving", "Taking your eyes off the road", "Taking your hands off the wheel", "Loud music in the car"],
         correctAnswer: "Taking your mind off driving"
       }], isCompleted: false } },
-      { id: 'M006-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/uMa-rFmYmbA?si=79wmYlZJsieALUn6', content: 'Distraction consequences.', isCompleted: false, quiz: { questions: [{
+      { id: 'M006-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4', content: 'Distraction consequences.', isCompleted: false, quiz: { questions: [{
         question: "A few seconds of distraction can lead to...",
         options: ["Life-altering accidents", "A small delay", "A near miss", "Better traffic flow"],
         correctAnswer: "Life-altering accidents"
       }], isCompleted: false } },
-      { id: 'M006-4', title: 'Practical Application', videoUrl: 'https://youtu.be/uMa-rFmYmbA?si=79wmYlZJsieALUn6', content: 'Avoiding phone use.', isCompleted: false, quiz: { questions: [{
+      { id: 'M006-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4', content: 'Avoiding phone use.', isCompleted: false, quiz: { questions: [{
         question: "What is a good habit to avoid using your phone while driving?",
         options: ["Put your phone on silent and out of reach", "Hold your phone in your lap", "Text only at red lights", "Use social media while driving"],
         correctAnswer: "Put your phone on silent and out of reach"
@@ -271,22 +271,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'underage-driving-violation',
     modules: [
-      { id: 'M007-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/VYjDDn1b4Go?si=H8Q5vWMsCIQlh820', content: 'Legal age restrictions.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7).mp4', content: 'Legal age restrictions.', isCompleted: false, quiz: { questions: [{
         question: "What is a 'learner's permit'?",
         options: ["A restricted license to practice driving with supervision", "A full driver's license", "A permit to buy a car", "A license to drive alone"],
         correctAnswer: "A restricted license to practice driving with supervision"
       }], isCompleted: false } },
-      { id: 'M007-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/VYjDDn1b4Go?si=H8Q5vWMsCIQlh820', content: 'Inexperienced driver risks.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7).mp4', content: 'Inexperienced driver risks.', isCompleted: false, quiz: { questions: [{
         question: "Why are underage drivers at a higher risk of crashing?",
         options: ["They have less experience and underdeveloped decision-making skills", "They are better drivers", "They drive safer cars", "They always follow the rules"],
         correctAnswer: "They have less experience and underdeveloped decision-making skills"
       }], isCompleted: false } },
-      { id: 'M007-3', title: 'Legal Consequences', videoUrl: 'https://youtu.be/VYjDDn1b4Go?si=H8Q5vWMsCIQlh820', content: 'Legal consequences of underage driving.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-3', title: 'Legal Consequences', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7).mp4', content: 'Legal consequences of underage driving.', isCompleted: false, quiz: { questions: [{
         question: "Who can be held legally responsible for an underage driving incident?",
         options: ["Both the minor and the vehicle owner", "Only the minor", "Only the vehicle owner", "No one"],
         correctAnswer: "Both the minor and the vehicle owner"
       }], isCompleted: false } },
-      { id: 'M007-4', title: 'Practical Application', videoUrl: 'https://youtu.be/VYjDDn1b4Go?si=H8Q5vWMsCIQlh820', content: 'Parental responsibility.', isCompleted: false, quiz: { questions: [{
+      { id: 'M007-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(7).mp4', content: 'Parental responsibility.', isCompleted: false, quiz: { questions: [{
         question: "What is the role of a parent in teaching a teen to drive?",
         options: ["To provide supervised practice and set a good example", "To give them the keys and let them learn", "To ignore their driving habits", "To encourage them to speed"],
         correctAnswer: "To provide supervised practice and set a good example"
@@ -303,22 +303,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'wrong-side-driving-violation',
     modules: [
-      { id: 'M008-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/OGOOImWnZzQ?si=VUeUL50M2mwBiGN6', content: 'One-way signs.', isCompleted: false, quiz: { questions: [{
+      { id: 'M008-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(8).mp4', content: 'One-way signs.', isCompleted: false, quiz: { questions: [{
         question: "What does a 'Do Not Enter' sign indicate?",
         options: ["You are entering a one-way street the wrong way", "A suggested route", "The road ahead is closed to all traffic", "A parking area"],
         correctAnswer: "You are entering a one-way street the wrong way"
       }], isCompleted: false } },
-      { id: 'M008-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/OGOOImWnZzQ?si=VUeUL50M2mwBiGN6', content: 'Head-on collision danger.', isCompleted: false, quiz: { questions: [{
+      { id: 'M008-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(8).mp4', content: 'Head-on collision danger.', isCompleted: false, quiz: { questions: [{
         question: "Wrong-way driving significantly increases the risk of what type of collision?",
         options: ["Head-on collisions", "Rear-end collisions", "Parking lot bumps", "Minor fender-benders"],
         correctAnswer: "Head-on collisions"
       }], isCompleted: false } },
-      { id: 'M008-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/OGOOImWnZzQ?si=VUeUL50M2mwBiGN6', content: 'Dashcam analysis.', isCompleted: false, quiz: { questions: [{
+      { id: 'M008-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(8).mp4', content: 'Dashcam analysis.', isCompleted: false, quiz: { questions: [{
         question: "What is a common cause of wrong-way driving incidents?",
         options: ["Driver confusion or impairment", "Following a GPS perfectly", "Good weather conditions", "Heavy traffic"],
         correctAnswer: "Driver confusion or impairment"
       }], isCompleted: false } },
-      { id: 'M008-4', title: 'Practical Application', videoUrl: 'https://youtu.be/OGOOImWnZzQ?si=VUeUL50M2mwBiGN6', content: 'Accidental entry recovery.', isCompleted: false, quiz: { questions: [{
+      { id: 'M008-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(8).mp4', content: 'Accidental entry recovery.', isCompleted: false, quiz: { questions: [{
         question: "If you realize you are driving the wrong way, you should...",
         options: ["Pull over to the side and stop safely, then turn around when clear", "Continue to the next exit", "Speed up to get off the road faster", "Reverse all the way back"],
         correctAnswer: "Pull over to the side and stop safely, then turn around when clear"
@@ -335,22 +335,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'overloading-violation',
     modules: [
-      { id: 'M009-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/S55oDxnwhpY?si=1YAHFNYwyy-_9AgV', content: 'Vehicle weight limits.', isCompleted: false, quiz: { questions: [{
+      { id: 'M009-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(9).mp4', content: 'Vehicle weight limits.', isCompleted: false, quiz: { questions: [{
         question: "What does 'GVWR' (Gross Vehicle Weight Rating) mean?",
         options: ["The maximum allowed weight of the vehicle, including passengers and cargo", "The vehicle's current weight", "The weight of the cargo only", "The number of passengers allowed"],
         correctAnswer: "The maximum allowed weight of the vehicle, including passengers and cargo"
       }], isCompleted: false } },
-      { id: 'M009-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/S55oDxnwhpY?si=1YAHFNYwyy-_9AgV', content: 'How overloading affects braking.', isCompleted: false, quiz: { questions: [{
+      { id: 'M009-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(9).mp4', content: 'How overloading affects braking.', isCompleted: false, quiz: { questions: [{
         question: "How does overloading affect a vehicle's performance?",
         options: ["It can cause tire blowouts and brake failure", "It improves braking", "It increases stability", "It makes the vehicle faster"],
         correctAnswer: "It can cause tire blowouts and brake failure"
       }], isCompleted: false } },
-      { id: 'M009-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/S55oDxnwhpY?si=1YAHFNYwyy-_9AgV', content: 'Rollover analysis.', isCompleted: false, quiz: { questions: [{
+      { id: 'M009-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(9).mp4', content: 'Rollover analysis.', isCompleted: false, quiz: { questions: [{
         question: "Overloaded vehicles are more prone to what type of accident?",
         options: ["Rollovers", "Minor scratches", "Getting good gas mileage", "Speeding tickets"],
         correctAnswer: "Rollovers"
       }], isCompleted: false } },
-      { id: 'M009-4', title: 'Practical Application', videoUrl: 'https://youtu.be/S55oDxnwhpY?si=1YAHFNYwyy-_9AgV', content: 'Proper loading techniques.', isCompleted: false, quiz: { questions: [{
+      { id: 'M009-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(9).mp4', content: 'Proper loading techniques.', isCompleted: false, quiz: { questions: [{
         question: "When loading a vehicle, where should the heaviest items be placed?",
         options: ["As low and as close to the center of the vehicle as possible", "On the roof", "As high as possible", "All on one side"],
         correctAnswer: "As low and as close to the center of the vehicle as possible"
@@ -399,22 +399,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'pedestrian-safety-violation',
     modules: [
-      { id: 'M011-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/asboUCMVobY?si=KU1AZF_-E-oWLyPa', content: 'Pedestrian right-of-way laws.', isCompleted: false, quiz: { questions: [{
+      { id: 'M011-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(11).mp4', content: 'Pedestrian right-of-way laws.', isCompleted: false, quiz: { questions: [{
         question: "Who has the right-of-way at a crosswalk?",
         options: ["Pedestrians", "Vehicles", "The faster person or vehicle", "Cyclists"],
         correctAnswer: "Pedestrians"
       }], isCompleted: false } },
-      { id: 'M011-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/asboUCMVobY?si=KU1AZF_-E-oWLyPa', content: 'Scanning for pedestrians.', isCompleted: false, quiz: { questions: [{
+      { id: 'M011-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(11).mp4', content: 'Scanning for pedestrians.', isCompleted: false, quiz: { questions: [{
         question: "When should you be especially cautious of pedestrians?",
         options: ["Near schools, parks, and residential areas", "Only on highways", "Only during the day", "When you are in a hurry"],
         correctAnswer: "Near schools, parks, and residential areas"
       }], isCompleted: false } },
-      { id: 'M011-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/asboUCMVobY?si=KU1AZF_-E-oWLyPa', content: 'Vulnerable road users.', isCompleted: false, quiz: { questions: [{
+      { id: 'M011-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(11).mp4', content: 'Vulnerable road users.', isCompleted: false, quiz: { questions: [{
         question: "Why are pedestrians so vulnerable in accidents?",
         options: ["They have no protection", "They are slow", "They don't pay attention", "They are smaller"],
         correctAnswer: "They have no protection"
       }], isCompleted: false } },
-      { id: 'M011-4', title: 'Practical Application', videoUrl: 'https://youtu.be/asboUCMVobY?si=KU1AZF_-E-oWLyPa', content: 'Anticipating behavior.', isCompleted: false, quiz: { questions: [{
+      { id: 'M011-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(11).mp4', content: 'Anticipating behavior.', isCompleted: false, quiz: { questions: [{
         question: "What should you do if a car in the next lane has stopped at a crosswalk?",
         options: ["Stop, as a pedestrian may be crossing", "Pass the stopped car quickly", "Honk at the car to move", "Change lanes and go around"],
         correctAnswer: "Stop, as a pedestrian may be crossing"
@@ -431,22 +431,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'defensive-driving-violation',
     modules: [
-      { id: 'M012-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'The concept of "Reasonable and Prudent" distance.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(12).mp4', content: 'The concept of "Reasonable and Prudent" distance.', isCompleted: false, quiz: { questions: [{
         question: "What is tailgating?",
         options: ["Following another vehicle too closely", "Driving too slowly", "Changing lanes frequently", "Using your car's tailgate for a party"],
         correctAnswer: "Following another vehicle too closely"
       }], isCompleted: false } },
-      { id: 'M012-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'The 3-second rule.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(12).mp4', content: 'The 3-second rule.', isCompleted: false, quiz: { questions: [{
         question: "What is the '3-second rule'?",
         options: ["A method to ensure a safe following distance", "You must stop for 3 seconds at a stop sign", "The time it takes to change a tire", "The time you have to cross a yellow light"],
         correctAnswer: "A method to ensure a safe following distance"
       }], isCompleted: false } },
-      { id: 'M012-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'Chain-reaction collisions.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(12).mp4', content: 'Chain-reaction collisions.', isCompleted: false, quiz: { questions: [{
         question: "Tailgating is a common cause of what type of accident?",
         options: ["Rear-end collisions", "Head-on collisions", "Rollovers", "Tire blowouts"],
         correctAnswer: "Rear-end collisions"
       }], isCompleted: false } },
-      { id: 'M012-4', title: 'Practical Application', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'Managing aggressive drivers.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(12).mp4', content: 'Managing aggressive drivers.', isCompleted: false, quiz: { questions: [{
         question: "If a driver is tailgating you, what should you do?",
         options: ["Move over and let them pass when safe", "Brake suddenly to warn them", "Speed up to get away", "Block them from passing"],
         correctAnswer: "Move over and let them pass when safe"
@@ -463,22 +463,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'first-aid-basics-violation',
     modules: [
-      { id: 'M013-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/5OKFljZ2GQE?si=2ylSXNpZpLUbgoRH', content: 'Good Samaritan laws.', isCompleted: false, quiz: { questions: [{
+      { id: 'M013-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(13).mp4', content: 'Good Samaritan laws.', isCompleted: false, quiz: { questions: [{
         question: "What do 'Good Samaritan' laws generally do?",
         options: ["Protect you from liability when you voluntarily offer aid", "Require you to provide first aid", "Pay you for helping at an accident", "Allow you to leave an accident scene"],
         correctAnswer: "Protect you from liability when you voluntarily offer aid"
       }], isCompleted: false } },
-      { id: 'M013-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/5OKFljZ2GQE?si=2ylSXNpZpLUbgoRH', content: 'Securing an accident scene.', isCompleted: false, quiz: { questions: [{
+      { id: 'M013-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(13).mp4', content: 'Securing an accident scene.', isCompleted: false, quiz: { questions: [{
         question: "What is the first thing you should do at an accident scene?",
         options: ["Ensure the scene is safe for you and others", "Start first aid immediately", "Move the injured person", "Take photos for insurance"],
         correctAnswer: "Ensure the scene is safe for you and others"
       }], isCompleted: false } },
-      { id: 'M013-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/5OKFljZ2GQE?si=2ylSXNpZpLUbgoRH', content: 'Immediate care benefits.', isCompleted: false, quiz: { questions: [{
+      { id: 'M013-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(13).mp4', content: 'Immediate care benefits.', isCompleted: false, quiz: { questions: [{
         question: "Immediate bystander care can...",
         options: ["Significantly improve a victim's chance of survival", "Make things worse", "Replace the need for paramedics", "Be very expensive"],
         correctAnswer: "Significantly improve a victim's chance of survival"
       }], isCompleted: false } },
-      { id: 'M013-4', title: 'Practical Application', videoUrl: 'https://youtu.be/5OKFljZ2GQE?si=2ylSXNpZpLUbgoRH', content: 'Basic life support steps.', isCompleted: false, quiz: { questions: [{
+      { id: 'M013-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(13).mp4', content: 'Basic life support steps.', isCompleted: false, quiz: { questions: [{
         question: "To control severe bleeding, you should...",
         options: ["Apply direct pressure with a clean cloth", "Apply a tourniquet immediately", "Pour water on the wound", "Elevate the legs"],
         correctAnswer: "Apply direct pressure with a clean cloth"
@@ -495,22 +495,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'vehicle-maintenance-violation',
     modules: [
-      { id: 'M014-1', title: 'Road-worthy conditions', videoUrl: 'https://youtube.com/shorts/tAlrXpn5MOc?si=Dw18LgJvYSjzBjrK', content: 'Legal statutes regarding the maintenance of a vehicle.', isCompleted: false, quiz: { questions: [{
+      { id: 'M014-1', title: 'Road-worthy conditions', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(14).mp4', content: 'Legal statutes regarding the maintenance of a vehicle.', isCompleted: false, quiz: { questions: [{
         question: "Who is responsible for ensuring a vehicle is in safe, road-worthy condition?",
         options: ["The vehicle owner", "The government", "The mechanic", "The police"],
         correctAnswer: "The vehicle owner"
       }], isCompleted: false } },
-      { id: 'M014-2', title: 'How defects lead to failure', videoUrl: 'https://youtube.com/shorts/tAlrXpn5MOc?si=Dw18LgJvYSjzBjrK', content: 'Understanding the impact of neglected maintenance on road safety.', isCompleted: false, quiz: { questions: [{
+      { id: 'M014-2', title: 'How defects lead to failure', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(14).mp4', content: 'Understanding the impact of neglected maintenance on road safety.', isCompleted: false, quiz: { questions: [{
         question: "Bald tires are especially dangerous in what condition?",
         options: ["In wet or rainy conditions", "On dry roads", "In hot weather", "When parked"],
         correctAnswer: "In wet or rainy conditions"
       }], isCompleted: false } },
-      { id: 'M014-3', title: 'Accident investigation case studies', videoUrl: 'https://youtube.com/shorts/tAlrXpn5MOc?si=Dw18LgJvYSjzBjrK', content: 'Real-world analysis of accidents caused by technical failures.', isCompleted: false, quiz: { questions: [{
+      { id: 'M014-3', title: 'Accident investigation case studies', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(14).mp4', content: 'Real-world analysis of accidents caused by technical failures.', isCompleted: false, quiz: { questions: [{
         question: "A crash caused by brake failure is often linked to...",
         options: ["Neglected vehicle maintenance", "Bad luck", "Poor road design", "The other driver"],
         correctAnswer: "Neglected vehicle maintenance"
       }], isCompleted: false } },
-      { id: 'M014-4', title: 'Safety check techniques', videoUrl: 'https://youtube.com/shorts/tAlrXpn5MOc?si=Dw18LgJvYSjzBjrK', content: 'Practical tips for regular vehicle safety inspections.', isCompleted: false, quiz: { questions: [{
+      { id: 'M014-4', title: 'Safety check techniques', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(14).mp4', content: 'Practical tips for regular vehicle safety inspections.', isCompleted: false, quiz: { questions: [{
         question: "What is a simple way to check tire tread depth?",
         options: ["Use a penny or a quarter", "Use a pressure gauge", "Look at the tire's color", "Kick the tire"],
         correctAnswer: "Use a penny or a quarter"
@@ -527,22 +527,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'environmental-impact-violation',
     modules: [
-      { id: 'M015-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/bpFu85IMVhM?si=nxFJauSeLvIrHBgE', content: 'Emissions standards.', isCompleted: false, quiz: { questions: [{
+      { id: 'M015-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Emissions standards.', isCompleted: false, quiz: { questions: [{
         question: "What is the purpose of vehicle emissions standards?",
         options: ["To limit the amount of pollution a car can produce", "To make cars more expensive", "To improve vehicle performance", "To increase fuel consumption"],
         correctAnswer: "To limit the amount of pollution a car can produce"
       }], isCompleted: false } },
-      { id: 'M015-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/bpFu85IMVhM?si=nxFJauSeLvIrHBgE', content: 'Aggressive driving pollution.', isCompleted: false, quiz: { questions: [{
+      { id: 'M015-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Aggressive driving pollution.', isCompleted: false, quiz: { questions: [{
         question: "How does aggressive driving affect fuel economy?",
         options: ["It significantly lowers fuel economy", "It improves fuel economy", "It has no effect", "It is the most efficient way to drive"],
         correctAnswer: "It significantly lowers fuel economy"
       }], isCompleted: false } },
-      { id: 'M015-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/bpFu85IMVhM?si=nxFJauSeLvIrHBgE', content: 'Air quality impact.', isCompleted: false, quiz: { questions: [{
+      { id: 'M015-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Air quality impact.', isCompleted: false, quiz: { questions: [{
         question: "Vehicle emissions contribute to what environmental problem?",
         options: ["Smog and air pollution", "Clean air", "Water purification", "Forest growth"],
         correctAnswer: "Smog and air pollution"
       }], isCompleted: false } },
-      { id: 'M015-4', title: 'Practical Application', videoUrl: 'https://youtu.be/bpFu85IMVhM?si=nxFJauSeLvIrHBgE', content: 'Eco-driving techniques.', isCompleted: false, quiz: { questions: [{
+      { id: 'M015-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Eco-driving techniques.', isCompleted: false, quiz: { questions: [{
         question: "Which of the following is an 'eco-driving' technique?",
         options: ["Keeping tires properly inflated", "Idling your car for long periods", "Carrying unnecessary weight in your vehicle", "Driving with the windows down on the highway"],
         correctAnswer: "Keeping tires properly inflated"

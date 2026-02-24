@@ -9,6 +9,12 @@ export type Translation = {
     feedback: string;
     contact: string;
   };
+  portalAccess: {
+    title: string;
+    description: string;
+    login: string;
+    signup: string;
+  };
   login: {
     title: string;
     description: string;

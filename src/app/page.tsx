@@ -127,15 +127,15 @@ export default function Home() {
             <div className="mt-12 lg:mt-0">
                <Card className="shadow-xl rounded-xl text-center">
                 <CardHeader>
-                    <CardTitle className="text-3xl">Access the Portal</CardTitle>
-                    <CardDescription>Login or create an account to manage your compliance.</CardDescription>
+                    <CardTitle className="text-3xl">{t.portalAccess.title}</CardTitle>
+                    <CardDescription>{t.portalAccess.description}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
                     <Button asChild size="lg">
-                        <Link href="/login"><LogIn className="mr-2"/> Login</Link>
+                        <Link href="/login"><LogIn className="mr-2"/> {t.portalAccess.login}</Link>
                     </Button>
                     <Button asChild variant="secondary" size="lg">
-                        <Link href="/signup"><UserPlus className="mr-2"/> Sign Up</Link>
+                        <Link href="/signup"><UserPlus className="mr-2"/> {t.portalAccess.signup}</Link>
                     </Button>
                 </CardContent>
               </Card>
