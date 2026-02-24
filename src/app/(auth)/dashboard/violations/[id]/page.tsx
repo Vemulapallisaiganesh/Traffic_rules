@@ -75,6 +75,7 @@ export default function ViolationPage() {
     const percentage = (completedSteps / totalSteps) * 100;
     
     return {
+      weight: percentage, // This is just for local tracking
       compliancePercentage: percentage,
       areAllModulesCompleted: completedModules === violation.modules.length,
     };
@@ -115,7 +116,7 @@ export default function ViolationPage() {
           </h1>
           <p className="text-muted-foreground">
             {violation.description}
-          </h1>
+          </p>
         </div>
       </div>
       
