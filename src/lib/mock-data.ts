@@ -534,7 +534,7 @@ export const mockViolations: Violation[] = [
       }], isCompleted: false } },
       { id: 'M015-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Aggressive driving pollution.', isCompleted: false, quiz: { questions: [{
         question: "How does aggressive driving affect fuel economy?",
-        options: ["It significantly lowers fuel economy", "It improves fuel economy", "It has no effect", "It is the most efficient way to drive"],
+        options: ["It significantly lowers fuel economy", "It has no effect", "It is the most efficient way to drive"],
         correctAnswer: "It significantly lowers fuel economy"
       }], isCompleted: false } },
       { id: 'M015-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Air quality impact.', isCompleted: false, quiz: { questions: [{
