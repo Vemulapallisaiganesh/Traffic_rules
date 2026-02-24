@@ -1,10 +1,11 @@
 'use client';
 
-import { useRef, useState, useMemo, useEffect } from 'react';
-import { CheckCircle, Play, Pause, Lock, AlertCircle, RefreshCw } from 'lucide-react';
+import { useRef, useState, useMemo, useEffect, useCallback } from 'react';
+import { CheckCircle, Play, Pause, Lock, AlertCircle, RefreshCw, Volume2, VolumeX } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 interface VideoPlayerProps {
   videoUrl: string;
@@ -22,6 +23,7 @@ export function VideoPlayer({
   const [progress, setProgress] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [isMuted, setIsMuted] = useState(true); // Default to muted for reliable autoplay
   const lastTimeRef = useRef(0);
 
   const youtubeInfo = useMemo(() => {
@@ -31,54 +33,54 @@ export function VideoPlayer({
     if (match && match[2].length === 11) {
       return {
         isYoutube: true,
-        embedUrl: `https://www.youtube.com/embed/${match[2]}?autoplay=1&controls=0&rel=0&disablekb=1&modestbranding=1&iv_load_policy=3`,
+        embedUrl: `https://www.youtube.com/embed/${match[2]}?autoplay=1&controls=0&rel=0&disablekb=1&modestbranding=1&iv_load_policy=3&mute=1`,
         id: match[2]
       };
     }
     return { isYoutube: false };
   }, [videoUrl]);
 
+  // Reset state when moduleId or videoUrl changes
   useEffect(() => {
-    // Reset state when moduleId or videoUrl changes
     setIsCompleted(false);
     setProgress(0);
     lastTimeRef.current = 0;
     setLoadError(null);
     setIsPlaying(false);
+    setIsMuted(true);
 
     if (!youtubeInfo.isYoutube && videoRef.current) {
         videoRef.current.load();
-        const playPromise = videoRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Autoplay might be blocked by browser policy without interaction
-            setIsPlaying(false);
-          });
-        }
     }
   }, [videoUrl, moduleId, youtubeInfo.isYoutube]);
 
-  const togglePlay = () => {
+  const togglePlay = useCallback(() => {
     if (isCompleted || youtubeInfo.isYoutube || loadError) return;
     if (!videoRef.current) return;
     
     if (videoRef.current.paused) {
-      videoRef.current.play().catch(err => {
-          console.error("Playback error:", err);
-          setLoadError("Playback failed. Please click to try again.");
+      videoRef.current.play().catch(() => {
+          // Re-mute and try again if play is blocked
+          if (videoRef.current) {
+            videoRef.current.muted = true;
+            setIsMuted(true);
+            videoRef.current.play().catch(err => {
+              console.error("Playback failed even when muted:", err);
+            });
+          }
       });
       setIsPlaying(true);
     } else {
       videoRef.current.pause();
       setIsPlaying(false);
     }
-  };
+  }, [isCompleted, youtubeInfo.isYoutube, loadError]);
 
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     
-    // STRICT: Prevent skipping forward. If currentTime jumps > 1.5s ahead of last recorded time, revert.
-    if (videoRef.current.currentTime > lastTimeRef.current + 1.5) {
+    // STRICT: Prevent skipping forward.
+    if (videoRef.current.currentTime > lastTimeRef.current + 1.2) {
       videoRef.current.currentTime = lastTimeRef.current;
     } else {
       lastTimeRef.current = videoRef.current.currentTime;
@@ -96,8 +98,17 @@ export function VideoPlayer({
   };
 
   const handleVideoError = (e: any) => {
-    console.error("Video loading error:", e);
-    setLoadError("The video could not be loaded. Please ensure you have a stable connection.");
+    // We don't log the raw error object to console to avoid developer errors
+    setLoadError("The video could not be loaded. Please ensure you have a stable connection and the source is accessible.");
+  };
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Don't trigger the play/pause toggle
+    if (videoRef.current) {
+      const newMuted = !videoRef.current.muted;
+      videoRef.current.muted = newMuted;
+      setIsMuted(newMuted);
+    }
   };
 
   if (youtubeInfo.isYoutube) {
@@ -124,19 +135,20 @@ export function VideoPlayer({
            <div className="flex flex-col gap-2 p-4 border rounded-lg bg-muted/30">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium">Mandatory Training Video</p>
-                  <p className="text-xs text-muted-foreground">Controls are disabled to ensure compliance with training regulations.</p>
+                  <p className="text-sm font-medium">Mandatory Training Video (YouTube)</p>
+                  <p className="text-xs text-muted-foreground">Automatic viewing required for compliance.</p>
                 </div>
-                <button 
+                <Button 
                   onClick={() => {
                     setIsCompleted(true);
                     setProgress(100);
                     onVideoComplete(moduleId);
                   }}
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium shadow-sm hover:bg-primary/90 transition-colors"
+                  variant="default"
+                  size="sm"
                 >
                   Mark as Viewed
-                </button>
+                </Button>
               </div>
            </div>
         )}
@@ -163,7 +175,6 @@ export function VideoPlayer({
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-black group shadow-lg">
       <video
-        key={videoUrl}
         ref={videoRef}
         className="h-full w-full object-contain cursor-pointer"
         onTimeUpdate={handleTimeUpdate}
@@ -173,16 +184,22 @@ export function VideoPlayer({
         onError={handleVideoError}
         onContextMenu={(e) => e.preventDefault()}
         playsInline
+        autoPlay
+        muted={isMuted}
         onClick={togglePlay}
         preload="auto"
+        src={videoUrl}
       >
-          <source src={videoUrl} type="video/mp4" />
           Your browser does not support the video tag.
       </video>
       
+      {/* Play/Pause Overlay */}
       {!isCompleted && !loadError && (
         <div 
-          className={`absolute inset-0 flex items-center justify-center bg-black/10 transition-opacity cursor-pointer ${isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'}`}
+          className={cn(
+            "absolute inset-0 flex items-center justify-center bg-black/10 transition-opacity cursor-pointer",
+            isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+          )}
           onClick={togglePlay}
         >
           {isPlaying ? (
@@ -191,6 +208,18 @@ export function VideoPlayer({
               <Play className="h-14 w-14 text-white drop-shadow-md" />
           )}
         </div>
+      )}
+
+      {/* Custom Mute/Unmute - Required because user wants no native mute button but browsers block sound on autoplay */}
+      {!isCompleted && !loadError && (
+        <Button
+          variant="ghost"
+          size="icon"
+          className="absolute top-4 right-4 h-10 w-10 bg-black/40 text-white hover:bg-black/60 rounded-full"
+          onClick={toggleMute}
+        >
+          {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+        </Button>
       )}
 
       {isCompleted && (

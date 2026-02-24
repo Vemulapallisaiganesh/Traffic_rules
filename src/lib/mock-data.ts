@@ -180,7 +180,7 @@ export const mockViolations: Violation[] = [
         options: ["All passengers", "Only the driver", "Only front-seat passengers", "Only children"],
         correctAnswer: "All passengers"
       }], isCompleted: false } },
-      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'The science behind how seat belts prevent injury and save lives in a arrow.', isCompleted: false, quiz: { questions: [{
+      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'The science behind how seat belts prevent injury and save lives in a collision.', isCompleted: false, quiz: { questions: [{
         question: "What is the primary purpose of a seat belt?",
         options: ["To prevent you from being ejected from the vehicle", "To keep you comfortable", "To remind you to drive safely", "To avoid a ticket"],
         correctAnswer: "To prevent you from being ejected from the vehicle"
@@ -431,7 +431,7 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'defensive-driving-violation',
     modules: [
-      { id: 'M012-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'Reasonable and prudent distance.', isCompleted: false, quiz: { questions: [{
+      { id: 'M012-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/YTXtL3-MDIk?si=Roi14ehxqcz_w7_G', content: 'The concept of "Reasonable and Prudent" distance.', isCompleted: false, quiz: { questions: [{
         question: "What is tailgating?",
         options: ["Following another vehicle too closely", "Driving too slowly", "Changing lanes frequently", "Using your car's tailgate for a party"],
         correctAnswer: "Following another vehicle too closely"
