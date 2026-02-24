@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useMemo, useEffect, useCallback } from 'react';
-import { CheckCircle, Play, Pause, Lock, AlertCircle, RefreshCw, Volume2, VolumeX } from 'lucide-react';
+import { CheckCircle, Play, Pause, Lock, RefreshCw, Volume2, VolumeX } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -23,7 +23,7 @@ export function VideoPlayer({
   const [progress, setProgress] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [isMuted, setIsMuted] = useState(true); // Default to muted for reliable autoplay
+  const [isMuted, setIsMuted] = useState(true);
   const lastTimeRef = useRef(0);
 
   const youtubeInfo = useMemo(() => {
@@ -40,7 +40,6 @@ export function VideoPlayer({
     return { isYoutube: false };
   }, [videoUrl]);
 
-  // Reset state when moduleId or videoUrl changes
   useEffect(() => {
     setIsCompleted(false);
     setProgress(0);
@@ -60,26 +59,20 @@ export function VideoPlayer({
     
     if (videoRef.current.paused) {
       videoRef.current.play().catch(() => {
-          // Re-mute and try again if play is blocked
           if (videoRef.current) {
             videoRef.current.muted = true;
             setIsMuted(true);
-            videoRef.current.play().catch(err => {
-              console.error("Playback failed even when muted:", err);
-            });
+            videoRef.current.play().catch(() => {});
           }
       });
-      setIsPlaying(true);
     } else {
       videoRef.current.pause();
-      setIsPlaying(false);
     }
   }, [isCompleted, youtubeInfo.isYoutube, loadError]);
 
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     
-    // STRICT: Prevent skipping forward.
     if (videoRef.current.currentTime > lastTimeRef.current + 1.2) {
       videoRef.current.currentTime = lastTimeRef.current;
     } else {
@@ -97,13 +90,12 @@ export function VideoPlayer({
     setIsPlaying(false);
   };
 
-  const handleVideoError = (e: any) => {
-    // We don't log the raw error object to console to avoid developer errors
+  const handleVideoError = () => {
     setLoadError("The video could not be loaded. Please ensure you have a stable connection and the source is accessible.");
   };
 
   const toggleMute = (e: React.MouseEvent) => {
-    e.stopPropagation(); // Don't trigger the play/pause toggle
+    e.stopPropagation();
     if (videoRef.current) {
       const newMuted = !videoRef.current.muted;
       videoRef.current.muted = newMuted;
@@ -156,87 +148,85 @@ export function VideoPlayer({
     );
   }
 
-  if (loadError) {
-      return (
-          <Alert variant="destructive">
-              <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Video Load Error</AlertTitle>
-              <AlertDescription className="space-y-3">
-                  <p>{loadError}</p>
-                  <Button variant="outline" size="sm" onClick={() => window.location.reload()} className="flex items-center gap-2">
-                      <RefreshCw className="h-3 w-3" />
-                      Retry Connection
-                  </Button>
-              </AlertDescription>
-          </Alert>
-      );
-  }
-
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-black group shadow-lg">
-      <video
-        ref={videoRef}
-        className="h-full w-full object-contain cursor-pointer"
-        onTimeUpdate={handleTimeUpdate}
-        onEnded={handleEnded}
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-        onError={handleVideoError}
-        onContextMenu={(e) => e.preventDefault()}
-        playsInline
-        autoPlay
-        muted={isMuted}
-        onClick={togglePlay}
-        preload="auto"
-        src={videoUrl}
-      >
-          Your browser does not support the video tag.
-      </video>
-      
-      {/* Play/Pause Overlay */}
-      {!isCompleted && !loadError && (
-        <div 
-          className={cn(
-            "absolute inset-0 flex items-center justify-center bg-black/10 transition-opacity cursor-pointer",
-            isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+    <div className="space-y-4">
+      {loadError ? (
+        <Alert variant="destructive">
+          <AlertTitle>Video Load Error</AlertTitle>
+          <AlertDescription className="space-y-3">
+            <p>{loadError}</p>
+            <Button variant="outline" size="sm" onClick={() => window.location.reload()} className="flex items-center gap-2">
+              <RefreshCw className="h-3 w-3" />
+              Retry Connection
+            </Button>
+          </AlertDescription>
+        </Alert>
+      ) : (
+        <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-black group shadow-lg">
+          <video
+            ref={videoRef}
+            key={videoUrl}
+            className="h-full w-full object-contain cursor-pointer"
+            onTimeUpdate={handleTimeUpdate}
+            onEnded={handleEnded}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onError={handleVideoError}
+            onContextMenu={(e) => e.preventDefault()}
+            playsInline
+            autoPlay
+            muted={isMuted}
+            onClick={togglePlay}
+            preload="auto"
+          >
+            <source src={videoUrl} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          
+          {!isCompleted && (
+            <div 
+              className={cn(
+                "absolute inset-0 flex items-center justify-center bg-black/10 transition-opacity cursor-pointer",
+                isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+              )}
+              onClick={togglePlay}
+            >
+              {isPlaying ? (
+                  <Pause className="h-14 w-14 text-white drop-shadow-md" />
+              ) : (
+                  <Play className="h-14 w-14 text-white drop-shadow-md" />
+              )}
+            </div>
           )}
-          onClick={togglePlay}
-        >
-          {isPlaying ? (
-              <Pause className="h-14 w-14 text-white drop-shadow-md" />
-          ) : (
-              <Play className="h-14 w-14 text-white drop-shadow-md" />
+
+          {!isCompleted && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute top-4 right-4 h-10 w-10 bg-black/40 text-white hover:bg-black/60 rounded-full"
+              onClick={toggleMute}
+            >
+              {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+            </Button>
           )}
-        </div>
-      )}
 
-      {/* Custom Mute/Unmute - Required because user wants no native mute button but browsers block sound on autoplay */}
-      {!isCompleted && !loadError && (
-        <Button
-          variant="ghost"
-          size="icon"
-          className="absolute top-4 right-4 h-10 w-10 bg-black/40 text-white hover:bg-black/60 rounded-full"
-          onClick={toggleMute}
-        >
-          {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-        </Button>
-      )}
+          {isCompleted && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/60 pointer-events-none">
+              <div className="flex flex-col items-center gap-2 text-white p-4 rounded-lg">
+                <CheckCircle className="h-16 w-16 text-green-400" />
+                <span className="font-semibold text-lg">Training Completed</span>
+              </div>
+            </div>
+          )}
 
-      {isCompleted && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/60 pointer-events-none">
-          <div className="flex flex-col items-center gap-2 text-white p-4 rounded-lg">
-            <CheckCircle className="h-16 w-16 text-green-400" />
-            <span className="font-semibold text-lg">Training Completed</span>
-          </div>
-        </div>
-      )}
-
-      {!isCompleted && !loadError && (
-        <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
-          <div className="flex items-center gap-2 px-2">
-            <Lock className="h-3 w-3 text-white/70" />
-            <Progress value={progress} className="flex-1 h-1.5" />
-          </div>
+          {!isCompleted && (
+            <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+              <div className="flex items-center gap-2 px-2">
+                <Lock className="h-3 w-3 text-white/70" />
+                <Progress value={progress} className="flex-1 h-1.5" />
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
