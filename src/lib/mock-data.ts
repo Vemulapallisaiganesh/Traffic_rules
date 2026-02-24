@@ -13,7 +13,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-1',
         title: 'Legal Foundations of Traffic Signals',
-        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4?updatedAt=177191284354',
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4',
         content:
           'This module covers the legal statutes requiring adherence to traffic signals and the legal definition of a red light violation.',
         isCompleted: true,
@@ -44,7 +44,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-3',
         title: 'Real-World Impact',
-        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4?updatedAt=177191284354',
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4',
         content: 'Analysis of real-world accident footage resulting from red light violations, with expert commentary.',
         isCompleted: false,
         quiz: { 
@@ -59,7 +59,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-4',
         title: 'Practical Application',
-        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4?updatedAt=177191284354',
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4',
         content: 'Interactive simulator for decision-making at intersections under various conditions (e.g., weather, traffic).',
         isCompleted: false,
         quiz: { 
@@ -239,22 +239,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'mobile-usage-violation',
     modules: [
-      { id: 'M006-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4', content: 'Distracted driving laws.', isCompleted: false, quiz: { questions: [{
+      { id: 'M006-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4?updatedAt=1771947622607', content: 'Distracted driving laws.', isCompleted: false, quiz: { questions: [{
         question: "Using a handheld mobile phone while driving is...",
         options: ["A form of distracted driving and often illegal", "Safe if you are a good driver", "Legal in most places", "Recommended for navigation"],
         correctAnswer: "A form of distracted driving and often illegal"
       }], isCompleted: false } },
-      { id: 'M006-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4', content: 'Cognitive distraction risks.', isCompleted: false, quiz: { questions: [{
+      { id: 'M006-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4?updatedAt=1771947622607', content: 'Cognitive distraction risks.', isCompleted: false, quiz: { questions: [{
         question: "What is 'cognitive distraction'?",
         options: ["Taking your mind off driving", "Taking your eyes off the road", "Taking your hands off the wheel", "Loud music in the car"],
         correctAnswer: "Taking your mind off driving"
       }], isCompleted: false } },
-      { id: 'M006-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4', content: 'Distraction consequences.', isCompleted: false, quiz: { questions: [{
+      { id: 'M006-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4?updatedAt=1771947622607', content: 'Distraction consequences.', isCompleted: false, quiz: { questions: [{
         question: "A few seconds of distraction can lead to...",
         options: ["Life-altering accidents", "A small delay", "A near miss", "Better traffic flow"],
         correctAnswer: "Life-altering accidents"
       }], isCompleted: false } },
-      { id: 'M006-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4', content: 'Avoiding phone use.', isCompleted: false, quiz: { questions: [{
+      { id: 'M006-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(6).mp4?updatedAt=1771947622607', content: 'Avoiding phone use.', isCompleted: false, quiz: { questions: [{
         question: "What is a good habit to avoid using your phone while driving?",
         options: ["Put your phone on silent and out of reach", "Hold your phone in your lap", "Text only at red lights", "Use social media while driving"],
         correctAnswer: "Put your phone on silent and out of reach"
