@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview A Genkit flow that generates relevant traffic safety quiz questions.
+ * @fileOverview A Genkit flow that generates relevant traffic safety quiz questions focusing on Indian laws.
  *
  * - generateQuiz - A function that generates a quiz based on violation type and module.
  * - QuizGeneratorInput - The input type for the generator.
@@ -36,14 +36,14 @@ const quizPrompt = ai.definePrompt({
   name: 'quizPrompt',
   input: {schema: QuizGeneratorInputSchema},
   output: {schema: QuizGeneratorOutputSchema},
-  prompt: `You are an expert in Indian traffic laws (Motor Vehicles Act) and safety education. Create a certification quiz for a driver who committed a traffic violation in India.
+  prompt: `You are an expert in Indian traffic laws (The Motor Vehicles Act, 1988 and its amendments) and safety education. Create a certification quiz for a driver who committed a traffic violation in India.
 
 Violation: {{{violationType}}}
 Module: {{{moduleTitle}}}
 Language: {{{language}}}
 
-Generate 3 high-quality multiple-choice questions that test the driver's understanding of safety and legal compliance for this specific module, strictly following Indian traffic rules and regulations. 
-The questions must be professional, authoritative, and helpful for behavioral change.
+Generate 3 high-quality multiple-choice questions that test the driver's understanding of Indian road safety and legal compliance for this specific module. 
+The questions must strictly adhere to Indian traffic rules, specific penalties under the Motor Vehicles Act, and behavioral expectations for Indian roads.
 Respond in {{{language}}}.`,
 });
 

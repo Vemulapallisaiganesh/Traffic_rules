@@ -1,8 +1,10 @@
 'use client';
 
 import { useRef, useState, useMemo, useEffect } from 'react';
-import { CheckCircle, Play, Pause, Lock } from 'lucide-react';
+import { CheckCircle, Play, Pause, Lock, AlertCircle, RefreshCw } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 
 interface VideoPlayerProps {
   videoUrl: string;
@@ -19,9 +21,11 @@ export function VideoPlayer({
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const lastTimeRef = useRef(0);
 
   const youtubeInfo = useMemo(() => {
+    if (!videoUrl) return { isYoutube: false };
     const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
     const match = videoUrl.match(regExp);
     if (match && match[2].length === 11) {
@@ -34,23 +38,35 @@ export function VideoPlayer({
     return { isYoutube: false };
   }, [videoUrl]);
 
-  // Autoplay attempt for standard video
   useEffect(() => {
+    // Reset state when moduleId or videoUrl changes
+    setIsCompleted(false);
+    setProgress(0);
+    lastTimeRef.current = 0;
+    setLoadError(null);
+    setIsPlaying(false);
+
     if (!youtubeInfo.isYoutube && videoRef.current) {
-        // Attempt to play automatically
-        videoRef.current.play().catch(() => {
-            console.log("Autoplay blocked. User interaction required.");
+        videoRef.current.load();
+        const playPromise = videoRef.current.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // Autoplay might be blocked by browser policy without interaction
             setIsPlaying(false);
-        });
+          });
+        }
     }
-  }, [youtubeInfo.isYoutube, videoUrl]);
+  }, [videoUrl, moduleId, youtubeInfo.isYoutube]);
 
   const togglePlay = () => {
-    if (isCompleted || youtubeInfo.isYoutube) return;
+    if (isCompleted || youtubeInfo.isYoutube || loadError) return;
     if (!videoRef.current) return;
     
     if (videoRef.current.paused) {
-      videoRef.current.play().catch(console.error);
+      videoRef.current.play().catch(err => {
+          console.error("Playback error:", err);
+          setLoadError("Playback failed. Please click to try again.");
+      });
       setIsPlaying(true);
     } else {
       videoRef.current.pause();
@@ -61,15 +77,15 @@ export function VideoPlayer({
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     
-    // Prevent skipping forward - if current time jumps ahead more than 1.2s from last recorded time, revert.
-    if (videoRef.current.currentTime > lastTimeRef.current + 1.2) {
+    // STRICT: Prevent skipping forward. If currentTime jumps > 1.5s ahead of last recorded time, revert.
+    if (videoRef.current.currentTime > lastTimeRef.current + 1.5) {
       videoRef.current.currentTime = lastTimeRef.current;
     } else {
       lastTimeRef.current = videoRef.current.currentTime;
     }
 
     const currentProgress = (videoRef.current.currentTime / videoRef.current.duration) * 100;
-    setProgress(currentProgress);
+    setProgress(currentProgress || 0);
   };
 
   const handleEnded = () => {
@@ -77,6 +93,11 @@ export function VideoPlayer({
     setProgress(100);
     onVideoComplete(moduleId);
     setIsPlaying(false);
+  };
+
+  const handleVideoError = (e: any) => {
+    console.error("Video loading error:", e);
+    setLoadError("The video could not be loaded. Please ensure you have a stable connection.");
   };
 
   if (youtubeInfo.isYoutube) {
@@ -104,7 +125,7 @@ export function VideoPlayer({
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium">Mandatory Training Video</p>
-                  <p className="text-xs text-muted-foreground">Controls are disabled to ensure compliance with road safety training.</p>
+                  <p className="text-xs text-muted-foreground">Controls are disabled to ensure compliance with training regulations.</p>
                 </div>
                 <button 
                   onClick={() => {
@@ -123,26 +144,45 @@ export function VideoPlayer({
     );
   }
 
+  if (loadError) {
+      return (
+          <Alert variant="destructive">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Video Load Error</AlertTitle>
+              <AlertDescription className="space-y-3">
+                  <p>{loadError}</p>
+                  <Button variant="outline" size="sm" onClick={() => window.location.reload()} className="flex items-center gap-2">
+                      <RefreshCw className="h-3 w-3" />
+                      Retry Connection
+                  </Button>
+              </AlertDescription>
+          </Alert>
+      );
+  }
+
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-slate-950 group shadow-lg">
+    <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-black group shadow-lg">
       <video
+        key={videoUrl}
         ref={videoRef}
-        src={videoUrl}
         className="h-full w-full object-contain cursor-pointer"
         onTimeUpdate={handleTimeUpdate}
         onEnded={handleEnded}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
+        onError={handleVideoError}
         onContextMenu={(e) => e.preventDefault()}
         playsInline
-        autoPlay
         onClick={togglePlay}
-      />
+        preload="auto"
+      >
+          <source src={videoUrl} type="video/mp4" />
+          Your browser does not support the video tag.
+      </video>
       
-      {/* Custom play/pause overlay - No Mute Button rendered per request */}
-      {!isCompleted && (
+      {!isCompleted && !loadError && (
         <div 
-          className={`absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity cursor-pointer ${isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'}`}
+          className={`absolute inset-0 flex items-center justify-center bg-black/10 transition-opacity cursor-pointer ${isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'}`}
           onClick={togglePlay}
         >
           {isPlaying ? (
@@ -162,8 +202,7 @@ export function VideoPlayer({
         </div>
       )}
 
-      {/* Locked progress bar - native controls hidden */}
-      {!isCompleted && (
+      {!isCompleted && !loadError && (
         <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
           <div className="flex items-center gap-2 px-2">
             <Lock className="h-3 w-3 text-white/70" />
