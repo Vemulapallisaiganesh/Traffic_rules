@@ -13,7 +13,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-1',
         title: 'Legal Foundations of Traffic Signals',
-        videoUrl: 'https://ik.imagekit.io/bhargav20/Jumping%20red%20light%20always%20put%20you%20in%20danger%20_%20Cyberabad%20Traffic%20Police%20_%2031.05.2021.mp4',
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4?updatedAt=177191284354',
         content:
           'This module covers the legal statutes requiring adherence to traffic signals and the legal definition of a red light violation.',
         isCompleted: true,
@@ -29,7 +29,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-2',
         title: 'Safety & Prevention',
-        videoUrl: 'https://ik.imagekit.io/bhargav20/Jumping%20red%20light%20always%20put%20you%20in%20danger%20_%20Cyberabad%20Traffic%20Police%20_%2031.05.2021.mp4',
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4?updatedAt=177191284354',
         content: 'Learn defensive driving techniques to anticipate light changes and avoid dangerous situations at intersections.',
         isCompleted: false,
         quiz: { 
@@ -44,7 +44,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-3',
         title: 'Real-World Impact',
-        videoUrl: 'https://ik.imagekit.io/bhargav20/Jumping%20red%20light%20always%20put%20you%20in%20danger%20_%20Cyberabad%20Traffic%20Police%20_%2031.05.2021.mp4',
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4?updatedAt=177191284354',
         content: 'Analysis of real-world accident footage resulting from red light violations, with expert commentary.',
         isCompleted: false,
         quiz: { 
@@ -59,7 +59,7 @@ export const mockViolations: Violation[] = [
       {
         id: 'M001-4',
         title: 'Practical Application',
-        videoUrl: 'https://ik.imagekit.io/bhargav20/Jumping%20red%20light%20always%20put%20you%20in%20danger%20_%20Cyberabad%20Traffic%20Police%20_%2031.05.2021.mp4',
+        videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4?updatedAt=177191284354',
         content: 'Interactive simulator for decision-making at intersections under various conditions (e.g., weather, traffic).',
         isCompleted: false,
         quiz: { 

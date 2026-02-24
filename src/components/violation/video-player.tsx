@@ -37,8 +37,7 @@ export function VideoPlayer({
   // Autoplay attempt for standard video
   useEffect(() => {
     if (!youtubeInfo.isYoutube && videoRef.current) {
-        // We attempt to play unmuted as per "remove mute button" request.
-        // If the browser blocks it, the user will see the play overlay.
+        // Attempt to play automatically
         videoRef.current.play().catch(() => {
             console.log("Autoplay blocked. User interaction required.");
             setIsPlaying(false);
@@ -62,7 +61,7 @@ export function VideoPlayer({
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     
-    // Prevent skipping forward
+    // Prevent skipping forward - if current time jumps ahead more than 1.2s from last recorded time, revert.
     if (videoRef.current.currentTime > lastTimeRef.current + 1.2) {
       videoRef.current.currentTime = lastTimeRef.current;
     } else {
@@ -78,14 +77,6 @@ export function VideoPlayer({
     setProgress(100);
     onVideoComplete(moduleId);
     setIsPlaying(false);
-  };
-
-  // For YouTube, we simulate completion after a set duration since we can't track API events easily without a library
-  // In a real app, you'd use the YouTube IFrame API.
-  const handleManualCompleteForYoutube = () => {
-    setIsCompleted(true);
-    setProgress(100);
-    onVideoComplete(moduleId);
   };
 
   if (youtubeInfo.isYoutube) {
@@ -116,7 +107,11 @@ export function VideoPlayer({
                   <p className="text-xs text-muted-foreground">Controls are disabled to ensure compliance with road safety training.</p>
                 </div>
                 <button 
-                  onClick={handleManualCompleteForYoutube}
+                  onClick={() => {
+                    setIsCompleted(true);
+                    setProgress(100);
+                    onVideoComplete(moduleId);
+                  }}
                   className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium shadow-sm hover:bg-primary/90 transition-colors"
                 >
                   Mark as Viewed
@@ -144,7 +139,7 @@ export function VideoPlayer({
         onClick={togglePlay}
       />
       
-      {/* Custom play/pause overlay */}
+      {/* Custom play/pause overlay - No Mute Button rendered per request */}
       {!isCompleted && (
         <div 
           className={`absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity cursor-pointer ${isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'}`}
@@ -167,7 +162,7 @@ export function VideoPlayer({
         </div>
       )}
 
-      {/* Locked progress bar */}
+      {/* Locked progress bar - native controls hidden */}
       {!isCompleted && (
         <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
           <div className="flex items-center gap-2 px-2">
