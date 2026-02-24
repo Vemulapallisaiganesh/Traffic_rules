@@ -367,22 +367,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'road-signs-violation',
     modules: [
-      { id: 'M010-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/JU0PXiLPw3U?si=3nwaH3L8vqsUbEf7', content: 'Regulatory signs.', isCompleted: false, quiz: { questions: [{
+      { id: 'M010-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4', content: 'Regulatory signs.', isCompleted: false, quiz: { questions: [{
         question: "What is the main difference between a regulatory sign and a warning sign?",
         options: ["Regulatory signs state the law; warning signs indicate potential hazards", "Regulatory signs are optional, warning signs are mandatory", "There is no difference", "Warning signs are always yellow"],
         correctAnswer: "Regulatory signs state the law; warning signs indicate potential hazards"
       }], isCompleted: false } },
-      { id: 'M010-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/JU0PXiLPw3U?si=3nwaH3L8vqsUbEf7', content: 'Critical navigation signs.', isCompleted: false, quiz: { questions: [{
+      { id: 'M010-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4', content: 'Critical navigation signs.', isCompleted: false, quiz: { questions: [{
         question: "An octagon-shaped sign always means...",
         options: ["Stop", "Yield", "School Zone", "Speed Limit"],
         correctAnswer: "Stop"
       }], isCompleted: false } },
-      { id: 'M010-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/JU0PXiLPw3U?si=3nwaH3L8vqsUbEf7', content: 'Ignoring signs.', isCompleted: false, quiz: { questions: [{
+      { id: 'M010-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4', content: 'Ignoring signs.', isCompleted: false, quiz: { questions: [{
         question: "Ignoring a 'Do Not Enter' sign can lead to...",
         options: ["A head-on collision", "A shortcut", "A scenic route", "Finding a parking spot"],
         correctAnswer: "A head-on collision"
       }], isCompleted: false } },
-      { id: 'M010-4', title: 'Practical Application', videoUrl: 'https://youtu.be/JU0PXiLPw3U?si=3nwaH3L8vqsUbEf7', content: 'Identifying signs.', isCompleted: false, quiz: { questions: [{
+      { id: 'M010-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4', content: 'Identifying signs.', isCompleted: false, quiz: { questions: [{
         question: "What does a triangular sign with a red border typically indicate?",
         options: ["Yield or Warning", "Stop", "Information", "No Entry"],
         correctAnswer: "Yield or Warning"
