@@ -175,22 +175,22 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'seat-belt-compliance',
     modules: [
-      { id: 'M004-1', title: 'Legal Foundations', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'Review of laws mandating seat belt use for all passengers.', isCompleted: false, quiz: { questions: [{
+      { id: 'M004-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(4).mp4', content: 'Review of laws mandating seat belt use for all passengers.', isCompleted: false, quiz: { questions: [{
         question: "Who is required by law to wear a seat belt in a moving vehicle?",
         options: ["All passengers", "Only the driver", "Only front-seat passengers", "Only children"],
         correctAnswer: "All passengers"
       }], isCompleted: false } },
-      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'The science behind how seat belts prevent injury and save lives in a collision.', isCompleted: false, quiz: { questions: [{
+      { id: 'M004-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(4).mp4', content: 'The science behind how seat belts prevent injury and save lives in a collision.', isCompleted: false, quiz: { questions: [{
         question: "What is the primary purpose of a seat belt?",
         options: ["To prevent you from being ejected from the vehicle", "To keep you comfortable", "To remind you to drive safely", "To avoid a ticket"],
         correctAnswer: "To prevent you from being ejected from the vehicle"
       }], isCompleted: false } },
-      { id: 'M004-3', title: 'Real-World Impact', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'Crash test footage and survivor stories highlighting the importance of wearing a seat belt.', isCompleted: false, quiz: { questions: [{
+      { id: 'M004-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(4).mp4', content: 'Crash test footage and survivor stories highlighting the importance of wearing a seat belt.', isCompleted: false, quiz: { questions: [{
         question: "In a crash, wearing a seatbelt increases your chance of survival by...",
         options: ["About 50%", "A small amount", "100%", "It makes no difference"],
         correctAnswer: "About 50%"
       }], isCompleted: false } },
-      { id: 'M004-4', title: 'Practical Application', videoUrl: 'https://youtu.be/rAhZwxwpDHM?si=RhTQJ6LxVotts7mQ', content: 'Proper seat belt fit for adults, children, and in different types of vehicles.', isCompleted: false, quiz: { questions: [{
+      { id: 'M004-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(4).mp4', content: 'Proper seat belt fit for adults, children, and in different types of vehicles.', isCompleted: false, quiz: { questions: [{
         question: "The lap belt should be worn...",
         options: ["Across your hips", "Across your stomach", "As loosely as possible", "Under your arm"],
         correctAnswer: "Across your hips"
