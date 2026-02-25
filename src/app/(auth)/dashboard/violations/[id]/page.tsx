@@ -21,31 +21,36 @@ import placeholderImages from '@/lib/placeholder-images.json';
 export default function ViolationPage() {
   const params = useParams();
   const id = params.id as string;
-  const [violation, setViolation] = useState<Violation | null | undefined>(undefined);
   const { language } = useLanguage();
   const t = translations[language];
 
-  useEffect(() => {
-    const foundViolation = mockViolations.find((v) => v.id === id);
-    if (foundViolation) {
-      const localizedData = t.violationsData?.[foundViolation.id] || { 
-        type: foundViolation.type, 
-        description: foundViolation.description 
-      };
+  // Optimize: Direct lookup from mock data for instant access
+  const initialViolation = useMemo(() => {
+    const found = mockViolations.find((v) => v.id === id);
+    if (!found) return null;
 
-      const imageRef = placeholderImages.placeholderImages.find(p => p.id === foundViolation.imageId);
-      const enhancedViolation = {
-          ...foundViolation,
-          type: localizedData.type,
-          description: localizedData.description,
-          imageUrl: imageRef?.imageUrl || foundViolation.imageUrl,
-          imageHint: imageRef?.imageHint || foundViolation.imageHint
-      };
-      setViolation(enhancedViolation);
-    } else {
-      setViolation(null);
-    }
+    const localizedData = t.violationsData?.[found.id] || { 
+      type: found.type, 
+      description: found.description 
+    };
+
+    const imageRef = placeholderImages.placeholderImages.find(p => p.id === found.imageId);
+    return {
+        ...found,
+        type: localizedData.type,
+        description: localizedData.description,
+        imageUrl: imageRef?.imageUrl || found.imageUrl,
+        imageHint: imageRef?.imageHint || found.imageHint
+    };
   }, [id, language, t.violationsData]);
+
+  const [violation, setViolation] = useState<Violation | null>(initialViolation);
+
+  useEffect(() => {
+    if (initialViolation) {
+      setViolation(initialViolation);
+    }
+  }, [initialViolation]);
   
   const handleModuleUpdate = useCallback((updatedModules: Module[]) => {
     setViolation(prev => (prev ? { ...prev, modules: updatedModules } : null));
@@ -59,10 +64,7 @@ export default function ViolationPage() {
     setViolation(prev => (prev ? { ...prev, pledge: { isSigned: true }, status: 'completed' } : null));
   }, []);
 
-  const {
-    compliancePercentage,
-    areAllModulesCompleted,
-  } = useMemo(() => {
+  const complianceStats = useMemo(() => {
     if (!violation) return { compliancePercentage: 0, areAllModulesCompleted: false };
     
     const completedModules = violation.modules.filter(m => m.isCompleted).length;
@@ -79,16 +81,12 @@ export default function ViolationPage() {
     };
   }, [violation]);
 
-  if (violation === undefined) {
-    return null;
-  }
-
   if (violation === null) {
     notFound();
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-in fade-in duration-300">
        <div className="flex flex-col md:flex-row md:items-center gap-6">
         <div className="flex items-center gap-4">
             <Button variant="outline" size="icon" asChild>
@@ -98,7 +96,7 @@ export default function ViolationPage() {
               </Link>
             </Button>
             {violation.imageUrl && (
-                <div className="relative h-20 w-20 rounded-lg overflow-hidden border bg-muted/30 shrink-0 aspect-square">
+                <div className="relative h-20 w-20 rounded-lg overflow-hidden border bg-muted/30 shrink-0 aspect-square shadow-sm">
                     <Image 
                         src={violation.imageUrl} 
                         alt={violation.type} 
@@ -123,9 +121,9 @@ export default function ViolationPage() {
       
       <div className="grid gap-8 md:grid-cols-3">
         <div className="md:col-span-2 space-y-8">
-          <Card>
+          <Card className="shadow-sm">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5"/>{t.violation.learningModules}</CardTitle>
+              <CardTitle className="flex items-center gap-2 text-lg"><BookOpen className="h-5 w-5 text-primary"/>{t.violation.learningModules}</CardTitle>
             </CardHeader>
             <CardContent>
               <ModuleAccordion 
@@ -136,22 +134,22 @@ export default function ViolationPage() {
             </CardContent>
           </Card>
           
-          <Card>
+          <Card className="shadow-sm">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Award className="h-5 w-5"/>{t.violation.finalAssessment}</CardTitle>
+              <CardTitle className="flex items-center gap-2 text-lg"><Award className="h-5 w-5 text-primary"/>{t.violation.finalAssessment}</CardTitle>
             </CardHeader>
             <CardContent>
               <FinalAssessment
                 isCompleted={violation.finalAssessment.isCompleted}
-                isLocked={!areAllModulesCompleted}
+                isLocked={!complianceStats.areAllModulesCompleted}
                 onComplete={handleAssessmentComplete}
               />
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="shadow-sm">
             <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Edit className="h-5 w-5"/>{t.violation.digitalPledge}</CardTitle>
+                <CardTitle className="flex items-center gap-2 text-lg"><Edit className="h-5 w-5 text-primary"/>{t.violation.digitalPledge}</CardTitle>
             </CardHeader>
             <CardContent>
               <DigitalPledge
@@ -165,7 +163,10 @@ export default function ViolationPage() {
         </div>
         <div className="md:col-span-1">
           <div className="sticky top-20">
-            <ComplianceStatus violation={violation} compliancePercentage={compliancePercentage} />
+            <ComplianceStatus 
+              violation={violation} 
+              compliancePercentage={complianceStats.compliancePercentage} 
+            />
           </div>
         </div>
       </div>
