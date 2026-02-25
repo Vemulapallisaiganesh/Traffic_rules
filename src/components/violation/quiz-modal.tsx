@@ -51,7 +51,6 @@ export function QuizModal({ module, violationType, onClose, onQuizPass }: QuizMo
       } catch (err) {
         console.error('Failed to generate quiz:', err);
         setError('Failed to generate AI quiz questions. Please try again.');
-        // Fallback to mock questions if available
         if (module.quiz?.questions?.length > 0) {
           setQuestions(module.quiz.questions);
           setError(null);
@@ -62,6 +61,32 @@ export function QuizModal({ module, violationType, onClose, onQuizPass }: QuizMo
     }
     loadQuiz();
   }, [module.title, violationType, language, module.quiz?.questions]);
+
+  // Security restrictions: Disable keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const forbiddenKeys = ['c', 'v', 'x', 'a', 'u'];
+      const isCmdOrCtrl = e.ctrlKey || e.metaKey;
+      
+      if (isCmdOrCtrl && forbiddenKeys.includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+      
+      if (
+        e.key === 'F12' || 
+        (isCmdOrCtrl && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C'))
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleSecurityEvent = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+  };
 
   const currentQuestion = questions[currentQuestionIndex];
 
@@ -93,7 +118,6 @@ export function QuizModal({ module, violationType, onClose, onQuizPass }: QuizMo
             correctCount++;
         }
     });
-    // Requirement: 100% to pass
     const passed = correctCount === questions.length;
     setIsPassed(passed);
     setShowResults(true);
@@ -110,7 +134,13 @@ export function QuizModal({ module, violationType, onClose, onQuizPass }: QuizMo
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent 
+        className="sm:max-w-md select-none"
+        onContextMenu={handleSecurityEvent}
+        onCopy={handleSecurityEvent}
+        onCut={handleSecurityEvent}
+        onPaste={handleSecurityEvent}
+      >
         <DialogHeader>
           <DialogTitle>Quiz: {module.title}</DialogTitle>
            {!showResults && !isGenerating && (
