@@ -8,7 +8,7 @@ import { Shield, Info, Scale, Users } from 'lucide-react';
 
 export default function AboutPage() {
   const { language } = useLanguage();
-  const t = translations[language];
+  const t = translations[language].aboutPage;
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -17,10 +17,10 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-4xl space-y-12">
           <div className="text-center space-y-4">
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-              About RoadWise Compliance
+              {t.title}
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A comprehensive digital ecosystem dedicated to improving road safety through education, awareness, and transparent compliance enforcement.
+              {t.description}
             </p>
           </div>
 
@@ -29,12 +29,12 @@ export default function AboutPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Shield className="h-6 w-6 text-primary" />
-                  Our Mission
+                  {t.missionTitle}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  To significantly reduce road accidents and fatalities by ensuring that traffic violators are educated on safe driving practices before they re-enter the road system.
+                  {t.missionText}
                 </p>
               </CardContent>
             </Card>
@@ -43,12 +43,12 @@ export default function AboutPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Scale className="h-6 w-6 text-primary" />
-                  Legal Framework
+                  {t.legalTitle}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  Operating under the Motor Vehicles Act, 1988, our portal streamlines the process of compliance, making it easier for citizens to rectify violations through a structured educational path.
+                  {t.legalText}
                 </p>
               </CardContent>
             </Card>
@@ -57,12 +57,12 @@ export default function AboutPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Users className="h-6 w-6 text-primary" />
-                  Citizen Centric
+                  {t.citizenTitle}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  We provide a transparent, multi-lingual interface that allows every citizen to understand their violations and the steps required to regain full compliance.
+                  {t.citizenText}
                 </p>
               </CardContent>
             </Card>
@@ -71,12 +71,12 @@ export default function AboutPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Info className="h-6 w-6 text-primary" />
-                  Transparency
+                  {t.transparencyTitle}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  Every step of the compliance journey is tracked and verified, ensuring a fair and consistent process for all vehicle owners and drivers.
+                  {t.transparencyText}
                 </p>
               </CardContent>
             </Card>
