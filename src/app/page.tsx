@@ -26,6 +26,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { TiltedCard } from '@/components/ui/tilted-card';
 
 const navLinks = [
   { href: '#', label: 'home', icon: HomeIcon },
@@ -105,43 +106,53 @@ export default function Home() {
                   </p>
                 </div>
               </div>
-              <div className="relative rounded-lg overflow-hidden shadow-lg group bg-muted aspect-[3/2]">
-                {slowDownImage && (
-                  <Image
-                    src={slowDownImage.imageUrl}
-                    alt={slowDownImage.description}
-                    width={600}
-                    height={400}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    data-ai-hint={slowDownImage.imageHint}
-                    priority
-                    fetchPriority="high"
-                    sizes="(max-width: 768px) 100vw, 600px"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div className="absolute bottom-0 p-6">
-                  <p className="text-white font-semibold text-lg">
-                    Empowering citizens through safety education.
-                  </p>
-                </div>
+              
+              {/* Tilted Hero Visual */}
+              <div className="perspective-1000">
+                <TiltedCard>
+                  <div className="relative rounded-lg overflow-hidden shadow-2xl group bg-muted aspect-[3/2]">
+                    {slowDownImage && (
+                      <Image
+                        src={slowDownImage.imageUrl}
+                        alt={slowDownImage.description}
+                        width={600}
+                        height={400}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        data-ai-hint={slowDownImage.imageHint}
+                        priority
+                        fetchPriority="high"
+                        sizes="(max-width: 768px) 100vw, 600px"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div className="absolute bottom-0 p-6">
+                      <p className="text-white font-semibold text-lg">
+                        Empowering citizens through safety education.
+                      </p>
+                    </div>
+                  </div>
+                </TiltedCard>
               </div>
             </div>
-            <div className="mt-12 lg:mt-0">
-               <Card className="shadow-xl rounded-xl text-center">
-                <CardHeader>
-                    <CardTitle className="text-3xl">{t.portalAccess.title}</CardTitle>
-                    <CardDescription>{t.portalAccess.description}</CardDescription>
+
+            <div className="mt-12 lg:mt-0 flex flex-col items-center">
+               <Card className="shadow-2xl rounded-2xl text-center w-full max-w-[450px] relative z-10 border-none bg-white/95 backdrop-blur-sm">
+                <CardHeader className="pt-10">
+                    <CardTitle className="text-3xl font-bold tracking-tight">{t.portalAccess.title}</CardTitle>
+                    <CardDescription className="text-base">{t.portalAccess.description}</CardDescription>
                 </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                    <Button asChild size="lg">
-                        <Link href="/login"><LogIn className="mr-2"/> {t.portalAccess.login}</Link>
+                <CardContent className="flex flex-col gap-4 pb-10 px-8">
+                    <Button asChild size="lg" className="h-12 text-base font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]">
+                        <Link href="/login"><LogIn className="mr-2 h-5 w-5"/> {t.portalAccess.login}</Link>
                     </Button>
-                    <Button asChild variant="secondary" size="lg">
-                        <Link href="/signup"><UserPlus className="mr-2"/> {t.portalAccess.signup}</Link>
+                    <Button asChild variant="secondary" size="lg" className="h-12 text-base font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]">
+                        <Link href="/signup"><UserPlus className="mr-2 h-5 w-5"/> {t.portalAccess.signup}</Link>
                     </Button>
                 </CardContent>
               </Card>
+              
+              {/* Decorative background element for the card */}
+              <div className="absolute -z-10 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl right-0 top-1/2 -translate-y-1/2 pointer-events-none"></div>
             </div>
           </div>
         </div>
