@@ -12,8 +12,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { translations } from '@/lib/i18n';
 import type { Language } from '@/types';
+import { cn } from '@/lib/utils';
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ className }: { className?: string }) {
   const { language, setLanguage } = useLanguage();
 
   const languageOptions: { value: Language; label: string }[] = [
@@ -25,16 +26,26 @@ export function LanguageSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon">
-          <Languages className="h-[1.2rem] w-[1.2rem]" />
+        <Button 
+          variant="outline" 
+          size="icon" 
+          className={cn(
+            "h-10 w-10 rounded-xl bg-white text-primary hover:bg-white/90 border-none shadow-sm transition-all active:scale-95",
+            className
+          )}
+        >
+          <Languages className="h-5 w-5" />
           <span className="sr-only">Switch language</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="w-40 rounded-xl p-1 shadow-xl border-none bg-white">
         {languageOptions.map((option) => (
           <DropdownMenuItem
             key={option.value}
-            className="flex items-center justify-between"
+            className={cn(
+              "flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors cursor-pointer",
+              language === option.value ? "bg-primary/10 text-primary" : "text-slate-600 hover:bg-slate-50"
+            )}
             onClick={() => setLanguage(option.value)}
           >
             {option.label}

@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -41,11 +40,11 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-50 w-full border-b bg-primary shadow-lg text-primary-foreground">
-        <div className="container flex h-16 items-center justify-between gap-4">
+      <header className="sticky top-0 z-50 w-full border-b bg-primary shadow-lg text-primary-foreground px-4 md:px-6">
+        <div className="container mx-auto flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Shield className="h-7 w-7" />
-            <span className="font-bold text-lg hidden sm:inline-block">
+            <Shield className="h-8 w-8 text-white" />
+            <span className="font-bold text-xl hidden sm:inline-block tracking-tight text-white">
               {t.appName}
             </span>
           </Link>
@@ -60,11 +59,11 @@ export default function Home() {
         </div>
       </header>
       <main className="flex-1 overflow-hidden">
-        <div className="container relative py-12 md:py-20 lg:py-24">
-          <div className="grid lg:grid-cols-2 lg:gap-24 items-center">
+        <div className="container relative py-12 md:py-20 lg:py-24 mx-auto">
+          <div className="grid lg:grid-cols-2 lg:gap-24 items-center px-4">
             <div className="space-y-8">
               <div className="space-y-4">
-                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-slate-900 leading-[1.1]">
+                <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-slate-900 leading-[1.1]">
                   {language === 'te' ? 'ట్రాఫిక్ అవగాహన & నిబంధనల అమలు' : language === 'hi' ? 'यातायात जागरूकता और अनुपालन प्रवर्तन' : 'Traffic Awareness & Compliance Enforcement'}
                 </h1>
                 <p className="max-w-2xl text-lg text-muted-foreground leading-relaxed">
@@ -78,7 +77,7 @@ export default function Home() {
                     <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors">
                       <ShieldCheck className="h-7 w-7 text-primary" />
                     </div>
-                    <h3 className="font-bold text-lg">
+                    <h3 className="font-bold text-lg text-slate-900">
                       {language === 'te' ? 'తప్పనిసరి విద్య' : language === 'hi' ? 'अनिवार्य शिक्षा' : 'Mandatory Education'}
                     </h3>
                   </div>
@@ -91,7 +90,7 @@ export default function Home() {
                     <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors">
                       <Scale className="h-7 w-7 text-primary" />
                     </div>
-                    <h3 className="font-bold text-lg">
+                    <h3 className="font-bold text-lg text-slate-900">
                       {language === 'te' ? 'చట్టపరమైన క్లియరెన్స్' : language === 'hi' ? 'कानूनी निकासी' : 'Legal Clearance'}
                     </h3>
                   </div>
@@ -101,7 +100,6 @@ export default function Home() {
                 </div>
               </div>
               
-              {/* Tilted Hero Visual */}
               <div className="perspective-1000 hidden lg:block">
                 <TiltedCard tiltMax={8}>
                   <div className="relative rounded-3xl overflow-hidden shadow-2xl group bg-muted aspect-[16/10]">
@@ -113,7 +111,6 @@ export default function Home() {
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                         data-ai-hint={slowDownImage.imageHint}
                         priority
-                        fetchPriority="high"
                         sizes="(max-width: 1024px) 100vw, 800px"
                       />
                     )}
@@ -144,7 +141,7 @@ export default function Home() {
                     <Button 
                       asChild 
                       size="lg" 
-                      className="h-16 text-xl font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-primary/25 bg-primary hover:bg-primary/95"
+                      className="h-16 text-xl font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-primary/25 bg-primary hover:bg-primary/95 text-white"
                     >
                         <Link href="/login" className="flex items-center justify-center gap-4">
                           <LogIn className="h-7 w-7" /> 
@@ -174,26 +171,11 @@ export default function Home() {
         </div>
       </main>
       <footer className="py-12 md:px-12 border-t bg-slate-50">
-        <div className="container flex flex-col items-center justify-between gap-8 md:h-24 md:flex-row">
+        <div className="container mx-auto flex flex-col items-center justify-between gap-8 md:h-24 md:flex-row px-4">
           <nav className="flex flex-wrap justify-center items-center gap-10 text-sm font-bold text-slate-500 tracking-widest uppercase">
-            <Link
-              href="#"
-              className="transition-colors hover:text-primary"
-            >
-              ABOUT PORTAL
-            </Link>
-            <Link
-              href="#"
-              className="transition-colors hover:text-primary"
-            >
-              CITIZEN FEEDBACK
-            </Link>
-            <Link
-              href="#"
-              className="transition-colors hover:text-primary"
-            >
-              CONTACT SUPPORT
-            </Link>
+            <Link href="#" className="transition-colors hover:text-primary">ABOUT PORTAL</Link>
+            <Link href="#" className="transition-colors hover:text-primary">CITIZEN FEEDBACK</Link>
+            <Link href="#" className="transition-colors hover:text-primary">CONTACT SUPPORT</Link>
           </nav>
           <p className="text-center text-sm font-semibold leading-loose text-slate-400 md:text-left">
             &copy; {currentYear ?? '...'} {t.footer.copyright}

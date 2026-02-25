@@ -13,12 +13,13 @@ import { Button } from '@/components/ui/button';
 import { Menu } from 'lucide-react';
 import { useState } from 'react';
 import { NavContent } from './sidebar';
+import { LanguageSwitcher } from '../language-switcher';
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
+    <header className="flex h-16 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[64px] lg:px-6">
       <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
         <SheetTrigger asChild>
           <Button
@@ -44,7 +45,11 @@ export function Header() {
       <div className="w-full flex-1">
         {/* Can add breadcrumbs or search here if needed */}
       </div>
-      <UserNav />
+      
+      <div className="flex items-center gap-4">
+        <LanguageSwitcher className="bg-primary/10 text-primary hover:bg-primary/20" />
+        <UserNav />
+      </div>
     </header>
   );
 }
