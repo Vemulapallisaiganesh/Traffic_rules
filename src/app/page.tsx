@@ -74,60 +74,64 @@ export default function Home() {
           <LanguageSwitcher />
         </div>
       </header>
-      <main className="flex-1">
+      <main className="flex-1 overflow-hidden">
         <div className="container relative py-12 md:py-20 lg:py-24">
           <div className="grid lg:grid-cols-2 lg:gap-24 items-center">
             <div className="space-y-8">
               <div className="space-y-4">
-                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-slate-900">
                   Traffic Awareness & Compliance Enforcement
                 </h1>
                 <p className="max-w-2xl text-lg text-muted-foreground">
                   {t.appDescription}
                 </p>
               </div>
+              
               <div className="grid sm:grid-cols-2 gap-4">
-                <div className="bg-card p-4 rounded-lg border">
+                <div className="bg-card p-5 rounded-xl border shadow-sm hover:shadow-md transition-shadow">
                   <div className="flex items-center gap-3">
-                    <ShieldCheck className="h-6 w-6 text-primary" />
+                    <div className="p-2 bg-primary/10 rounded-lg">
+                      <ShieldCheck className="h-6 w-6 text-primary" />
+                    </div>
                     <h3 className="font-semibold">Mandatory Education</h3>
                   </div>
                   <p className="text-sm text-muted-foreground mt-2">
-                    Violation-service related modules and assessments.
+                    Violation-service related modules and assessments to ensure road safety.
                   </p>
                 </div>
-                <div className="bg-card p-4 rounded-lg border">
+                <div className="bg-card p-5 rounded-xl border shadow-sm hover:shadow-md transition-shadow">
                   <div className="flex items-center gap-3">
-                    <Scale className="h-6 w-6 text-primary" />
+                    <div className="p-2 bg-primary/10 rounded-lg">
+                      <Scale className="h-6 w-6 text-primary" />
+                    </div>
                     <h3 className="font-semibold">Legal Clearance</h3>
                   </div>
                   <p className="text-sm text-muted-foreground mt-2">
-                    Unlock & clear payments through verified learning.
+                    Unlock and clear payments through verified learning and certification.
                   </p>
                 </div>
               </div>
               
               {/* Tilted Hero Visual */}
-              <div className="perspective-1000">
-                <TiltedCard>
-                  <div className="relative rounded-lg overflow-hidden shadow-2xl group bg-muted aspect-[3/2]">
+              <div className="perspective-1000 hidden lg:block">
+                <TiltedCard tiltMax={10}>
+                  <div className="relative rounded-2xl overflow-hidden shadow-2xl group bg-muted aspect-[16/10]">
                     {slowDownImage && (
                       <Image
                         src={slowDownImage.imageUrl}
                         alt={slowDownImage.description}
-                        width={600}
-                        height={400}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                         data-ai-hint={slowDownImage.imageHint}
                         priority
                         fetchPriority="high"
-                        sizes="(max-width: 768px) 100vw, 600px"
+                        sizes="(max-width: 1024px) 100vw, 800px"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                    <div className="absolute bottom-0 p-6">
-                      <p className="text-white font-semibold text-lg">
-                        Empowering citizens through safety education.
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div className="absolute bottom-0 p-8">
+                      <p className="text-white font-bold text-xl md:text-2xl leading-tight max-w-md">
+                        Empowering citizens through advanced safety education.
                       </p>
                     </div>
                   </div>
@@ -135,51 +139,75 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-12 lg:mt-0 flex flex-col items-center">
-               <Card className="shadow-2xl rounded-2xl text-center w-full max-w-[450px] relative z-10 border-none bg-white/95 backdrop-blur-sm">
-                <CardHeader className="pt-10">
-                    <CardTitle className="text-3xl font-bold tracking-tight">{t.portalAccess.title}</CardTitle>
-                    <CardDescription className="text-base">{t.portalAccess.description}</CardDescription>
+            <div className="mt-12 lg:mt-0 flex flex-col items-center relative">
+              {/* Decorative background element for the card */}
+              <div className="absolute -z-10 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[100px] -right-24 top-1/2 -translate-y-1/2 pointer-events-none animate-pulse"></div>
+              
+               <Card className="shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-[2rem] text-center w-full max-w-[480px] relative z-10 border-none bg-white/95 backdrop-blur-md overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-700">
+                <CardHeader className="pt-12 pb-6 px-10">
+                    <CardTitle className="text-4xl font-extrabold tracking-tight text-slate-900 mb-3 leading-tight">
+                        {t.portalAccess.title}
+                    </CardTitle>
+                    <CardDescription className="text-lg text-slate-500 leading-relaxed px-4">
+                        {t.portalAccess.description}
+                    </CardDescription>
                 </CardHeader>
-                <CardContent className="flex flex-col gap-4 pb-10 px-8">
-                    <Button asChild size="lg" className="h-12 text-base font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]">
-                        <Link href="/login"><LogIn className="mr-2 h-5 w-5"/> {t.portalAccess.login}</Link>
+                <CardContent className="flex flex-col gap-5 pb-12 px-10">
+                    <Button 
+                      asChild 
+                      size="lg" 
+                      className="h-14 text-lg font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90"
+                    >
+                        <Link href="/login" className="flex items-center justify-center gap-3">
+                          <LogIn className="h-6 w-6" /> 
+                          {t.portalAccess.login}
+                        </Link>
                     </Button>
-                    <Button asChild variant="secondary" size="lg" className="h-12 text-base font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]">
-                        <Link href="/signup"><UserPlus className="mr-2 h-5 w-5"/> {t.portalAccess.signup}</Link>
+                    <Button 
+                      asChild 
+                      variant="secondary" 
+                      size="lg" 
+                      className="h-14 text-lg font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] bg-slate-100 hover:bg-slate-200 text-slate-900 border-none"
+                    >
+                        <Link href="/signup" className="flex items-center justify-center gap-3">
+                          <UserPlus className="h-6 w-6" /> 
+                          {t.portalAccess.signup}
+                        </Link>
                     </Button>
                 </CardContent>
               </Card>
               
-              {/* Decorative background element for the card */}
-              <div className="absolute -z-10 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl right-0 top-1/2 -translate-y-1/2 pointer-events-none"></div>
+              <div className="mt-8 flex items-center gap-2 text-sm font-medium text-slate-400">
+                <Shield className="h-4 w-4" />
+                <span>Secure Government Gateway</span>
+              </div>
             </div>
           </div>
         </div>
       </main>
-      <footer className="py-6 md:px-8 md:py-0 border-t bg-secondary/50">
-        <div className="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
-          <nav className="flex items-center gap-4 text-sm lg:gap-6">
+      <footer className="py-8 md:px-8 border-t bg-slate-50">
+        <div className="container flex flex-col items-center justify-between gap-6 md:h-24 md:flex-row">
+          <nav className="flex items-center gap-8 text-sm font-semibold text-slate-500">
             <Link
               href="#"
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="transition-colors hover:text-primary"
             >
               ABOUT PORTAL
             </Link>
             <Link
               href="#"
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="transition-colors hover:text-primary"
             >
               CITIZEN FEEDBACK
             </Link>
             <Link
               href="#"
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="transition-colors hover:text-primary"
             >
               CONTACT SUPPORT
             </Link>
           </nav>
-          <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
+          <p className="text-center text-sm font-medium leading-loose text-slate-400 md:text-left">
             &copy; {currentYear ?? '...'} {t.footer.copyright}
           </p>
         </div>
