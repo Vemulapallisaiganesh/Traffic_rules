@@ -3,11 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { LanguageProvider } from '@/contexts/language-context';
-import dynamic from 'next/dynamic';
-
-const TrafficHelpAssistant = dynamic(() => import('@/components/ai/traffic-help-assistant'), {
-  ssr: false,
-});
+import TrafficHelpAssistant from '@/components/ai/traffic-help-assistant';
 
 const inter = Inter({
   subsets: ['latin'],

@@ -115,6 +115,7 @@ export default function Home() {
                     className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
                     data-ai-hint={slowDownImage.imageHint}
                     priority
+                    fetchPriority="high"
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
