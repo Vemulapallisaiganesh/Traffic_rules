@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
@@ -8,25 +7,30 @@ import { Home, Info, MessageSquare, Phone } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
 import { translations } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
+import { usePathname } from 'next/navigation';
 
 const navLinks = [
-  { id: 'home', href: '#', icon: Home },
-  { id: 'about', href: '#', icon: Info },
-  { id: 'feedback', href: '#', icon: MessageSquare },
-  { id: 'contact', href: '#', icon: Phone },
+  { id: 'home', href: '/', icon: Home },
+  { id: 'about', href: '/about', icon: Info },
+  { id: 'feedback', href: '/feedback', icon: MessageSquare },
+  { id: 'contact', href: '/contact', icon: Phone },
 ];
 
 export function PillNav() {
   const { language } = useLanguage();
   const t = translations[language];
+  const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    if (hoveredIndex !== null && linksRef.current[hoveredIndex] && pillRef.current) {
-      const target = linksRef.current[hoveredIndex];
+    const activeIndex = navLinks.findIndex(link => link.href === pathname);
+    const targetIndex = hoveredIndex !== null ? hoveredIndex : (activeIndex !== -1 ? activeIndex : null);
+
+    if (targetIndex !== null && linksRef.current[targetIndex] && pillRef.current) {
+      const target = linksRef.current[targetIndex];
       const { offsetLeft, offsetWidth } = target!;
       
       gsap.to(pillRef.current, {
@@ -43,7 +47,7 @@ export function PillNav() {
         ease: 'power2.inOut',
       });
     }
-  }, [hoveredIndex]);
+  }, [hoveredIndex, pathname]);
 
   return (
     <nav 
@@ -68,7 +72,7 @@ export function PillNav() {
           onMouseEnter={() => setHoveredIndex(index)}
           className={cn(
             "relative z-10 flex items-center gap-2 px-4 py-1.5 text-sm font-medium transition-colors duration-200",
-            hoveredIndex === index ? "text-white" : "text-primary-foreground/70 hover:text-primary-foreground"
+            (hoveredIndex === index || pathname === link.href) ? "text-white" : "text-primary-foreground/70 hover:text-primary-foreground"
           )}
         >
           <link.icon className="h-4 w-4" />

@@ -11,7 +11,6 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { LanguageSwitcher } from '@/components/language-switcher';
 import { useLanguage } from '@/hooks/use-language';
 import { translations } from '@/lib/i18n';
 import placeholderImages from '@/lib/placeholder-images.json';
@@ -23,7 +22,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { TiltedCard } from '@/components/ui/tilted-card';
-import { PillNav } from '@/components/layout/pill-nav';
+import { PublicHeader } from '@/components/layout/public-header';
 
 export default function Home() {
   const { language } = useLanguage();
@@ -40,24 +39,7 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-50 w-full border-b bg-primary shadow-lg text-primary-foreground px-4 md:px-6">
-        <div className="container mx-auto flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Shield className="h-8 w-8 text-white" />
-            <span className="font-bold text-xl hidden sm:inline-block tracking-tight text-white">
-              {t.appName}
-            </span>
-          </Link>
-          
-          <div className="flex-1 flex justify-center">
-            <PillNav />
-          </div>
-          
-          <div className="flex items-center gap-2 shrink-0">
-            <LanguageSwitcher />
-          </div>
-        </div>
-      </header>
+      <PublicHeader />
       <main className="flex-1 overflow-hidden">
         <div className="container relative py-12 md:py-20 lg:py-24 mx-auto">
           <div className="grid lg:grid-cols-2 lg:gap-24 items-center px-4">
@@ -173,9 +155,9 @@ export default function Home() {
       <footer className="py-12 md:px-12 border-t bg-slate-50">
         <div className="container mx-auto flex flex-col items-center justify-between gap-8 md:h-24 md:flex-row px-4">
           <nav className="flex flex-wrap justify-center items-center gap-10 text-sm font-bold text-slate-500 tracking-widest uppercase">
-            <Link href="#" className="transition-colors hover:text-primary">ABOUT PORTAL</Link>
-            <Link href="#" className="transition-colors hover:text-primary">CITIZEN FEEDBACK</Link>
-            <Link href="#" className="transition-colors hover:text-primary">CONTACT SUPPORT</Link>
+            <Link href="/about" className="transition-colors hover:text-primary">ABOUT PORTAL</Link>
+            <Link href="/feedback" className="transition-colors hover:text-primary">CITIZEN FEEDBACK</Link>
+            <Link href="/contact" className="transition-colors hover:text-primary">CONTACT SUPPORT</Link>
           </nav>
           <p className="text-center text-sm font-semibold leading-loose text-slate-400 md:text-left">
             &copy; {currentYear ?? '...'} {t.footer.copyright}
