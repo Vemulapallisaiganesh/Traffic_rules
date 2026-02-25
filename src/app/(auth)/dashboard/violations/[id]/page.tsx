@@ -41,7 +41,7 @@ export default function ViolationPage() {
           imageUrl: imageRef?.imageUrl || foundViolation.imageUrl,
           imageHint: imageRef?.imageHint || foundViolation.imageHint
       };
-      setViolation(JSON.parse(JSON.stringify(enhancedViolation)));
+      setViolation(enhancedViolation);
     } else {
       setViolation(null);
     }
@@ -98,13 +98,15 @@ export default function ViolationPage() {
               </Link>
             </Button>
             {violation.imageUrl && (
-                <div className="relative h-20 w-20 rounded-lg overflow-hidden border bg-muted/30 shrink-0">
+                <div className="relative h-20 w-20 rounded-lg overflow-hidden border bg-muted/30 shrink-0 aspect-square">
                     <Image 
                         src={violation.imageUrl} 
                         alt={violation.type} 
                         fill 
                         className="object-contain p-1"
                         sizes="80px"
+                        priority
+                        fetchPriority="high"
                     />
                 </div>
             )}

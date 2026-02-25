@@ -13,7 +13,6 @@ export default function DashboardPage() {
 
   const violationsForDisplay = useMemo(() => {
     return mockViolations.map(violation => {
-      // Apply translations based on ID
       const localizedData = t.violationsData?.[violation.id] || { 
         type: violation.type, 
         description: violation.description 
@@ -41,14 +40,18 @@ export default function DashboardPage() {
   }, [language, t.violationsData]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="space-y-1">
         <h1 className="text-2xl md:text-3xl font-bold font-headline tracking-tight">{t.dashboard.title}</h1>
         <p className="text-muted-foreground">{t.dashboard.description}</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {violationsForDisplay.map((violation) => (
-          <ViolationCard key={violation.id} violation={violation} />
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {violationsForDisplay.map((violation, index) => (
+          <ViolationCard 
+            key={violation.id} 
+            violation={violation} 
+            priority={index < 3} // Prioritize first 3 cards for LCP
+          />
         ))}
       </div>
     </div>

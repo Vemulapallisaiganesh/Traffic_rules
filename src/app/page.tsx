@@ -105,17 +105,18 @@ export default function Home() {
                   </p>
                 </div>
               </div>
-              <div className="relative rounded-lg overflow-hidden shadow-lg group bg-muted">
+              <div className="relative rounded-lg overflow-hidden shadow-lg group bg-muted aspect-[3/2]">
                 {slowDownImage && (
                   <Image
                     src={slowDownImage.imageUrl}
                     alt={slowDownImage.description}
                     width={600}
                     height={400}
-                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     data-ai-hint={slowDownImage.imageHint}
                     priority
                     fetchPriority="high"
+                    sizes="(max-width: 768px) 100vw, 600px"
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>

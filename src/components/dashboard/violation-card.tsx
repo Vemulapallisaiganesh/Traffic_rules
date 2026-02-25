@@ -21,6 +21,7 @@ import { useLanguage } from '@/hooks/use-language';
 
 interface ViolationCardProps {
   violation: Violation;
+  priority?: boolean;
 }
 
 const statusConfig = {
@@ -41,11 +42,11 @@ const statusConfig = {
   },
 };
 
-export function ViolationCard({ violation }: ViolationCardProps) {
+export function ViolationCard({ violation, priority = false }: ViolationCardProps) {
   const { language } = useLanguage();
   const t = translations[language];
 
-  const { progress } = useMemo(() => {
+  const progress = useMemo(() => {
     const completedModules = violation.modules.filter(
       (m) => m.isCompleted
     ).length;
@@ -55,15 +56,11 @@ export function ViolationCard({ violation }: ViolationCardProps) {
     if (violation.pledge.isSigned) completedSteps++;
 
     const totalSteps = violation.modules.length + 2;
-    const progressValue = (completedSteps / totalSteps) * 100;
-    
-    return {
-      progress: progressValue,
-    };
+    return (completedSteps / totalSteps) * 100;
   }, [violation]);
   
   return (
-    <Card className="flex flex-col overflow-hidden">
+    <Card className="flex flex-col overflow-hidden h-full">
       {violation.imageUrl && (
         <div className="relative aspect-video w-full bg-muted/30 border-b overflow-hidden">
           <Image
@@ -72,18 +69,19 @@ export function ViolationCard({ violation }: ViolationCardProps) {
             fill
             className="object-contain p-2"
             data-ai-hint={violation.imageHint || ''}
+            priority={priority}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
       )}
-      <CardHeader>
+      <CardHeader className="p-4 sm:p-6">
         <div className="flex justify-between items-start gap-4">
-            <CardTitle className="text-xl">{violation.type}</CardTitle>
-            <Badge variant="outline">{violation.id}</Badge>
+            <CardTitle className="text-xl leading-tight">{violation.type}</CardTitle>
+            <Badge variant="outline" className="shrink-0">{violation.id}</Badge>
         </div>
-        <CardDescription>{violation.description}</CardDescription>
+        <CardDescription className="line-clamp-2">{violation.description}</CardDescription>
       </CardHeader>
-      <CardContent className="flex-grow">
+      <CardContent className="flex-grow p-4 sm:p-6 pt-0 sm:pt-0">
         <div className="space-y-2">
           <div className="flex justify-between text-sm text-muted-foreground">
             <span>{t.dashboard.progress}</span>
@@ -92,7 +90,7 @@ export function ViolationCard({ violation }: ViolationCardProps) {
           <Progress value={progress} aria-label={`${t.dashboard.progress} ${Math.round(progress)}%`} />
         </div>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="p-4 sm:p-6 pt-0 sm:pt-0">
         <Button asChild className="w-full">
           <Link href={`/dashboard/violations/${violation.id}`}>
             {t.dashboard.viewViolation}
