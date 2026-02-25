@@ -79,49 +79,53 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 lg:gap-24 items-center">
             <div className="space-y-8">
               <div className="space-y-4">
-                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-slate-900">
-                  Traffic Awareness & Compliance Enforcement
+                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-slate-900 leading-[1.1]">
+                  {language === 'te' ? 'ట్రాఫిక్ అవగాహన & నిబంధనల అమలు' : language === 'hi' ? 'यातायात जागरूकता और अनुपालन प्रवर्तन' : 'Traffic Awareness & Compliance Enforcement'}
                 </h1>
-                <p className="max-w-2xl text-lg text-muted-foreground">
+                <p className="max-w-2xl text-lg text-muted-foreground leading-relaxed">
                   {t.appDescription}
                 </p>
               </div>
               
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="bg-card p-5 rounded-xl border shadow-sm hover:shadow-md transition-shadow">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 bg-primary/10 rounded-lg">
-                      <ShieldCheck className="h-6 w-6 text-primary" />
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div className="bg-card p-6 rounded-2xl border shadow-sm hover:shadow-md transition-all duration-300 group">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors">
+                      <ShieldCheck className="h-7 w-7 text-primary" />
                     </div>
-                    <h3 className="font-semibold">Mandatory Education</h3>
+                    <h3 className="font-bold text-lg">
+                      {language === 'te' ? 'తప్పనిసరి విద్య' : language === 'hi' ? 'अनिवार्य शिक्षा' : 'Mandatory Education'}
+                    </h3>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    Violation-service related modules and assessments to ensure road safety.
+                  <p className="text-sm text-muted-foreground mt-4 leading-relaxed">
+                    {language === 'te' ? 'రహదారి భద్రతను నిర్ధారించడానికి ఉల్లంఘన-సేవ సంబంధిత మాడ్యూల్స్ మరియు మదింపులు.' : language === 'hi' ? 'सड़क सुरक्षा सुनिश्चित करने के लिए उल्लंघन-सेवा से संबंधित मॉड्यूल और मूल्यांकन।' : 'Violation-service related modules and assessments to ensure road safety.'}
                   </p>
                 </div>
-                <div className="bg-card p-5 rounded-xl border shadow-sm hover:shadow-md transition-shadow">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 bg-primary/10 rounded-lg">
-                      <Scale className="h-6 w-6 text-primary" />
+                <div className="bg-card p-6 rounded-2xl border shadow-sm hover:shadow-md transition-all duration-300 group">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors">
+                      <Scale className="h-7 w-7 text-primary" />
                     </div>
-                    <h3 className="font-semibold">Legal Clearance</h3>
+                    <h3 className="font-bold text-lg">
+                      {language === 'te' ? 'చట్టపరమైన క్లియరెన్స్' : language === 'hi' ? 'कानूनी निकासी' : 'Legal Clearance'}
+                    </h3>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    Unlock and clear payments through verified learning and certification.
+                  <p className="text-sm text-muted-foreground mt-4 leading-relaxed">
+                    {language === 'te' ? 'ధృవీకరించబడిన అభ్యాసం మరియు ధృవీకరణ ద్వారా చెల్లింపులను అన్‌లాక్ చేయండి మరియు క్లియర్ చేయండి.' : language === 'hi' ? 'सत्यापित शिक्षण और प्रमाणन के माध्यम से भुगतान अनलॉक करें और साफ़ करें।' : 'Unlock and clear payments through verified learning and certification.'}
                   </p>
                 </div>
               </div>
               
               {/* Tilted Hero Visual */}
               <div className="perspective-1000 hidden lg:block">
-                <TiltedCard tiltMax={10}>
-                  <div className="relative rounded-2xl overflow-hidden shadow-2xl group bg-muted aspect-[16/10]">
+                <TiltedCard tiltMax={8}>
+                  <div className="relative rounded-3xl overflow-hidden shadow-2xl group bg-muted aspect-[16/10]">
                     {slowDownImage && (
                       <Image
                         src={slowDownImage.imageUrl}
                         alt={slowDownImage.description}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                         data-ai-hint={slowDownImage.imageHint}
                         priority
                         fetchPriority="high"
@@ -129,8 +133,8 @@ export default function Home() {
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                    <div className="absolute bottom-0 p-8">
-                      <p className="text-white font-bold text-xl md:text-2xl leading-tight max-w-md">
+                    <div className="absolute bottom-0 p-10">
+                      <p className="text-white font-bold text-2xl md:text-3xl leading-tight max-w-md">
                         Empowering citizens through advanced safety education.
                       </p>
                     </div>
@@ -143,23 +147,23 @@ export default function Home() {
               {/* Decorative background element for the card */}
               <div className="absolute -z-10 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[100px] -right-24 top-1/2 -translate-y-1/2 pointer-events-none animate-pulse"></div>
               
-               <Card className="shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-[2rem] text-center w-full max-w-[480px] relative z-10 border-none bg-white/95 backdrop-blur-md overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-700">
-                <CardHeader className="pt-12 pb-6 px-10">
-                    <CardTitle className="text-4xl font-extrabold tracking-tight text-slate-900 mb-3 leading-tight">
+               <Card className="shadow-[0_20px_60px_rgba(0,0,0,0.12)] rounded-[2.5rem] text-center w-full max-w-[480px] relative z-10 border-none bg-white/95 backdrop-blur-md overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-700">
+                <CardHeader className="pt-14 pb-8 px-12">
+                    <CardTitle className="text-4xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
                         {t.portalAccess.title}
                     </CardTitle>
-                    <CardDescription className="text-lg text-slate-500 leading-relaxed px-4">
+                    <CardDescription className="text-lg text-slate-500 leading-relaxed">
                         {t.portalAccess.description}
                     </CardDescription>
                 </CardHeader>
-                <CardContent className="flex flex-col gap-5 pb-12 px-10">
+                <CardContent className="flex flex-col gap-6 pb-14 px-12">
                     <Button 
                       asChild 
                       size="lg" 
-                      className="h-14 text-lg font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90"
+                      className="h-16 text-xl font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-primary/25 bg-primary hover:bg-primary/95"
                     >
-                        <Link href="/login" className="flex items-center justify-center gap-3">
-                          <LogIn className="h-6 w-6" /> 
+                        <Link href="/login" className="flex items-center justify-center gap-4">
+                          <LogIn className="h-7 w-7" /> 
                           {t.portalAccess.login}
                         </Link>
                     </Button>
@@ -167,27 +171,27 @@ export default function Home() {
                       asChild 
                       variant="secondary" 
                       size="lg" 
-                      className="h-14 text-lg font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] bg-slate-100 hover:bg-slate-200 text-slate-900 border-none"
+                      className="h-16 text-xl font-bold rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] bg-slate-100 hover:bg-slate-200 text-slate-900 border-none"
                     >
-                        <Link href="/signup" className="flex items-center justify-center gap-3">
-                          <UserPlus className="h-6 w-6" /> 
+                        <Link href="/signup" className="flex items-center justify-center gap-4">
+                          <UserPlus className="h-7 w-7" /> 
                           {t.portalAccess.signup}
                         </Link>
                     </Button>
                 </CardContent>
               </Card>
               
-              <div className="mt-8 flex items-center gap-2 text-sm font-medium text-slate-400">
-                <Shield className="h-4 w-4" />
-                <span>Secure Government Gateway</span>
+              <div className="mt-10 flex items-center gap-3 text-sm font-bold text-slate-400 tracking-wider uppercase">
+                <Shield className="h-5 w-5" />
+                <span>SECURE GOVERNMENT GATEWAY</span>
               </div>
             </div>
           </div>
         </div>
       </main>
-      <footer className="py-8 md:px-8 border-t bg-slate-50">
-        <div className="container flex flex-col items-center justify-between gap-6 md:h-24 md:flex-row">
-          <nav className="flex items-center gap-8 text-sm font-semibold text-slate-500">
+      <footer className="py-12 md:px-12 border-t bg-slate-50">
+        <div className="container flex flex-col items-center justify-between gap-8 md:h-24 md:flex-row">
+          <nav className="flex flex-wrap justify-center items-center gap-10 text-sm font-bold text-slate-500 tracking-widest uppercase">
             <Link
               href="#"
               className="transition-colors hover:text-primary"
@@ -207,7 +211,7 @@ export default function Home() {
               CONTACT SUPPORT
             </Link>
           </nav>
-          <p className="text-center text-sm font-medium leading-loose text-slate-400 md:text-left">
+          <p className="text-center text-sm font-semibold leading-loose text-slate-400 md:text-left">
             &copy; {currentYear ?? '...'} {t.footer.copyright}
           </p>
         </div>
