@@ -24,24 +24,6 @@ interface ViolationCardProps {
   priority?: boolean;
 }
 
-const statusConfig = {
-  pending: {
-    icon: Clock,
-    color: 'bg-yellow-500',
-    labelKey: 'pending',
-  },
-  'in-progress': {
-    icon: Hourglass,
-    color: 'bg-blue-500',
-    labelKey: 'inProgress',
-  },
-  completed: {
-    icon: CheckCircle,
-    color: 'bg-green-500',
-    labelKey: 'completed',
-  },
-};
-
 export function ViolationCard({ violation, priority = false }: ViolationCardProps) {
   const { language } = useLanguage();
   const t = translations[language];
