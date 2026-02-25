@@ -99,7 +99,6 @@ export const translations: Translations = {
       V008: { type: 'Wrong-Side Driving', description: 'Driving against the flow of traffic on a one-way street or divided highway.' },
       V009: { type: 'Overloading', description: 'Carrying more passengers or goods than the vehicle is designed for.' },
       V010: { type: 'Road Signs & Symbols', description: 'Failure to understand and obey mandatory road signs.' },
-      V011: { type: 'Pedestrian Safety', description: 'Failure to yield the right-of-way to pedestrians at a crosswalk.' },
     },
   },
   te: {
@@ -145,7 +144,7 @@ export const translations: Translations = {
       login: 'లాగిన్ అవ్వండి',
     },
     footer: {
-      copyright: 'ప్రభుత్వ రహదారి భద్రతా విభాగం. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.',
+      copyright: 'ప్రభుత్వ రహదారి భదులతా విభాగం. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.',
     },
     dashboard: {
       title: 'నా ఉల్లంఘనలు',
@@ -200,7 +199,6 @@ export const translations: Translations = {
       V007: { type: 'మైనర్/చిన్నపిల్లల డ్రైవింగ్', description: 'చట్టపరమైన డ్రైవింగ్ వయస్సు కంటే తక్కువ ఉన్న వ్యక్తి వాహనాన్ని నడపడం.' },
       V008: { type: 'తప్పుడు వైపు డ్రైవింగ్', description: 'వన్-వే స్ట్రీట్ లేదా డివైడెడ్ హైవేపై ట్రాఫిక్ ప్రవాహానికి వ్యతిరేకంగా డ్రైవింగ్ చేయడం.' },
       V009: { type: 'ఓవర్ లోడింగ్', description: 'వాహనం రూపకల్పన చేసిన దానికంటే ఎక్కువ మంది ప్రయాణీకులను లేదా వస్తువులను తీసుకెళ్లడం.' },
-      V011: { type: 'పాదచారుల భధ్రత', description: 'పాదచారులకు దారి ఇవ్వకపోవడం.' },
     },
   },
   hi: {
@@ -287,7 +285,7 @@ export const translations: Translations = {
     },
     language: {
       english: 'अंग्रेजी',
-      telugu: 'तेलुगु',
+      telugu: 'तेలుగు',
       hindi: 'हिंदी',
     },
     violationsData: {
@@ -296,12 +294,11 @@ export const translations: Translations = {
       V003: { type: 'ओवर-स्पीडिंग', description: 'एक महत्वपूर्ण अंतर से पोस्ट की गई गति सीमा को पार करना।' },
       V010: { type: 'सड़क संकेत और प्रतीक', description: 'अनिवार्य सड़क संकेतों को समझने और उनका पालन करने में विफलता।' },
       V004: { type: 'सीट बेल्ट अनुपालन', description: 'वाहन चलाते समय सीट बेल्ट पहनने में विफलता।' },
-      V005: { type: 'हेलमेट का उपयोग', description: 'बिना प्रमाणित हेलमेट के दोपहिया वाहन चलाना।' },
+      V005: { type: 'हेलमेट का उपयोग', description: 'बिనా प्रमाणित हेलमेट के दोपहिया वाहन चलाना।' },
       V006: { type: 'ड्राइविंग के दौरान मोबाइल का उपयोग', description: 'ड्राइविंग के दौरान बिना हैंड्स-फ्री डिवाइस के मोबाइल फोन का उपयोग करना।' },
       V007: { type: 'नाबालिग/अल्पायु ड्राइविंग', description: 'कानूनी ड्राइविंग आयु से कम व्यक्ति द्वारा वाहन चलाना।' },
       V008: { type: 'गलत साइड ड्राइविंग', description: 'गलत दिशा में गाड़ी चलाना।' },
       V009: { type: 'ओवरलोडिंग', description: 'वाहन की क्षमता से अधिक सामान या यात्री ले जाना।' },
-      V011: { type: 'पैदल यात्री सुरक्षा', description: 'पैदल चलने वालों को रास्ता न देना।' },
     },
   },
 };
