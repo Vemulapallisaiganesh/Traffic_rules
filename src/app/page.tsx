@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -7,10 +8,6 @@ import {
   Shield,
   ShieldCheck,
   Scale,
-  Home as HomeIcon,
-  Info,
-  MessageSquare,
-  Phone,
   LogIn,
   UserPlus,
 } from 'lucide-react';
@@ -27,13 +24,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { TiltedCard } from '@/components/ui/tilted-card';
-
-const navLinks = [
-  { href: '#', label: 'home', icon: HomeIcon },
-  { href: '#', label: 'about', icon: Info },
-  { href: '#', label: 'feedback', icon: MessageSquare },
-  { href: '#', label: 'contact', icon: Phone },
-];
+import { PillNav } from '@/components/layout/pill-nav';
 
 export default function Home() {
   const { language } = useLanguage();
@@ -50,28 +41,22 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-50 w-full border-b bg-primary text-primary-foreground">
-        <div className="container flex h-16 items-center">
-          <Link href="/" className="flex items-center gap-2 mr-6">
+      <header className="sticky top-0 z-50 w-full border-b bg-primary shadow-lg text-primary-foreground">
+        <div className="container flex h-16 items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0">
             <Shield className="h-7 w-7" />
             <span className="font-bold text-lg hidden sm:inline-block">
               {t.appName}
             </span>
           </Link>
-          <nav className="hidden md:flex items-center gap-4 text-sm lg:gap-6 flex-grow">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="flex items-center gap-1.5 text-primary-foreground/80 transition-colors hover:text-primary-foreground"
-              >
-                <link.icon className="h-4 w-4" />
-                {t.nav[link.label as keyof typeof t.nav]}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex-grow md:hidden"></div>
-          <LanguageSwitcher />
+          
+          <div className="flex-1 flex justify-center">
+            <PillNav />
+          </div>
+          
+          <div className="flex items-center gap-2 shrink-0">
+            <LanguageSwitcher />
+          </div>
         </div>
       </header>
       <main className="flex-1 overflow-hidden">
@@ -144,7 +129,6 @@ export default function Home() {
             </div>
 
             <div className="mt-12 lg:mt-0 flex flex-col items-center relative">
-              {/* Decorative background element for the card */}
               <div className="absolute -z-10 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[100px] -right-24 top-1/2 -translate-y-1/2 pointer-events-none animate-pulse"></div>
               
                <Card className="shadow-[0_20px_60px_rgba(0,0,0,0.12)] rounded-[2.5rem] text-center w-full max-w-[480px] relative z-10 border-none bg-white/95 backdrop-blur-md overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-700">
