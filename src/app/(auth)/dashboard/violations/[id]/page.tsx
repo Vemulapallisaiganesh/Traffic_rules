@@ -28,7 +28,6 @@ export default function ViolationPage() {
   useEffect(() => {
     const foundViolation = mockViolations.find((v) => v.id === id);
     if (foundViolation) {
-      // Localize violation text
       const localizedData = t.violationsData?.[foundViolation.id] || { 
         type: foundViolation.type, 
         description: foundViolation.description 
@@ -75,7 +74,6 @@ export default function ViolationPage() {
     const percentage = (completedSteps / totalSteps) * 100;
     
     return {
-      weight: percentage, // This is just for local tracking
       compliancePercentage: percentage,
       areAllModulesCompleted: completedModules === violation.modules.length,
     };
@@ -106,6 +104,7 @@ export default function ViolationPage() {
                         alt={violation.type} 
                         fill 
                         className="object-contain p-1"
+                        sizes="80px"
                     />
                 </div>
             )}

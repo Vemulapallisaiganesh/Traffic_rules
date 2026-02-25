@@ -45,7 +45,7 @@ export function ViolationCard({ violation }: ViolationCardProps) {
   const { language } = useLanguage();
   const t = translations[language];
 
-  const { progress, statusDetails } = useMemo(() => {
+  const { progress } = useMemo(() => {
     const completedModules = violation.modules.filter(
       (m) => m.isCompleted
     ).length;
@@ -54,32 +54,25 @@ export function ViolationCard({ violation }: ViolationCardProps) {
     if (violation.finalAssessment.isCompleted) completedSteps++;
     if (violation.pledge.isSigned) completedSteps++;
 
-    const totalSteps = violation.modules.length + 2; // modules + assessment + pledge
+    const totalSteps = violation.modules.length + 2;
     const progressValue = (completedSteps / totalSteps) * 100;
     
-    let currentStatus: Violation['status'] = 'pending';
-    if (progressValue === 100) {
-      currentStatus = 'completed';
-    } else if (progressValue > 0) {
-      currentStatus = 'in-progress';
-    }
-
     return {
       progress: progressValue,
-      statusDetails: statusConfig[currentStatus],
     };
   }, [violation]);
   
   return (
     <Card className="flex flex-col overflow-hidden">
       {violation.imageUrl && (
-        <div className="relative aspect-video w-full bg-muted/30 border-b">
+        <div className="relative aspect-video w-full bg-muted/30 border-b overflow-hidden">
           <Image
             src={violation.imageUrl}
             alt={violation.type}
             fill
             className="object-contain p-2"
             data-ai-hint={violation.imageHint || ''}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
       )}
