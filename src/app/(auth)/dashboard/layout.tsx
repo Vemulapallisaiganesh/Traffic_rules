@@ -3,13 +3,12 @@
 import { Header } from '@/components/layout/header';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Dock } from '@/components/ui/dock';
-import { Home, LayoutDashboard, User, Settings } from 'lucide-react';
+import { Home, LayoutDashboard, User } from 'lucide-react';
 
 const dockItems = [
   { icon: Home, label: 'Home', href: '/' },
   { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
   { icon: User, label: 'Profile', href: '/dashboard/profile' },
-  { icon: Settings, label: 'Settings', href: '#' },
 ];
 
 export default function DashboardLayout({
