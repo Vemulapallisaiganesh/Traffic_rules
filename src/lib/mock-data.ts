@@ -515,36 +515,4 @@ export const mockViolations: Violation[] = [
     finalAssessment: { isCompleted: false },
     pledge: { isSigned: false },
   },
-  {
-    id: 'V014',
-    type: 'Vehicle Maintenance',
-    description: 'Operating a vehicle with critical safety defects (e.g., bald tires).',
-    date: '2024-05-30',
-    status: 'pending',
-    imageId: 'vehicle-maintenance-violation',
-    modules: [
-      { id: 'M014-1', title: 'Road-worthy conditions', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(14).mp4', content: 'Legal statutes regarding the maintenance of a vehicle.', isCompleted: false, quiz: { questions: [{
-        question: "Who is responsible for ensuring a vehicle is in safe, road-worthy condition?",
-        options: ["The vehicle owner", "The government", "The mechanic", "The police"],
-        correctAnswer: "The vehicle owner"
-      }], isCompleted: false } },
-      { id: 'M014-2', title: 'How defects lead to failure', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(14).mp4', content: 'Understanding the impact of neglected maintenance on road safety.', isCompleted: false, quiz: { questions: [{
-        question: "Bald tires are especially dangerous in what condition?",
-        options: ["In wet or rainy conditions", "On dry roads", "In hot weather", "When parked"],
-        correctAnswer: "In wet or rainy conditions"
-      }], isCompleted: false } },
-      { id: 'M014-3', title: 'Accident investigation case studies', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(14).mp4', content: 'Real-world analysis of accidents caused by technical failures.', isCompleted: false, quiz: { questions: [{
-        question: "A crash caused by brake failure is often linked to...",
-        options: ["Neglected vehicle maintenance", "Bad luck", "Poor road design", "The other driver"],
-        correctAnswer: "Neglected vehicle maintenance"
-      }], isCompleted: false } },
-      { id: 'M014-4', title: 'Safety check techniques', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(14).mp4', content: 'Practical tips for regular vehicle safety inspections.', isCompleted: false, quiz: { questions: [{
-        question: "What is a simple way to check tire tread depth?",
-        options: ["Use a penny or a quarter", "Use a pressure gauge", "Look at the tire's color", "Kick the tire"],
-        correctAnswer: "Use a penny or a quarter"
-      }], isCompleted: false } },
-    ],
-    finalAssessment: { isCompleted: false },
-    pledge: { isSigned: false },
-  },
 ];
