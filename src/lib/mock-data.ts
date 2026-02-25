@@ -17,13 +17,13 @@ export const mockViolations: Violation[] = [
         content:
           'This module covers the legal statutes requiring adherence to traffic signals and the legal definition of a red light violation.',
         isCompleted: true,
-        quiz: { 
+        quiz: {
           questions: [{
             question: "What is the mandatory action at a solid red traffic light?",
             options: ["Stop completely before the crosswalk", "Slow down and proceed", "Stop only if there is cross-traffic", "Honk and go"],
             correctAnswer: "Stop completely before the crosswalk"
-          }], 
-          isCompleted: true 
+          }],
+          isCompleted: true
         },
       },
       {
@@ -32,13 +32,13 @@ export const mockViolations: Violation[] = [
         videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(3).mp4',
         content: 'Learn defensive driving techniques to anticipate light changes and avoid dangerous situations at intersections.',
         isCompleted: false,
-        quiz: { 
+        quiz: {
           questions: [{
             question: "When a traffic light turns yellow, what should you do?",
             options: ["Stop if it is safe to do so", "Speed up to clear the intersection", "Accelerate and warn other drivers", "Maintain your speed"],
             correctAnswer: "Stop if it is safe to do so"
-          }], 
-          isCompleted: false 
+          }],
+          isCompleted: false
         },
       },
       {
@@ -47,13 +47,13 @@ export const mockViolations: Violation[] = [
         videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4',
         content: 'Analysis of real-world accident footage resulting from red light violations, with expert commentary.',
         isCompleted: false,
-        quiz: { 
+        quiz: {
           questions: [{
             question: "What type of collision is most common when a driver runs a red light?",
             options: ["T-bone (side-impact) collision", "Rear-end collision", "Head-on collision", "Sideswipe collision"],
             correctAnswer: "T-bone (side-impact) collision"
-          }], 
-          isCompleted: false 
+          }],
+          isCompleted: false
         },
       },
       {
@@ -62,13 +62,13 @@ export const mockViolations: Violation[] = [
         videoUrl: 'https://ik.imagekit.io/e9xoiu4qw/trafic%20sign.mp4',
         content: 'Interactive simulator for decision-making at intersections under various conditions (e.g., weather, traffic).',
         isCompleted: false,
-        quiz: { 
+        quiz: {
           questions: [{
             question: "In heavy rain, how should your driving change at intersections?",
             options: ["Increase following distance and be more cautious", "Increase speed to get through quickly", "Follow other cars closely", "Turn on high-beam headlights"],
             correctAnswer: "Increase following distance and be more cautious"
-          }], 
-          isCompleted: false 
+          }],
+          isCompleted: false
         },
       },
     ],
@@ -83,53 +83,53 @@ export const mockViolations: Violation[] = [
     status: 'pending',
     imageId: 'drunk-driving-violation',
     modules: [
-      { 
-        id: 'M002-1', 
-        title: 'Legal Foundations', 
-        videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(2).mp4', 
-        content: 'Understand Blood Alcohol Content (BAC) limits and the severe legal penalties for DUI/DWI offenses.', 
-        isCompleted: false, 
+      {
+        id: 'M002-1',
+        title: 'Legal Foundations',
+        videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(2).mp4',
+        content: 'Understand Blood Alcohol Content (BAC) limits and the severe legal penalties for DUI/DWI offenses.',
+        isCompleted: false,
         quiz: { questions: [{
           question: "What does 'BAC' stand for in the context of drunk driving?",
           options: ["Blood Alcohol Concentration", "Breath Alcohol Capacity", "Body Alcohol Check", "Basic Alcohol Control"],
           correctAnswer: "Blood Alcohol Concentration"
-        }], isCompleted: false } 
+        }], isCompleted: false }
       },
-      { 
-        id: 'M002-2', 
-        title: 'Safety & Prevention', 
-        videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(2).mp4', 
-        content: 'Learn about the physiological effects of alcohol on driving ability and judgment.', 
-        isCompleted: false, 
+      {
+        id: 'M002-2',
+        title: 'Safety & Prevention',
+        videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(2).mp4',
+        content: 'Learn about the physiological effects of alcohol on driving ability and judgment.',
+        isCompleted: false,
         quiz: { questions: [{
           question: "How does alcohol affect a driver's abilities?",
           options: ["It impairs judgment and coordination", "It enhances focus", "It improves reaction time", "It increases alertness"],
           correctAnswer: "It impairs judgment and coordination"
-        }], isCompleted: false } 
+        }], isCompleted: false }
       },
-      { 
-        id: 'M002-3', 
-        title: 'Real-World Impact', 
-        videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(2).mp4', 
-        content: 'Victim testimonials and analysis of accidents caused by drunk driving.', 
-        isCompleted: false, 
+      {
+        id: 'M002-3',
+        title: 'Real-World Impact',
+        videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(2).mp4',
+        content: 'Victim testimonials and analysis of accidents caused by drunk driving.',
+        isCompleted: false,
         quiz: { questions: [{
           question: "Drunk driving accidents are considered...",
           options: ["Completely preventable", "Unavoidable", "A minor issue", "Rare"],
           correctAnswer: "Completely preventable"
-        }], isCompleted: false } 
+        }], isCompleted: false }
       },
-      { 
-        id: 'M002-4', 
-        title: 'Practical Application', 
-        videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(2).mp4', 
-        content: 'Strategies for planning ahead, using designated drivers, and refusing to drive under the influence.', 
-        isCompleted: false, 
+      {
+        id: 'M002-4',
+        title: 'Practical Application',
+        videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(2).mp4',
+        content: 'Strategies for planning ahead, using designated drivers, and refusing to drive under the influence.',
+        isCompleted: false,
         quiz: { questions: [{
           question: "What is the only safe way to get home after consuming alcohol?",
           options: ["Use a designated driver or ride-sharing service", "Drink coffee before driving", "Wait one hour before driving", "Drive very slowly"],
           correctAnswer: "Use a designated driver or ride-sharing service"
-        }], isCompleted: false } 
+        }], isCompleted: false }
       },
     ],
     finalAssessment: { isCompleted: false },
@@ -355,66 +355,6 @@ export const mockViolations: Violation[] = [
         options: ["As low and as close to the center of the vehicle as possible", "On the roof", "As high as possible", "All on one side"],
         correctAnswer: "As low and as close to the center of the vehicle as possible"
       }], isCompleted: false } },
-    ],
-    finalAssessment: { isCompleted: false },
-    pledge: { isSigned: false },
-  },
-  {
-    id: 'V010',
-    type: 'Road Signs & Symbols',
-    description: 'Failure to understand and obey mandatory road signs.',
-    date: '2024-05-26',
-    status: 'pending',
-    imageId: 'road-signs-violation',
-    modules: [
-      { 
-        id: 'M010-1', 
-        title: 'Legal Foundations', 
-        videoUrl: 'https://ik.imagekit.io/bhargav20/Understanding%20Road%20Signs__%20Traffic%20Signs.%20Trafficsign%20RoadSigns%20(org).mp4', 
-        content: 'Regulatory signs.', 
-        isCompleted: false, 
-        quiz: { questions: [{
-          question: "What is the main difference between a regulatory sign and a warning sign?",
-          options: ["Regulatory signs state the law; warning signs indicate potential hazards", "Regulatory signs are optional, warning signs are mandatory", "There is no difference", "Warning signs are always yellow"],
-          correctAnswer: "Regulatory signs state the law; warning signs indicate potential hazards"
-        }], isCompleted: false } 
-      },
-      { 
-        id: 'M010-2', 
-        title: 'Safety & Prevention', 
-        videoUrl: 'https://ik.imagekit.io/bhargav20/Understanding%20Road%20Signs__%20Traffic%20Signs.%20Trafficsign%20RoadSigns%20(org).mp4', 
-        content: 'Critical navigation signs.', 
-        isCompleted: false, 
-        quiz: { questions: [{
-          question: "An octagon-shaped sign always means...",
-          options: ["Stop", "Yield", "School Zone", "Speed Limit"],
-          correctAnswer: "Stop"
-        }], isCompleted: false } 
-      },
-      { 
-        id: 'M010-3', 
-        title: 'Real-World Impact', 
-        videoUrl: 'https://ik.imagekit.io/bhargav20/Understanding%20Road%20Signs__%20Traffic%20Signs.%20Trafficsign%20RoadSigns%20(org).mp4', 
-        content: 'Ignoring signs.', 
-        isCompleted: false, 
-        quiz: { questions: [{
-          question: "Ignoring a 'Do Not Enter' sign can lead to...",
-          options: ["A head-on collision", "A shortcut", "A scenic route", "Finding a parking spot"],
-          correctAnswer: "A head-on collision"
-        }], isCompleted: false } 
-      },
-      { 
-        id: 'M010-4', 
-        title: 'Practical Application', 
-        videoUrl: 'https://ik.imagekit.io/bhargav20/Understanding%20Road%20Signs__%20Traffic%20Signs.%20Trafficsign%20RoadSigns%20(org).mp4', 
-        content: 'Identifying signs.', 
-        isCompleted: false, 
-        quiz: { questions: [{
-          question: "What does a triangular sign with a red border typically indicate?",
-          options: ["Yield or Warning", "Stop", "Information", "No Entry"],
-          correctAnswer: "Yield or Warning"
-        }], isCompleted: false } 
-      },
     ],
     finalAssessment: { isCompleted: false },
     pledge: { isSigned: false },
