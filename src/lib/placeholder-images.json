@@ -27,7 +27,7 @@
     {
       "id": "seat-belt-compliance",
       "description": "An illustration for seat belt compliance.",
-      "imageUrl": "https://img.sanishtech.com/u/3dafd13ffbc2e9a7231f8a94abd03ec5.png",
+      "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/seatbelt.png",
       "imageHint": "seat belt"
     },
     {
@@ -59,42 +59,6 @@
       "description": "An illustration of an overloaded vehicle.",
       "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/overload.png",
       "imageHint": "overloaded vehicle"
-    },
-    {
-      "id": "road-signs-violation",
-      "description": "An illustration of a warning road sign with an exclamation mark.",
-      "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/Warning%20sign%20with%20exclamation%20mark.png",
-      "imageHint": "warning sign"
-    },
-    {
-      "id": "pedestrian-safety-violation",
-      "description": "An illustration for pedestrian safety violation.",
-      "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/predistrian.png",
-      "imageHint": "pedestrian crossing"
-    },
-    {
-      "id": "first-aid-basics-violation",
-      "description": "An illustration for first aid basics.",
-      "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/med.png",
-      "imageHint": "first aid"
-    },
-    {
-      "id": "defensive-driving-violation",
-      "description": "An illustration for defensive driving principles.",
-      "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/defensive.png",
-      "imageHint": "defensive driving"
-    },
-    {
-      "id": "vehicle-maintenance-violation",
-      "description": "An illustration for vehicle maintenance.",
-      "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/repair.jfif",
-      "imageHint": "vehicle repair"
-    },
-    {
-      "id": "environmental-impact-violation",
-      "description": "An illustration for environmental impact of driving.",
-      "imageUrl": "https://ik.imagekit.io/e9xoiu4qw/envi.png",
-      "imageHint": "environment driving"
     },
     {
       "id": "speed-limit-video",
