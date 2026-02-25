@@ -1,10 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
 
 @layer base {
   :root {
@@ -27,38 +25,7 @@ body {
     --border: 220 13% 88%;
     --input: 220 13% 88%;
     --ring: 216 34% 33%;
-    --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-  }
-  .dark {
-    --background: 220 10% 10%;
-    --foreground: 0 0% 98%;
-    --card: 220 10% 15%;
-    --card-foreground: 0 0% 98%;
-    --popover: 220 10% 10%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 216 34% 63%;
-    --primary-foreground: 216 34% 13%;
-    --secondary: 220 10% 20%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 220 10% 20%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 216 34% 63%;
-    --accent-foreground: 216 34% 13%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 220 10% 25%;
-    --input: 220 10% 25%;
-    --ring: 216 34% 63%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --radius: 0.75rem;
   }
 }
 
@@ -67,6 +34,80 @@ body {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-["Poppins",_sans-serif];
+  }
+}
+
+@layer components {
+  /* Unified Auth Animation Styles */
+  .auth-container {
+    @apply relative overflow-hidden bg-white rounded-[30px] shadow-2xl w-full max-w-[850px] min-h-[550px];
+  }
+
+  .auth-form-container {
+    @apply absolute top-0 h-full transition-all duration-700 ease-in-out;
+  }
+
+  .sign-in-container {
+    @apply left-0 w-1/2 z-[2];
+  }
+
+  .auth-container.active .sign-in-container {
+    @apply translate-x-full opacity-0;
+  }
+
+  .sign-up-container {
+    @apply left-0 w-1/2 opacity-0 z-[1];
+  }
+
+  .auth-container.active .sign-up-container {
+    @apply translate-x-full opacity-100 z-[5] animate-[show_0.6s];
+  }
+
+  @keyframes show {
+    0%, 49.99% {
+      opacity: 0;
+      z-index: 1;
+    }
+    50%, 100% {
+      opacity: 1;
+      z-index: 5;
+    }
+  }
+
+  .toggle-container {
+    @apply absolute top-0 left-1/2 w-1/2 h-full overflow-hidden transition-all duration-700 ease-in-out z-[100] rounded-l-[150px];
+  }
+
+  .auth-container.active .toggle-container {
+    @apply -translate-x-full rounded-l-none rounded-r-[150px];
+  }
+
+  .toggle {
+    @apply bg-gradient-to-r from-primary to-slate-800 text-white relative -left-full h-full w-[200%] translate-x-0 transition-all duration-700 ease-in-out;
+  }
+
+  .auth-container.active .toggle {
+    @apply translate-x-1/2;
+  }
+
+  .toggle-panel {
+    @apply absolute w-1/2 h-full flex flex-col items-center justify-center px-8 text-center top-0 transition-all duration-700 ease-in-out;
+  }
+
+  .toggle-left {
+    @apply -translate-x-[200%];
+  }
+
+  .auth-container.active .toggle-left {
+    @apply translate-x-0;
+  }
+
+  .toggle-right {
+    @apply right-0 translate-x-0;
+  }
+
+  .auth-container.active .toggle-right {
+    @apply translate-x-[200%];
   }
 }
