@@ -100,9 +100,6 @@ export const translations: Translations = {
       V009: { type: 'Overloading', description: 'Carrying more passengers or goods than the vehicle is designed for.' },
       V010: { type: 'Road Signs & Symbols', description: 'Failure to understand and obey mandatory road signs.' },
       V011: { type: 'Pedestrian Safety', description: 'Failure to yield the right-of-way to pedestrians at a crosswalk.' },
-      V012: { type: 'Defensive Driving', description: 'Failure to maintain a safe following distance (tailgating).' },
-      V013: { type: 'First Aid Basics', description: 'Mandatory training on providing aid after an accident.' },
-      V015: { type: 'Environmental Impact', description: 'Understanding and reducing the environmental effects of driving.' },
     },
   },
   te: {
@@ -204,9 +201,6 @@ export const translations: Translations = {
       V008: { type: 'తప్పుడు వైపు డ్రైవింగ్', description: 'వన్-వే స్ట్రీట్ లేదా డివైడెడ్ హైవేపై ట్రాఫిక్ ప్రవాహానికి వ్యతిరేకంగా డ్రైవింగ్ చేయడం.' },
       V009: { type: 'ఓవర్ లోడింగ్', description: 'వాహనం రూపకల్పన చేసిన దానికంటే ఎక్కువ మంది ప్రయాణీకులను లేదా వస్తువులను తీసుకెళ్లడం.' },
       V011: { type: 'పాదచారుల భధ్రత', description: 'పాదచారులకు దారి ఇవ్వకపోవడం.' },
-      V012: { type: 'డిఫెన్సివ్ డ్రైవింగ్', description: 'సురక్షితమైన దూరం పాటించకపోవడం.' },
-      V013: { type: 'ప్రథమ చికిత్స', description: 'ప్రమాదం జరిగినప్పుడు అందించాల్సిన సహాయం.' },
-      V015: { type: 'పర్యావరణ ప్రభావం', description: 'డ్రైవింగ్ వల్ల పర్యావరణంపై పడే ప్రభావం.' },
     },
   },
   hi: {
@@ -308,9 +302,6 @@ export const translations: Translations = {
       V008: { type: 'गलत साइड ड्राइविंग', description: 'गलत दिशा में गाड़ी चलाना।' },
       V009: { type: 'ओवरलोडिंग', description: 'वाहन की क्षमता से अधिक सामान या यात्री ले जाना।' },
       V011: { type: 'पैदल यात्री सुरक्षा', description: 'पैदल चलने वालों को रास्ता न देना।' },
-      V012: { type: 'रक्षात्मक ड्राइविंग', description: 'सुरक्षित ड्राइविंग के नियमों का पालन न करना।' },
-      V013: { type: 'प्राथमिक चिकित्सा', description: 'दुर्घटना के बाद प्राथमिक उपचार।' },
-      V015: { type: 'पर्यावरणीय प्रभाव', description: 'ड्राइविंग का पर्यावरण पर प्रभाव।' },
     },
   },
 };
