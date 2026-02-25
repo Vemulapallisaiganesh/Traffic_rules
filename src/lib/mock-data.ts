@@ -547,36 +547,4 @@ export const mockViolations: Violation[] = [
     finalAssessment: { isCompleted: false },
     pledge: { isSigned: false },
   },
-  {
-    id: 'V015',
-    type: 'Environmental Impact',
-    description: 'Understanding and reducing the environmental effects of driving.',
-    date: '2024-05-31',
-    status: 'pending',
-    imageId: 'environmental-impact-violation',
-    modules: [
-      { id: 'M015-1', title: 'Legal Foundations', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Emissions standards.', isCompleted: false, quiz: { questions: [{
-        question: "What is the purpose of vehicle emissions standards?",
-        options: ["To limit the amount of pollution a car can produce", "To make cars more expensive", "To improve vehicle performance", "To increase fuel consumption"],
-        correctAnswer: "To limit the amount of pollution a car can produce"
-      }], isCompleted: false } },
-      { id: 'M015-2', title: 'Safety & Prevention', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Aggressive driving pollution.', isCompleted: false, quiz: { questions: [{
-        question: "How does aggressive driving affect fuel economy?",
-        options: ["It significantly lowers fuel economy", "It has no effect", "It is the most efficient way to drive"],
-        correctAnswer: "It significantly lowers fuel economy"
-      }], isCompleted: false } },
-      { id: 'M015-3', title: 'Real-World Impact', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Air quality impact.', isCompleted: false, quiz: { questions: [{
-        question: "Vehicle emissions contribute to what environmental problem?",
-        options: ["Smog and air pollution", "Clean air", "Water purification", "Forest growth"],
-        correctAnswer: "Smog and air pollution"
-      }], isCompleted: false } },
-      { id: 'M015-4', title: 'Practical Application', videoUrl: 'https://ik.imagekit.io/vsn3gsntv/videoplayback%20(15).mp4', content: 'Eco-driving techniques.', isCompleted: false, quiz: { questions: [{
-        question: "Which of the following is an 'eco-driving' technique?",
-        options: ["Keeping tires properly inflated", "Idling your car for long periods", "Carrying unnecessary weight in your vehicle", "Driving with the windows down on the highway"],
-        correctAnswer: "Keeping tires properly inflated"
-      }], isCompleted: false } },
-    ],
-    finalAssessment: { isCompleted: false },
-    pledge: { isSigned: false },
-  },
 ];
